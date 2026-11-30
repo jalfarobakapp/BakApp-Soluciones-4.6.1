@@ -214,7 +214,7 @@
                     _UltSaldoNegativo = True
                 End If
 
-                If _Tido = "GRI" And _Nudo = "INTM002037" Then
+                If _Tido = "NCC" And _Nudo = "0002005724" Then
                     Dim _Aqui = 0
                 End If
 
@@ -239,6 +239,7 @@
                  (_Tido = "GDP") Or
                  (_Tido = "GDV") Or
                  (_Tido = "NCC" And String.IsNullOrWhiteSpace(_Tidopa)) Or
+                 (_Tido = "NCC" And _Tidopa = "FCC") Or
                  (_Tido = "FCV") Or
                  (_Tido = "FDV") Or
                  (_Tido = "BLV") Or
