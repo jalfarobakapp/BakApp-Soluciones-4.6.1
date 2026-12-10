@@ -53,7 +53,8 @@ Public Module Mod_Fx
                                 Optional _BuscarCarpeta As Boolean = False,
                                 Optional _NoPermitirEntradaDeTeclado As Boolean = False,
                                 Optional ByRef _CerradoPorX As Boolean = False,
-                                Optional ByRef _Cancelado As Boolean = False) As Boolean
+                                Optional ByRef _Cancelado As Boolean = False,
+                                Optional _MaxValor As Double = 0) As Boolean
 
         Dim _Aceptado As Boolean
 
@@ -72,6 +73,7 @@ Public Module Mod_Fx
         Fm.Chk = _Chk
         Fm.BuscarCarpeta = _BuscarCarpeta
         Fm.NoPermitirEntradaDeTeclado = _NoPermitirEntradaDeTeclado
+        Fm.MaxValor = _MaxValor
 
         If CBool(_Max_Cant_Caracteres) Then
             Fm.TxtDescripcion.MaxLength = _Max_Cant_Caracteres

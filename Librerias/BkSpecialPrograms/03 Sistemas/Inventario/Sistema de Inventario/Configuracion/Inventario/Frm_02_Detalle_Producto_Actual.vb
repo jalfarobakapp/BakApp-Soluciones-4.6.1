@@ -180,6 +180,60 @@ Public Class Frm_02_Detalle_Producto_Actual
                        "Drop Table #PasoR" & vbCrLf &
                        "Drop Table #PasoC"
 
+        Consulta_sql = $"
+Select Codigo,Recontado,SUM(Cantidad) As Cantidad
+Into #PasoR
+From {_Global_BaseBk}Zw_Inv_Hoja_Detalle With (Nolock)
+Where IdInventario = {_IdInventario}
+  And Recontado = 1
+  And Codigo = '{_Codigo}'
+Group By Codigo,Recontado
+
+Select Codigo,Recontado,SUM(Cantidad) As Cantidad
+Into #PasoC
+From {_Global_BaseBk}Zw_Inv_Hoja_Detalle With (Nolock)
+Where IdInventario = {_IdInventario}
+  And Codigo = '{_Codigo}'
+  And Codigo Not In (Select Codigo From #PasoR)
+Group By Codigo,Recontado
+
+Update {_Global_BaseBk}Zw_Inv_FotoInventario
+Set Recontado = 0,
+    Cant_Inventariada = 0
+Where IdInventario = {_IdInventario}
+  And Codigo = '{_Codigo}'
+
+Update {_Global_BaseBk}Zw_Inv_FotoInventario
+Set Recontado = 1,
+    Cant_Inventariada = Cantidad
+From {_Global_BaseBk}Zw_Inv_FotoInventario Foto With (Nolock)
+Inner Join #PasoR On #PasoR.Codigo = Foto.Codigo
+Where IdInventario = {_IdInventario}
+  And Foto.Codigo = '{_Codigo}'
+
+Update {_Global_BaseBk}Zw_Inv_FotoInventario
+Set Cant_Inventariada = Cantidad
+From {_Global_BaseBk}Zw_Inv_FotoInventario Foto With (Nolock)
+Inner Join #PasoC On #PasoC.Codigo = Foto.Codigo
+Where IdInventario = {_IdInventario}
+  And Foto.Codigo = '{_Codigo}'
+
+Update {_Global_BaseBk}Zw_Inv_FotoInventario
+Set Dif_Inv_Cantidad = ROUND(Cant_Inventariada - StFisicoUd1,5),
+    Total_Costo_Foto = StFisicoUd1 * Costo,
+    Total_Costo_Inv = Cant_Inventariada * Costo
+Where IdInventario = {_IdInventario}
+  And Codigo = '{_Codigo}'
+
+Update {_Global_BaseBk}Zw_Inv_FotoInventario
+Set Dif_Inv_Costo = Total_Costo_Inv - Total_Costo_Foto
+Where IdInventario = {_IdInventario}
+  And Codigo = '{_Codigo}'
+
+Drop Table #PasoR
+Drop Table #PasoC
+"
+
         _Sql.Ej_consulta_IDU(Consulta_sql)
 
         Dim _Cl_Inventario As New Cl_Inventario

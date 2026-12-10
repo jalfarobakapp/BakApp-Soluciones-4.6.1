@@ -82,19 +82,21 @@ Public Class Frm_01_Inventario_Actual
             Dim _Filtros As String = String.Empty
 
             If Not _Filtrar_Todos_Sectores Then
+
                 Dim _Fl As String = Generar_Filtro_IN(_Tbl_Filtro_Sectores, "Chk", "Codigo", False, True, "'")
-                _Filtros += "And Codigo In (Select Codigo From " & _Global_BaseBk & "Zw_Inv_Hoja_Detalle With (Nolock)" &
-                            "Where Sector In " & _Fl & ")" & vbCrLf
+
+                _Filtros += "And Codigo In (Select Codigo From " & _Global_BaseBk & "Zw_Inv_Hoja_Detalle With (Nolock)" & vbCrLf &
+                            "Where Sector In " & _Fl & " And IdInventario = " & _IdInventario & ")" & vbCrLf
             End If
 
             If Not _Filtrar_Todos_Encargados Then
+
                 Dim _Fl As String = Generar_Filtro_IN(_Tbl_Filtro_Encargados, "Chk", "Codigo", False, True, "'")
-                _Filtros += "And Codigo In (Select Codigo From " & _Global_BaseBk & "Zw_Inv_Hoja_Detalle With (Nolock)" &
-                            "Where IdSector In (Select Id From " & _Global_BaseBk & "Zw_Inv_Sector With (Nolock) Where CodFuncionario In " & _Fl & ") " &
+
+                _Filtros += "And Codigo In (Select Codigo From " & _Global_BaseBk & "Zw_Inv_Hoja_Detalle With (Nolock)" & vbCrLf &
+                            "Where IdSector In (Select Id From " & _Global_BaseBk & "Zw_Inv_Sector With (Nolock) Where CodFuncionario In " & _Fl & " And IdInventario = " & _IdInventario & ") " &
                             "And IdInventario = " & _IdInventario & ")" & vbCrLf
             End If
-
-
 
             Consulta_sql = "Select Codigo,CodigoRap,CodigoTec,Descripcion,StFisicoUd1,Cant_Inventariada,Costo,Dif_Inv_Cantidad," &
                            "Total_Costo_Foto,Total_Costo_Inv,Dif_Inv_Costo,Recontado,NoInventariar," & vbCrLf &

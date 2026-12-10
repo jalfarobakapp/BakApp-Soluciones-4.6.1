@@ -1,4 +1,5 @@
-﻿Imports Gma.QrCodeNet.Encoding.DataEncodation
+﻿Imports BkSpecialPrograms.Modulo_Precios_Costos
+Imports Gma.QrCodeNet.Encoding.DataEncodation
 
 Public Class Cl_FacAuto_NVV
 
@@ -1187,10 +1188,6 @@ Delete MAEEDO Where TIDO = '{_Tido}' And NUDO = '{_Nudo}' And ENDO = 'XXXXXXXXXX
 
                     If CBool(_Tbl_Saldo_Facturar.Rows.Count) Then
 
-                        'Dim _Empresa As String = Mod_Empresa
-                        'Dim _Sucursal As String = Mod_Sucursal
-                        'Dim _Bodega As String = Mod_Bodega
-
                         Dim _CampoPrecio As String
 
                         If _Meardo = "N" Then ' Neto
@@ -1199,154 +1196,10 @@ Delete MAEEDO Where TIDO = '{_Tido}' And NUDO = '{_Nudo}' And ENDO = 'XXXXXXXXXX
                             _CampoPrecio = "PPPRBR"
                         End If
 
-                        Consulta_Sql = "Select * From MAEEDO Where IDMAEEDO = " & _Idmaeedo_Origen & vbCrLf &
-                                       vbCrLf &
-                                       "Select Distinct Ddo.*," & vbCrLf &
-                                       "Case TIPR" & vbCrLf &
-                                       "When 'SSN' Then Case When UDTRPR = 1 Then CAPRCO1-CAPREX1 ELSE CAPRCO2-CAPREX2 End" & vbCrLf &
-                                       "Else Case PRCT" & vbCrLf &
-                                       "When 0 Then Case When UDTRPR = 1 Then Det.Caprco1_Real Else Det.Caprco2_Real End" & vbCrLf &
-                                       "Else Case When UDTRPR = 1 Then CAPRCO1-CAPREX1 ELSE CAPRCO2-CAPREX2 End" & vbCrLf &
-                                       "End" & vbCrLf &
-                                       "End As 'Cantidad'," & vbCrLf &
-                                       "Case PRCT When 0 Then Det.Caprco1_Real Else CAPRCO1-CAPREX1 End As 'CantUd1_Pickea'," & vbCrLf &
-                                       "Case PRCT When 0 Then Det.Caprco2_Real Else CAPRCO1-CAPREX1 End As 'CantUd2_Pickea'," & vbCrLf &
-                                       "Cast(1 As Bit) As DesdePickeo," & vbCrLf &
-                                       "CAPRCO1-CAPREX1 As 'CantUd1_Dori',CAPRCO2-CAPREX2 As 'CantUd2_Dori'," & vbCrLf &
-                                       "--Case WHEN UDTRPR = 1 Then PPPRNE Else PPPRNE*RLUDPR End AS 'Precio'," & vbCrLf &
-                                       "PPPRNE AS 'Precio'," & vbCrLf &
-                                       "0 As Id_Oferta,'' As Oferta,0 As Es_Padre_Oferta,0 As Padre_Oferta,0 As Hijo_Oferta,0 As Cantidad_Oferta,0 As Porcdesc_Oferta," & vbCrLf &
-                                       "Isnull(Det.RtuVariable,0) As 'RtuVariable'" & vbCrLf &
-                                       "From MAEDDO Ddo With ( NOLOCK )" & vbCrLf &
-                                       "Left Join " & _Global_BaseBk & "Zw_Stmp_Det Det On Ddo.IDMAEDDO = Det.Idmaeddo" & vbCrLf &
-                                       "Where IDMAEEDO = " & _Idmaeedo_Origen & " AND ( ESLIDO<>'C' OR ESFALI='I' ) --AND TICT = ''" & vbCrLf &
-                                       "Order by IDMAEEDO,IDMAEDDO " & vbCrLf &
-                                       vbCrLf &
-                                       "Select * From MAEIMLI Where IDMAEEDO = " & _Idmaeedo_Origen & vbCrLf &
-                                       vbCrLf &
-                                       "Select * From MAEDTLI Where IDMAEEDO = " & _Idmaeedo_Origen & vbCrLf &
-                                       vbCrLf &
-                                       "Select TOP 1 * From MAEEDOOB Where IDMAEEDO = " & _Idmaeedo_Origen
+                        Dim _Emp As String = _Row_Documento.Item("EMPRESA")
+                        Dim _Suc As String = _Row_Documento.Item("SUDO")
 
-
-                        Consulta_Sql = $"
-Select * From MAEEDO Where IDMAEEDO = {_Idmaeedo_Origen}
-
-;WITH CTE_PESO_DESPACHO AS
-(
-    SELECT
-        D.IDMAEEDO,
-        SUM(
-            CASE D.PRCT
-                WHEN 0 THEN ISNULL(Det.Caprco1_Real,0)
-                ELSE ISNULL(D.CAPRCO1-D.CAPREX1,0)
-            END * ISNULL(Mp.PESOUBIC,0)
-        ) AS PesoTotal
-    FROM MAEDDO D WITH (NOLOCK)
-        LEFT JOIN {_Global_BaseBk}Zw_Stmp_Det Det
-            ON D.IDMAEDDO = Det.Idmaeddo
-        LEFT JOIN MAEPR Mp
-            ON Mp.KOPR = D.KOPRCT
-    WHERE D.IDMAEEDO = {_Idmaeedo_Origen}
-      AND D.TIPR <> 'SSN'
-      AND (D.ESLIDO <> 'C' OR D.ESFALI = 'I')
-    GROUP BY D.IDMAEEDO
-)
-
-SELECT DISTINCT
-       Ddo.*,
-
-       CASE
-
-           -- Línea DESPACHO
-           WHEN Ddo.TIPR = 'SSN'
-                AND EXISTS (
-                    SELECT 1
-                    FROM {_Global_BaseBk}Zw_Despachos_DespCm X
-                    WHERE X.CodDespacho = Ddo.KOPRCT
-                )
-           THEN ISNULL(Peso.PesoTotal,0)
-
-           -- SSN normales
-           WHEN Ddo.TIPR = 'SSN'
-           THEN CASE
-                    WHEN UDTRPR = 1
-                        THEN CAPRCO1-CAPREX1
-                    ELSE CAPRCO2-CAPREX2
-                END
-
-           -- Productos normales
-           ELSE
-               CASE PRCT
-                   WHEN 0
-                       THEN CASE
-                               WHEN UDTRPR = 1
-                                   THEN Det.Caprco1_Real
-                               ELSE Det.Caprco2_Real
-                            END
-                   ELSE CASE
-                            WHEN UDTRPR = 1
-                                THEN CAPRCO1-CAPREX1
-                            ELSE CAPRCO2-CAPREX2
-                        END
-               END
-       END AS Cantidad,
-
-       CASE PRCT
-            WHEN 0 THEN Det.Caprco1_Real
-            ELSE CAPRCO1-CAPREX1
-       END AS CantUd1_Pickea,
-
-       CASE PRCT
-            WHEN 0 THEN Det.Caprco2_Real
-            ELSE CAPRCO2-CAPREX2
-       END AS CantUd2_Pickea,
-
-       CAST(1 AS BIT) AS DesdePickeo,
-
-       CAPRCO1-CAPREX1 AS CantUd1_Dori,
-       CAPRCO2-CAPREX2 AS CantUd2_Dori,
-
-       {_CampoPrecio} AS Precio,
-       0 As Id_Oferta,
-       '' As Oferta,
-       0 As Es_Padre_Oferta,
-       0 As Padre_Oferta,
-       0 As Hijo_Oferta,
-       0 As Cantidad_Oferta,
-       0 As Porcdesc_Oferta,
-
-       ISNULL(Det.RtuVariable,0) As RtuVariable,
-       Dsp.CodDespacho,
-       Mp.PESOUBIC
-
-FROM MAEDDO Ddo WITH (NOLOCK)
-
-     LEFT JOIN {_Global_BaseBk}Zw_Stmp_Det Det
-        ON Ddo.IDMAEDDO = Det.Idmaeddo
-
-     LEFT JOIN {_Global_BaseBk}Zw_Despachos_DespCm Dsp
-        ON Dsp.CodDespacho = Ddo.KOPRCT
-
-     LEFT JOIN MAEPR Mp
-        ON Mp.KOPR = Ddo.KOPRCT
-
-     LEFT JOIN CTE_PESO_DESPACHO Peso
-        ON Peso.IDMAEEDO = Ddo.IDMAEEDO
-
-WHERE Ddo.IDMAEEDO = {_Idmaeedo_Origen}
-  AND (Ddo.ESLIDO <> 'C' OR Ddo.ESFALI = 'I')
-
-ORDER BY Ddo.IDMAEEDO,
-         Ddo.IDMAEDDO
-
-Select * From MAEIMLI Where IDMAEEDO = {_Idmaeedo_Origen}
-
-Select * From MAEDTLI Where IDMAEEDO = {_Idmaeedo_Origen}
-
-Select TOP 1 * From MAEEDOOB Where IDMAEEDO = {_Idmaeedo_Origen}
-"
-
+                        Consulta_Sql = Fx_Consulta_Sql_Crea_Documento(_Idmaeedo_Origen, _CampoPrecio, _Emp, _Suc)
 
                         'Falta revisar el campo SUBTIDO, ya que al parecer se guardan datos dependiendo del tipo de FCC por ejemplo si tiene derecho a credito fiscal
                         'Falta campo FECHATRIB = Fecha de ingreso
@@ -1603,6 +1456,176 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
         End Try
 
         Return _Mensaje
+
+    End Function
+
+    Function Fx_Consulta_Sql_Crea_Documento(_Idmaeedo_Origen As Integer,
+                                            _CampoPrecio As String,
+                                            _Empresa As String,
+                                            _Sucursal As String) As String
+
+        Dim _Consulta_Sql As String
+
+        Dim _ObligaPonerProductoDespacho As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Despachos_Configuracion",
+                                                                        "ObligaPonerProductoDespacho",
+                                                                        $"Empresa = '{_Empresa}' And Sucursal = '{_Sucursal}'")
+
+        If _ObligaPonerProductoDespacho Then
+
+            _Consulta_Sql = $"
+Select * From MAEEDO Where IDMAEEDO = {_Idmaeedo_Origen}
+
+;WITH CTE_PESO_DESPACHO AS
+(
+    SELECT
+        D.IDMAEEDO,
+        SUM(
+            CASE D.PRCT
+                WHEN 0 THEN ISNULL(Det.Caprco1_Real,0)
+                ELSE ISNULL(D.CAPRCO1-D.CAPREX1,0)
+            END * ISNULL(Mp.PESOUBIC,0)
+        ) AS PesoTotal
+    FROM MAEDDO D WITH (NOLOCK)
+        LEFT JOIN {_Global_BaseBk}Zw_Stmp_Det Det
+            ON D.IDMAEDDO = Det.Idmaeddo
+        LEFT JOIN MAEPR Mp
+            ON Mp.KOPR = D.KOPRCT
+    WHERE D.IDMAEEDO = {_Idmaeedo_Origen}
+      AND D.TIPR <> 'SSN'
+      AND (D.ESLIDO <> 'C' OR D.ESFALI = 'I')
+    GROUP BY D.IDMAEEDO
+)
+
+SELECT DISTINCT
+       Ddo.*,
+
+       CASE
+
+           -- Línea DESPACHO
+           WHEN Ddo.TIPR = 'SSN'
+                AND EXISTS (
+                    SELECT 1
+                    FROM {_Global_BaseBk}Zw_Despachos_DespCm X
+                    WHERE X.CodDespacho = Ddo.KOPRCT
+                )
+           THEN ISNULL(Peso.PesoTotal,0)
+
+           -- SSN normales
+           WHEN Ddo.TIPR = 'SSN'
+           THEN CASE
+                    WHEN UDTRPR = 1
+                        THEN CAPRCO1-CAPREX1
+                    ELSE CAPRCO2-CAPREX2
+                END
+
+           -- Productos normales
+           ELSE
+               CASE PRCT
+                   WHEN 0
+                       THEN CASE
+                               WHEN UDTRPR = 1
+                                   THEN Det.Caprco1_Real
+                               ELSE Det.Caprco2_Real
+                            END
+                   ELSE CASE
+                            WHEN UDTRPR = 1
+                                THEN CAPRCO1-CAPREX1
+                            ELSE CAPRCO2-CAPREX2
+                        END
+               END
+       END AS Cantidad,
+
+       CASE PRCT
+            WHEN 0 THEN Det.Caprco1_Real
+            ELSE CAPRCO1-CAPREX1
+       END AS CantUd1_Pickea,
+
+       CASE PRCT
+            WHEN 0 THEN Det.Caprco2_Real
+            ELSE CAPRCO2-CAPREX2
+       END AS CantUd2_Pickea,
+
+       CAST(1 AS BIT) AS DesdePickeo,
+
+       CAPRCO1-CAPREX1 AS CantUd1_Dori,
+       CAPRCO2-CAPREX2 AS CantUd2_Dori,
+
+       {_CampoPrecio} AS Precio,
+       0 As Id_Oferta,
+       '' As Oferta,
+       0 As Es_Padre_Oferta,
+       0 As Padre_Oferta,
+       0 As Hijo_Oferta,
+       0 As Cantidad_Oferta,
+       0 As Porcdesc_Oferta,
+
+       ISNULL(Det.RtuVariable,0) As RtuVariable,
+       Dsp.CodDespacho,
+       Mp.PESOUBIC
+
+FROM MAEDDO Ddo WITH (NOLOCK)
+
+     LEFT JOIN {_Global_BaseBk}Zw_Stmp_Det Det
+        ON Ddo.IDMAEDDO = Det.Idmaeddo
+
+     LEFT JOIN {_Global_BaseBk}Zw_Despachos_DespCm Dsp
+        ON Dsp.CodDespacho = Ddo.KOPRCT
+
+     LEFT JOIN MAEPR Mp
+        ON Mp.KOPR = Ddo.KOPRCT
+
+     LEFT JOIN CTE_PESO_DESPACHO Peso
+        ON Peso.IDMAEEDO = Ddo.IDMAEEDO
+
+WHERE Ddo.IDMAEEDO = {_Idmaeedo_Origen}
+  AND (Ddo.ESLIDO <> 'C' OR Ddo.ESFALI = 'I')
+
+ORDER BY Ddo.IDMAEEDO,
+         Ddo.IDMAEDDO
+
+Select * From MAEIMLI Where IDMAEEDO = {_Idmaeedo_Origen}
+
+Select * From MAEDTLI Where IDMAEEDO = {_Idmaeedo_Origen}
+
+Select TOP 1 * From MAEEDOOB Where IDMAEEDO = {_Idmaeedo_Origen}
+"
+
+        Else
+
+            _Consulta_Sql = $"
+Select * From MAEEDO Where IDMAEEDO = {_Idmaeedo_Origen}
+
+Select Distinct Ddo.*,
+        Case TIPR
+            When 'SSN' Then Case When UDTRPR = 1 Then CAPRCO1-CAPREX1 ELSE CAPRCO2-CAPREX2 End
+            Else Case PRCT
+        When 0 Then Case When UDTRPR = 1 Then Det.Caprco1_Real Else Det.Caprco2_Real End
+        Else Case When UDTRPR = 1 Then CAPRCO1-CAPREX1 ELSE CAPRCO2-CAPREX2 End
+        End
+        End As 'Cantidad',
+        Case PRCT When 0 Then Det.Caprco1_Real Else CAPRCO1-CAPREX1 End As 'CantUd1_Pickea',
+        Case PRCT When 0 Then Det.Caprco2_Real Else CAPRCO1-CAPREX1 End As 'CantUd2_Pickea',
+        Cast(1 As Bit) As DesdePickeo,
+        CAPRCO1-CAPREX1 As 'CantUd1_Dori',CAPRCO2-CAPREX2 As 'CantUd2_Dori',
+        --Case WHEN UDTRPR = 1 Then PPPRNE Else PPPRNE*RLUDPR End AS 'Precio',
+        PPPRNE AS 'Precio',
+        0 As Id_Oferta,'' As Oferta,0 As Es_Padre_Oferta,0 As Padre_Oferta,0 As Hijo_Oferta,0 As Cantidad_Oferta,0 As Porcdesc_Oferta,
+        Isnull(Det.RtuVariable,0) As 'RtuVariable'
+From MAEDDO Ddo With ( NOLOCK )
+    Left Join {_Global_BaseBk}Zw_Stmp_Det Det On Ddo.IDMAEDDO = Det.Idmaeddo
+        Where IDMAEEDO = {_Idmaeedo_Origen} AND ( ESLIDO<>'C' OR ESFALI='I' ) --AND TICT = ''
+Order by IDMAEEDO,IDMAEDDO 
+
+Select * From MAEIMLI Where IDMAEEDO = {_Idmaeedo_Origen}
+
+Select * From MAEDTLI Where IDMAEEDO = {_Idmaeedo_Origen}
+
+Select TOP 1 * From MAEEDOOB Where IDMAEEDO = {_Idmaeedo_Origen}
+"
+
+        End If
+
+        Return _Consulta_Sql
 
     End Function
 

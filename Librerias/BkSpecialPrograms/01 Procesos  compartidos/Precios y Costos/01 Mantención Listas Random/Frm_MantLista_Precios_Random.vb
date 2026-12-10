@@ -353,7 +353,7 @@ Public Class Frm_MantLista_Precios_Random
 
                 _Codigo = Fm.Pro_RowProducto.Item("KOPR")
 
-                Dim _Bloqueapr As String = Fm.Pro_RowProducto.Item("BLOQUEAPR")
+                Dim _Bloqueapr As String = NuloPorNro(Fm.Pro_RowProducto.Item("BLOQUEAPR"), "")
                 Dim _RevBloqueo As Boolean = False
                 Dim _Msg As String
 

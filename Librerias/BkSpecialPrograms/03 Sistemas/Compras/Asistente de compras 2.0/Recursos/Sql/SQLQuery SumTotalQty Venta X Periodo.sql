@@ -24,12 +24,13 @@ SELECT      Cast('' As Varchar(20)) As Codigo_Nodo_Madre,
 	       	),2) As 'CantUd2'
 			Into #Paso
        FROM MAEDDO WITH ( NOLOCK )  
-       --INNER JOIN MAEEDO AS EDO ON IDMAEEDO=EDO.IDMAEEDO  
+       -- INNER JOIN MAEEDO AS EDO ON IDMAEEDO=EDO.IDMAEEDO  
        WHERE EMPRESA= @Empresa AND FEEMLI BETWEEN @Fecha1 And @Fecha2
-       AND 
-       TIDO IN  
-	   ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV',
-	    'GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')
+       -- AND 
+       -- TIDO IN  
+	   -- ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV',
+       -- 'GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')
+       #Filtro_Documentos# 
 	   #Filtro_Bodega#
 	   #Filtro_Codigo#
        

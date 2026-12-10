@@ -873,6 +873,12 @@ Public Class Frm_Stmp_IncNVVPicking
                     Consulta_sql = $"Update {_Global_BaseBk}Zw_Docu_Ent Set Pickear = 0 Where Idmaeedo = {_Idmaeedo}"
                     _Sql.Ej_consulta_IDU(Consulta_sql)
 
+                    Consulta_sql = $"Update MAEEDO Set TIDO = 'COV' Where IDMAEEDO = {_Idmaeedo}" & vbCrLf &
+                                   $"Update MAEDDO Set TIDO = 'COV' Where IDMAEEDO = {_Idmaeedo}" & vbCrLf &
+                                   $"Update {_Global_BaseBk}Zw_Docu_Ent Set Tido = 'COV' Where Idmaeedo = {_Idmaeedo}" & vbCrLf &
+                                   $"Update {_Global_BaseBk}Zw_Docu_Det Set Tido = 'COV' Where Idmaeedo = {_Idmaeedo}"
+                    _Sql.Fx_Eje_Condulta_Insert_Update_Delte_TRANSACCION(Consulta_sql)
+
                     For Each _Hijo As LsValiciones.Mensajes In _LsHijos
 
                         Dim _Row As DataRow = _Hijo.Tag
@@ -883,8 +889,8 @@ Public Class Frm_Stmp_IncNVVPicking
                         _Empresa = _Row.Item("EMPRESA")
                         _Sucursal = _Row.Item("SUDO")
 
-                        'Dim _Pickear As Boolean = _Fila.Item("EnvPickeo")
-                        'Dim _Facturar As Boolean = _Fila.Item("Facturar")
+                        Consulta_sql = $"Update MAEDDO Set TIDOPA = 'COV' Where IDMAEEDO = {_Idmaeedo} And TIDOPA <> ''"
+                        _Sql.Ej_consulta_IDU(Consulta_sql)
 
                         If _Pickear Then
 

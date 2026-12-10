@@ -25,6 +25,9 @@ Public Class Frm_Crear_Entidad_Mt
     Public Property Cl_Maeen_Edit As New Tablas_Entidades.Maeen
     Public Property Zw_Entidades As New Zw_Entidades
 
+    Private _Zw_Entidades_Ori As Zw_Entidades
+
+
     Public Property CreaNuevaEntidad() As Boolean
     Public Property CrearEntidad() As Boolean
     Public Property EditarEntidad() As Boolean
@@ -931,6 +934,7 @@ Public Class Frm_Crear_Entidad_Mt
             End With
 
             Dim _ListCamposModificados As New List(Of String)
+            Dim _ListCamposModificados_Zw_Entidades As New List(Of String)
 
             _ListCamposModificados = Fx_ObtenerCamposModificados_Maeen()
 
@@ -1197,6 +1201,7 @@ Public Class Frm_Crear_Entidad_Mt
                     .ImpNoCobraVta = Chk_ImpNoCobraVta.Checked
                     .ImpNoCobraVtaStr = Txt_ImpNoCobraVtaStr.Tag
                     .EsCiaSeguro = Chk_EsCiaSeguro.Checked
+                    .NoCobrarDespachoAuto = Chk_NoCobrarDespachoAuto.Checked
 
                     If _CreaNuevaEntidad Then
 
@@ -1228,6 +1233,7 @@ Public Class Frm_Crear_Entidad_Mt
                                    ",ImpNoCobraVta = " & Convert.ToInt32(.ImpNoCobraVta) & vbCrLf &
                                    ",ImpNoCobraVtaStr = '" & .ImpNoCobraVtaStr & "'" & vbCrLf &
                                    ",EsCiaSeguro = " & Convert.ToInt32(.EsCiaSeguro) & vbCrLf &
+                                   ",NoCobrarDespachoAuto = " & Convert.ToInt32(.NoCobrarDespachoAuto) & vbCrLf &
                                    "Where CodEntidad = '" & .CodEntidad & "' And CodSucEntidad = '" & .CodSucEntidad & "'"
 
                     Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
@@ -1249,6 +1255,8 @@ Public Class Frm_Crear_Entidad_Mt
                     End If
 
                 End With
+
+                _ListCamposModificados_Zw_Entidades = Fx_ObtenerCamposModificados_Zw_Entidades(_Zw_Entidades_Ori, Zw_Entidades)
 
             End If
 
@@ -1287,6 +1295,9 @@ Public Class Frm_Crear_Entidad_Mt
                 Fx_Add_Log_Gestion(FUNCIONARIO, Mod_Modalidad, "", 0, "CreaEntidad", "Rut: " & Txt_Rten.Text, "", "", Txt_Koen.Text.Trim, Txt_Suen.Text.Trim, False, FUNCIONARIO, False, 0, "")
             Else
                 For Each _Log As String In _ListCamposModificados
+                    Fx_Add_Log_Gestion(FUNCIONARIO, Mod_Modalidad, "", 0, "ModEntidad", _Log, "", "", Txt_Koen.Text.Trim, Txt_Suen.Text.Trim, False, FUNCIONARIO, False, 0, "")
+                Next
+                For Each _Log As String In _ListCamposModificados_Zw_Entidades
                     Fx_Add_Log_Gestion(FUNCIONARIO, Mod_Modalidad, "", 0, "ModEntidad", _Log, "", "", Txt_Koen.Text.Trim, Txt_Suen.Text.Trim, False, FUNCIONARIO, False, 0, "")
                 Next
             End If
@@ -1348,6 +1359,48 @@ Public Class Frm_Crear_Entidad_Mt
         Return _CamposModificados
     End Function
 
+    Private Function Fx_Clonar_Zw_Entidades(_Entidad As Zw_Entidades) As Zw_Entidades
+
+        Dim _Copia As New Zw_Entidades
+
+        For Each _Propiedad In GetType(Zw_Entidades).GetProperties()
+            _Propiedad.SetValue(_Copia, _Propiedad.GetValue(_Entidad))
+        Next
+
+        Return _Copia
+    End Function
+
+    Private Function Fx_ObtenerCamposModificados_Zw_Entidades(
+    _Original As Zw_Entidades,
+    _Editada As Zw_Entidades) As List(Of String)
+
+        Dim _CamposModificados As New List(Of String)
+
+        If _Original Is Nothing OrElse _Editada Is Nothing Then
+            Return _CamposModificados
+        End If
+
+        For Each _Propiedad In GetType(Zw_Entidades).GetProperties()
+
+            Dim _ValorOriginal = _Propiedad.GetValue(_Original)
+            Dim _ValorEditado = _Propiedad.GetValue(_Editada)
+
+            If TypeOf _ValorOriginal Is String Then
+                _ValorOriginal = _ValorOriginal.ToString().Trim()
+            End If
+
+            If TypeOf _ValorEditado Is String Then
+                _ValorEditado = _ValorEditado.ToString().Trim()
+            End If
+
+            If Not Object.Equals(_ValorOriginal, _ValorEditado) Then
+                _CamposModificados.Add(
+                $"Campo: {_Propiedad.Name}, Original: {_ValorOriginal}, Modificado: {_ValorEditado}")
+            End If
+        Next
+
+        Return _CamposModificados
+    End Function
     Function Fx_DiaCobra() As String
 
         Dim _Diacobra As String
@@ -1824,6 +1877,7 @@ Public Class Frm_Crear_Entidad_Mt
             If _Existe_Tbl_Entidades_Bakapp Then
 
                 Zw_Entidades = _Cl_Entidad.Fx_Llenar_Zw_Entidades(_Koen, _Suen)
+                _Zw_Entidades_Ori = Fx_Clonar_Zw_Entidades(Zw_Entidades)
 
                 If IsNothing(Zw_Entidades) Then
 
@@ -1861,6 +1915,7 @@ Public Class Frm_Crear_Entidad_Mt
                     Chk_ImpNoCobraVta.Checked = .ImpNoCobraVta
                     Txt_ImpNoCobraVtaStr.Tag = .ImpNoCobraVtaStr
                     Chk_EsCiaSeguro.Checked = .EsCiaSeguro
+                    Chk_NoCobrarDespachoAuto.Checked = .NoCobrarDespachoAuto
 
                     If .ImpNoCobraVta Then
                         Txt_ImpNoCobraVtaStr.Text = .ImpNoCobraVtaStr & " - " & _Sql.Fx_Trae_Dato("TABIM", "NOKOIM", "KOIM = '" & Txt_ImpNoCobraVtaStr.Tag & "'")
@@ -3114,6 +3169,11 @@ Public Class Frm_Crear_Entidad_Mt
 
         Fm.Dispose()
 
+    End Sub
+
+    Private Sub Btn_Modificar_NoCobrarDespAuto_Click(sender As Object, e As EventArgs) Handles Btn_Modificar_NoCobrarDespAuto.Click
+        Chk_NoCobrarDespachoAuto.Enabled = Fx_Tiene_Permiso(Me, "CfEnt040")
+        Btn_Modificar_NoCobrarDespAuto.Enabled = Not Chk_NoCobrarDespachoAuto.Enabled
     End Sub
 
     Private Sub Sb_Grilla_Maennmail_MouseDown(sender As System.Object, e As System.Windows.Forms.MouseEventArgs)

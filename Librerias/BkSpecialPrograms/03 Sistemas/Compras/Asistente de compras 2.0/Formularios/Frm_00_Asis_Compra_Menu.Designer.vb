@@ -1792,7 +1792,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 27.84314!))
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.39216!))
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 41.96078!))
-        Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 262.0!))
+        Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 264.0!))
         Me.TableLayoutPanel7.Controls.Add(Me.Rd_Costo_Lista_Proveedor, 2, 0)
         Me.TableLayoutPanel7.Controls.Add(Me.Rd_Costo_Ultimo_Documento_Seleccionado, 1, 0)
         Me.TableLayoutPanel7.Controls.Add(Me.LabelX8, 0, 0)
@@ -1815,7 +1815,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Rd_Costo_Lista_Proveedor.CheckBoxStyle = DevComponents.DotNetBar.eCheckBoxStyle.RadioButton
         Me.Rd_Costo_Lista_Proveedor.FocusCuesEnabled = False
         Me.Rd_Costo_Lista_Proveedor.ForeColor = System.Drawing.Color.Black
-        Me.Rd_Costo_Lista_Proveedor.Location = New System.Drawing.Point(197, 3)
+        Me.Rd_Costo_Lista_Proveedor.Location = New System.Drawing.Point(196, 3)
         Me.Rd_Costo_Lista_Proveedor.Name = "Rd_Costo_Lista_Proveedor"
         Me.Rd_Costo_Lista_Proveedor.Size = New System.Drawing.Size(88, 20)
         Me.Rd_Costo_Lista_Proveedor.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
@@ -1837,7 +1837,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.ForeColor = System.Drawing.Color.Black
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.Location = New System.Drawing.Point(53, 3)
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.Name = "Rd_Costo_Ultimo_Documento_Seleccionado"
-        Me.Rd_Costo_Ultimo_Documento_Seleccionado.Size = New System.Drawing.Size(138, 20)
+        Me.Rd_Costo_Ultimo_Documento_Seleccionado.Size = New System.Drawing.Size(137, 20)
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.TabIndex = 56
         Me.Rd_Costo_Ultimo_Documento_Seleccionado.Text = "Desde la última GRC/OCC/FCC"
@@ -1863,7 +1863,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Cmb_Lista_de_costos.ForeColor = System.Drawing.Color.Black
         Me.Cmb_Lista_de_costos.FormattingEnabled = True
         Me.Cmb_Lista_de_costos.ItemHeight = 16
-        Me.Cmb_Lista_de_costos.Location = New System.Drawing.Point(302, 3)
+        Me.Cmb_Lista_de_costos.Location = New System.Drawing.Point(301, 3)
         Me.Cmb_Lista_de_costos.Name = "Cmb_Lista_de_costos"
         Me.Cmb_Lista_de_costos.Size = New System.Drawing.Size(210, 22)
         Me.Cmb_Lista_de_costos.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled

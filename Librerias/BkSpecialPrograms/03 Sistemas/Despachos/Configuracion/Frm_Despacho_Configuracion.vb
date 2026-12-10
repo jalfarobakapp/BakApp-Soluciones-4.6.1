@@ -80,7 +80,7 @@ Public Class Frm_Despacho_Configuracion
 
     End Sub
 
-    Private Sub Chk_ObligaPonerProductoDespacho_CheckedChanged(sender As Object, e As CheckBoxChangeEventArgs) 'Handles Chk_ObligaPonerProductoDespacho.CheckedChanged
+    Private Sub Chk_ObligaPonerProductoDespacho_CheckedChanged(sender As Object, e As EventArgs) 'Handles Chk_ObligaPonerProductoDespacho.CheckedChanged
         Btn_ObligaPonerProductoDespacho.Enabled = Chk_ObligaPonerProductoDespacho.Checked
     End Sub
 

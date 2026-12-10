@@ -1,5 +1,6 @@
 ﻿Imports System.Windows.Forms.DataVisualization.Charting
 Imports DevComponents.DotNetBar
+Imports DocumentFormat.OpenXml.Office.Word
 
 Public Class Frm_EstadisticaProducto
 
@@ -2160,8 +2161,11 @@ Public Class Frm_EstadisticaProducto
             Dim _Filtro_Documentos As String
 
             'If Chk_Incluir_Salidas_GDI_OT.Checked Then
-            _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
+            _Filtro_Documentos = "And (TIDO IN ('FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ','FEE','BLV','BLX','BSV','GDV','GDP','NCE','NCV','NCX','NCZ','NEV') Or " &
                                           "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
+
+            'DocVentas = "('BLV','BSV','BLX','FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ'," &
+            '             "'RIN','ESC','FEE','NCV','NCX','NCZ','NEV','NCE')"
             'Else
             '_Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
             'End If

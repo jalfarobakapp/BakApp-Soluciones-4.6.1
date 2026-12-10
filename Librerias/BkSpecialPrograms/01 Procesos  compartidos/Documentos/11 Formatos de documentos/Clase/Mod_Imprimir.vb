@@ -369,10 +369,53 @@ Module Mod_Imprimir
 
         Try
 
+
+            Consulta_sql = $"
+;WITH CTE_Documentos AS
+(
+    -- Documento inicial
+    SELECT
+        E.IDMAEEDO,
+        D.IDMAEDDO,
+        D.IDRST,
+        0 AS Nivel
+    FROM MAEEDO E
+    INNER JOIN MAEDDO D ON D.IDMAEEDO = E.IDMAEEDO
+    WHERE E.IDMAEEDO = {_Idmaeedo}
+
+    UNION ALL
+
+    -- Documentos padres
+    SELECT
+        DPadre.IDMAEEDO,
+        DPadre.IDMAEDDO,
+        DPadre.IDRST,
+        C.Nivel + 1
+    FROM CTE_Documentos C
+        INNER JOIN MAEDDO DPadre
+            ON DPadre.IDMAEDDO = C.IDRST
+    WHERE C.IDRST > 0
+)
+
+SELECT DISTINCT
+       Nivel,
+       IDMAEEDO
+FROM CTE_Documentos
+ORDER BY Nivel, IDMAEEDO
+OPTION (MAXRECURSION 100)"
+
+            Dim _Tbl As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql)
+            Dim _Filtros_Idmaeedo = Generar_Filtro_IN(_Tbl, "", "IDMAEEDO", False, False, "")
+
+            'Consulta_sql = "Select Id, Idmaeedo, Nombre_Archivo, Fecha,DATALENGTH(Archivo) As Tamano,CodFuncionario" & vbCrLf &
+            '               "From " & _Global_BaseBk & "Zw_Docu_Archivos" & vbCrLf &
+            '               "Where Idmaeedo = " & _Idmaeedo & vbCrLf &
+            '               "Or Idmaeedo In (Select d2.IDMAEEDO From MAEDDO d1 Inner Join MAEDDO d2 On d1.IDRST = d2.IDMAEDDO Where d1.IDMAEEDO = " & _Idmaeedo & ")"
+
             Consulta_sql = "Select Id, Idmaeedo, Nombre_Archivo, Fecha,DATALENGTH(Archivo) As Tamano,CodFuncionario" & vbCrLf &
                            "From " & _Global_BaseBk & "Zw_Docu_Archivos" & vbCrLf &
                            "Where Idmaeedo = " & _Idmaeedo & vbCrLf &
-                           "Or Idmaeedo In (Select d2.IDMAEEDO From MAEDDO d1 Inner Join MAEDDO d2 On d1.IDRST = d2.IDMAEDDO Where d1.IDMAEEDO = " & _Idmaeedo & ")"
+                           "Or Idmaeedo In " & _Filtros_Idmaeedo
 
             Dim _Tbl_Pdf As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql)
 

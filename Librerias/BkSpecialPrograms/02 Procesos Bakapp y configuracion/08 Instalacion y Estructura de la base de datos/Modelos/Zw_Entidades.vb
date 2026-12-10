@@ -28,4 +28,9 @@
     Public Property ImpNoCobraVta As Boolean
     Public Property ImpNoCobraVtaStr As String
     Public Property EsCiaSeguro As Boolean
+    Public Property Pais As String
+    Public Property Ciudad As String
+    Public Property Comuna As String
+    Public Property NoCobrarDespachoAuto As Boolean
+
 End Class

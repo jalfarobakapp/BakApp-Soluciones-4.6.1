@@ -183,6 +183,10 @@ Public Class Cl_Entidades
             .ImpNoCobraVta = _Row.Item("ImpNoCobraVta")
             .ImpNoCobraVtaStr = _Row.Item("ImpNoCobraVtaStr")
             .EsCiaSeguro = _Row.Item("EsCiaSeguro")
+            .Pais = _Row.Item("Pais")
+            .Ciudad = _Row.Item("Ciudad")
+            .Comuna = _Row.Item("Comuna")
+            .NoCobrarDespachoAuto = _Row.Item("NoCobrarDespachoAuto")
 
         End With
 
