@@ -92,8 +92,9 @@ Public Class Cl_MultiNVV
             msgFinal.EsCorrecto = False
             msgFinal.Mensaje = "Error general al procesar múltiples NVV."
             msgFinal.Detalle = ex.Message
+        Finally
+            VolverA_Mod_Original()
         End Try
-        VolverA_Mod_Original()
         Return msgFinal
     End Function
     Function sincronizar_permisos(Idmaeedo As Integer) As LsValiciones.Mensajes
@@ -175,7 +176,6 @@ DROP TABLE #TempRemotas;
 
         Try
 
-
             Mod_Empresa = CodEmpresa
             Mod_Modalidad = Modalidad
 
@@ -190,9 +190,10 @@ DROP TABLE #TempRemotas;
             Mod_ListaPrecioCosto = Mid(_Global_Row_Modalidad.Item("ELISTACOM"), 6, 3)
 
             _Mod.Sb_Actualiza_Formatos_X_Modalidad()
-
-
             _Mod.Sb_Actualizar_Variables_Modalidad(Mod_Modalidad)
+
+            _Global_Row_Configuracion_General = _Mod.Fx_Sql_Trae_Modalidad(Clas_Modalidades.Enum_Modalidad.General, "")
+            _Global_Row_Configuracion_Estacion = _Mod.Fx_Sql_Trae_Modalidad(Clas_Modalidades.Enum_Modalidad.Estacion, Mod_Modalidad)
 
         Catch ex As Exception
             Throw New Exception("Error durante el proceso de CambioEmpresa: " & ex.Message)

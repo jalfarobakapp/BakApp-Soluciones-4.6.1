@@ -140,6 +140,7 @@ Public Class Clas_Modalidades
                               ", Funcionario Activo: " & FUNCIONARIO & "-" & Nombre_funcionario_activo.Trim &
                               ", Modalidad: " & _Modalidad & ", BakApp Versión: " & _Global_Version_BakApp & "..." & Space(4) &
                               "(Conexión: " & _Global_NombreConexion.Trim & ",Base BakApp: " & _Global_BaseBk & "). Estación: " & _Global_Row_EstacionBk.Item("NombreEquipo")
+                _Global_Frm_Menu.Refresh()
 
             End If
 

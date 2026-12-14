@@ -18615,7 +18615,10 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                 _Sql.Ej_consulta_IDU(Consulta_sql)
 
                 Dim _FilasEliminar As DataGridViewRow = Grilla_Detalle.Rows(Grilla_Detalle.Rows.Count - 1)
-                Sb_Eliminar_Fila(_FilasEliminar, True)
+
+                If _FilasEliminar.Cells("Codigo").Value = _Cl_Despacho.Row_ProductoDespacho.Item("KOPR") Then
+                    Sb_Eliminar_Fila(_FilasEliminar, True)
+                End If
 
                 _Cl_Despacho = Nothing
 
@@ -29381,14 +29384,15 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
                     End If
 
-                    Dim _Koen = _RowEntidad.Item("KOEN").ToString.Trim
-                    Dim _Suen = _RowEntidad.Item("SUEN").ToString.Trim
+                    Dim _Koen = _RowEntidad.Item("KOEN").ToString
+                    Dim _Suen = _RowEntidad.Item("SUEN").ToString
 
                     Dim _Tipo_Envio As String = _Cl_Despacho.Row_Despacho.Item("Tipo_Envio")
-                    Dim _Transportista As String = _Cl_Despacho.Row_Despacho.Item("Transportista")
+                    Dim _Transportista As String = _Cl_Despacho.Row_Despacho.Item("Transportista").ToString.Trim
 
                     Dim _NoCobrarDespachoAuto As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Entidades", "NoCobrarDespachoAuto",
-                                                                            "CodEntidad = '" & _Koen & "' And CodSucEntidad = '" & _Suen & "'")
+                                                                            "CodEntidad = '" & _Koen & "' And CodSucEntidad = '" & _Suen & "'",
+                                                                            _Es_Boolean:=True)
 
                     If _NoCobrarDespachoAuto Then
                         MessageBoxEx.Show(Me, "Cliente sin cobro de despacho", "Despacho", MessageBoxButtons.OK, MessageBoxIcon.Information)
