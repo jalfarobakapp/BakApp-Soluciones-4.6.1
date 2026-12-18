@@ -1648,13 +1648,48 @@ DROP TABLE #Paso;
 #Region "CALCULO DE ROTACION POR PRODUCTOS"
 
                 Dim _Filtro_Documentos As String
+                Dim _Filtro_GDI_OT As String = String.Empty
+                Dim _Filtro_GAR As String = String.Empty
+                Dim _Filtro_GDI As String = String.Empty
+                Dim _Filtro_EspecialGDI As String = String.Empty
 
                 If Chk_Incluir_Salidas_GDI_OT.Checked Then
-                    _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
-                                          "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
-                Else
-                    _Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
+                    _Filtro_GDI_OT = "Or TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
                 End If
+
+                If Chk_Incluir_Salidas_GDI.Checked Then
+                    _Filtro_GDI = ",'GDI'"
+
+                    _Filtro_EspecialGDI = "AND (" & vbCrLf &
+                                            "D.TIDO <> 'GDI'" & vbCrLf &
+                                            "" & vbCrLf &
+                                            "Or EXISTS (" & vbCrLf &
+                                                "SELECT 1" & vbCrLf &
+                                                "FROM MAEEDO E" & vbCrLf &
+                                                "WHERE E.IDMAEEDO = D.IDMAEEDO" & vbCrLf &
+                                                  "AND E.SUBTIDO = ''" & vbCrLf &
+                                            ")" & vbCrLf &
+                                            ")"
+
+                End If
+
+                If Chk_Incluir_Salidas_GAR.Checked Then
+                    _Filtro_GAR = ",'GAR'"
+                End If
+
+                _Filtro_Documentos = "And D.TIDO IN (" & vbCrLf &
+                                     "'FCV','FDB','FDV','FDX','FDZ'," & vbCrLf &
+                                     "'FEV','FVL','FVT','FVX','FVZ'," & vbCrLf &
+                                     "'FEE','BLV','BLX','GDV','GDP'," & vbCrLf &
+                                     $"'NCE','NCV','NCX','NCZ','NEV'{_Filtro_GDI}{_Filtro_GAR})" & vbCrLf &
+                                      _Filtro_GDI_OT
+
+                'If Chk_Incluir_Salidas_GDI_OT.Checked Then
+                '    _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
+                '                          "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
+                'Else
+                '    _Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
+                'End If
 
 #Region "ROTACION POR PRODUCTO"
 
@@ -1689,6 +1724,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Sabado#", Convert.ToInt32(Chk_Sabado.Checked))
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1730,6 +1766,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1778,6 +1815,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1818,6 +1856,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1849,6 +1888,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2")
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1876,6 +1916,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2_Ult_3Mes")
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 
@@ -1900,6 +1941,7 @@ DROP TABLE #Paso;
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2_Ult_3Cio")
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDI)
 
                 Me.Refresh()
 

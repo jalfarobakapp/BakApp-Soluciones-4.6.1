@@ -536,6 +536,9 @@ Public Class Frm_Demonio_New
 
                 Case "RecalculoPPP"
 
+                    Dim _MovDiaAnterior As String = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Tmp_Prm_Informes", "Valor", "Informe = 'Demonio' And Campo = 'Chk_MovDiaAnterior' And NombreEquipo = '" & _NombreEquipo & "'", True)
+                    Boolean.TryParse(_MovDiaAnterior, _Cl_RecalculoPPP.MovDiaAnterior)
+
                     _Descripcion = _CI_Programacion.Resumen
                     _IndexImagen = 16
 

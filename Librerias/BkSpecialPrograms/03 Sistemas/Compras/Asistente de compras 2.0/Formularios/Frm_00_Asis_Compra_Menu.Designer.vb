@@ -248,6 +248,8 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.ButtonItem9 = New DevComponents.DotNetBar.ButtonItem()
         Me.Sw_BlocConfiguracion = New DevComponents.DotNetBar.Controls.SwitchButton()
         Me.LabelX33 = New DevComponents.DotNetBar.LabelX()
+        Me.Chk_Incluir_Salidas_GDI = New DevComponents.DotNetBar.Controls.CheckBoxX()
+        Me.Chk_Incluir_Salidas_GAR = New DevComponents.DotNetBar.Controls.CheckBoxX()
         CType(Me.Bar, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.TableLayoutPanel6.SuspendLayout()
         CType(Me.Dtp_Fecha_Movimientos_Hasta, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -826,10 +828,10 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.STabConfiguracion.ControlBox.MenuBox.Name = ""
         Me.STabConfiguracion.ControlBox.Name = ""
         Me.STabConfiguracion.ControlBox.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.STabConfiguracion.ControlBox.MenuBox, Me.STabConfiguracion.ControlBox.CloseBox})
+        Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel1)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel3)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel4)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel6)
-        Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel1)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel2)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel8)
         Me.STabConfiguracion.Controls.Add(Me.SuperTabControlPanel5)
@@ -1792,7 +1794,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 27.84314!))
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.39216!))
         Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 41.96078!))
-        Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 264.0!))
+        Me.TableLayoutPanel7.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 266.0!))
         Me.TableLayoutPanel7.Controls.Add(Me.Rd_Costo_Lista_Proveedor, 2, 0)
         Me.TableLayoutPanel7.Controls.Add(Me.Rd_Costo_Ultimo_Documento_Seleccionado, 1, 0)
         Me.TableLayoutPanel7.Controls.Add(Me.LabelX8, 0, 0)
@@ -1863,9 +1865,9 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Cmb_Lista_de_costos.ForeColor = System.Drawing.Color.Black
         Me.Cmb_Lista_de_costos.FormattingEnabled = True
         Me.Cmb_Lista_de_costos.ItemHeight = 16
-        Me.Cmb_Lista_de_costos.Location = New System.Drawing.Point(301, 3)
+        Me.Cmb_Lista_de_costos.Location = New System.Drawing.Point(300, 3)
         Me.Cmb_Lista_de_costos.Name = "Cmb_Lista_de_costos"
-        Me.Cmb_Lista_de_costos.Size = New System.Drawing.Size(210, 22)
+        Me.Cmb_Lista_de_costos.Size = New System.Drawing.Size(209, 22)
         Me.Cmb_Lista_de_costos.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Cmb_Lista_de_costos.TabIndex = 67
         '
@@ -1908,6 +1910,8 @@ Partial Class Frm_00_Asis_Compra_Menu
         'SuperTabControlPanel1
         '
         Me.SuperTabControlPanel1.CanvasColor = System.Drawing.Color.Empty
+        Me.SuperTabControlPanel1.Controls.Add(Me.Chk_Incluir_Salidas_GAR)
+        Me.SuperTabControlPanel1.Controls.Add(Me.Chk_Incluir_Salidas_GDI)
         Me.SuperTabControlPanel1.Controls.Add(Me.Dtp_Fecha_Vta_Desde)
         Me.SuperTabControlPanel1.Controls.Add(Me.Input_Ultimos_Meses_Vta_Promedio)
         Me.SuperTabControlPanel1.Controls.Add(Me.LabelX2)
@@ -1920,9 +1924,9 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.SuperTabControlPanel1.Controls.Add(Me.Dtp_Fecha_Vta_Hasta)
         Me.SuperTabControlPanel1.Controls.Add(Me.Btn_Bodega_Vta_Estudio)
         Me.SuperTabControlPanel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.SuperTabControlPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.SuperTabControlPanel1.Location = New System.Drawing.Point(0, 27)
         Me.SuperTabControlPanel1.Name = "SuperTabControlPanel1"
-        Me.SuperTabControlPanel1.Size = New System.Drawing.Size(802, 251)
+        Me.SuperTabControlPanel1.Size = New System.Drawing.Size(802, 224)
         Me.SuperTabControlPanel1.TabIndex = 0
         Me.SuperTabControlPanel1.TabItem = Me.Tab_CalVnta
         '
@@ -2180,7 +2184,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
-        Me.TableLayoutPanel1.Size = New System.Drawing.Size(501, 85)
+        Me.TableLayoutPanel1.Size = New System.Drawing.Size(456, 85)
         Me.TableLayoutPanel1.TabIndex = 52
         '
         'Chk_MostrarProdNoAsocBodegas
@@ -2195,7 +2199,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Chk_MostrarProdNoAsocBodegas.ForeColor = System.Drawing.Color.Black
         Me.Chk_MostrarProdNoAsocBodegas.Location = New System.Drawing.Point(3, 66)
         Me.Chk_MostrarProdNoAsocBodegas.Name = "Chk_MostrarProdNoAsocBodegas"
-        Me.Chk_MostrarProdNoAsocBodegas.Size = New System.Drawing.Size(495, 15)
+        Me.Chk_MostrarProdNoAsocBodegas.Size = New System.Drawing.Size(450, 15)
         Me.Chk_MostrarProdNoAsocBodegas.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Chk_MostrarProdNoAsocBodegas.TabIndex = 10014
         Me.Chk_MostrarProdNoAsocBodegas.Text = "Mostrar productos que no esten asociados a las bodegas seleccionadas"
@@ -2212,7 +2216,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Chk_Incluir_Salidas_GDI_OT.ForeColor = System.Drawing.Color.Black
         Me.Chk_Incluir_Salidas_GDI_OT.Location = New System.Drawing.Point(3, 45)
         Me.Chk_Incluir_Salidas_GDI_OT.Name = "Chk_Incluir_Salidas_GDI_OT"
-        Me.Chk_Incluir_Salidas_GDI_OT.Size = New System.Drawing.Size(495, 15)
+        Me.Chk_Incluir_Salidas_GDI_OT.Size = New System.Drawing.Size(450, 15)
         Me.Chk_Incluir_Salidas_GDI_OT.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Chk_Incluir_Salidas_GDI_OT.TabIndex = 10013
         Me.Chk_Incluir_Salidas_GDI_OT.Text = "Incluir salidas hacia producción para el estudio (GDI hacia ODT)"
@@ -2229,7 +2233,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Chk_Rotacion_Con_Ent_Excluidas.ForeColor = System.Drawing.Color.Black
         Me.Chk_Rotacion_Con_Ent_Excluidas.Location = New System.Drawing.Point(3, 24)
         Me.Chk_Rotacion_Con_Ent_Excluidas.Name = "Chk_Rotacion_Con_Ent_Excluidas"
-        Me.Chk_Rotacion_Con_Ent_Excluidas.Size = New System.Drawing.Size(495, 15)
+        Me.Chk_Rotacion_Con_Ent_Excluidas.Size = New System.Drawing.Size(450, 15)
         Me.Chk_Rotacion_Con_Ent_Excluidas.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Chk_Rotacion_Con_Ent_Excluidas.TabIndex = 53
         Me.Chk_Rotacion_Con_Ent_Excluidas.Text = "Rotación incluye ventas a Entidades Excluidas (recomendado solo para importacione" &
@@ -2247,7 +2251,7 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.Chk_Sumar_Rotacion_Hermanos.ForeColor = System.Drawing.Color.Black
         Me.Chk_Sumar_Rotacion_Hermanos.Location = New System.Drawing.Point(3, 3)
         Me.Chk_Sumar_Rotacion_Hermanos.Name = "Chk_Sumar_Rotacion_Hermanos"
-        Me.Chk_Sumar_Rotacion_Hermanos.Size = New System.Drawing.Size(495, 15)
+        Me.Chk_Sumar_Rotacion_Hermanos.Size = New System.Drawing.Size(450, 15)
         Me.Chk_Sumar_Rotacion_Hermanos.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Chk_Sumar_Rotacion_Hermanos.TabIndex = 53
         Me.Chk_Sumar_Rotacion_Hermanos.Text = "Sumar rotación de hermanos (agrupar en un solo producto)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
@@ -4140,6 +4144,40 @@ Partial Class Frm_00_Asis_Compra_Menu
         Me.LabelX33.TabIndex = 117
         Me.LabelX33.Text = "Configuración"
         '
+        'Chk_Incluir_Salidas_GDI
+        '
+        Me.Chk_Incluir_Salidas_GDI.BackColor = System.Drawing.Color.Transparent
+        '
+        '
+        '
+        Me.Chk_Incluir_Salidas_GDI.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Chk_Incluir_Salidas_GDI.CheckBoxImageChecked = CType(resources.GetObject("Chk_Incluir_Salidas_GDI.CheckBoxImageChecked"), System.Drawing.Image)
+        Me.Chk_Incluir_Salidas_GDI.FocusCuesEnabled = False
+        Me.Chk_Incluir_Salidas_GDI.ForeColor = System.Drawing.Color.Black
+        Me.Chk_Incluir_Salidas_GDI.Location = New System.Drawing.Point(471, 127)
+        Me.Chk_Incluir_Salidas_GDI.Name = "Chk_Incluir_Salidas_GDI"
+        Me.Chk_Incluir_Salidas_GDI.Size = New System.Drawing.Size(321, 15)
+        Me.Chk_Incluir_Salidas_GDI.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
+        Me.Chk_Incluir_Salidas_GDI.TabIndex = 10015
+        Me.Chk_Incluir_Salidas_GDI.Text = "Incluir salidas desde GDI de consumo"
+        '
+        'Chk_Incluir_Salidas_GAR
+        '
+        Me.Chk_Incluir_Salidas_GAR.BackColor = System.Drawing.Color.Transparent
+        '
+        '
+        '
+        Me.Chk_Incluir_Salidas_GAR.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Chk_Incluir_Salidas_GAR.CheckBoxImageChecked = CType(resources.GetObject("Chk_Incluir_Salidas_GAR.CheckBoxImageChecked"), System.Drawing.Image)
+        Me.Chk_Incluir_Salidas_GAR.FocusCuesEnabled = False
+        Me.Chk_Incluir_Salidas_GAR.ForeColor = System.Drawing.Color.Black
+        Me.Chk_Incluir_Salidas_GAR.Location = New System.Drawing.Point(471, 147)
+        Me.Chk_Incluir_Salidas_GAR.Name = "Chk_Incluir_Salidas_GAR"
+        Me.Chk_Incluir_Salidas_GAR.Size = New System.Drawing.Size(321, 15)
+        Me.Chk_Incluir_Salidas_GAR.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
+        Me.Chk_Incluir_Salidas_GAR.TabIndex = 10016
+        Me.Chk_Incluir_Salidas_GAR.Text = "Incluir salidas desde GAR"
+        '
         'Frm_00_Asis_Compra_Menu
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -4446,4 +4484,6 @@ Partial Class Frm_00_Asis_Compra_Menu
     Friend WithEvents Rdb_LPMC_ListaCostos As DevComponents.DotNetBar.Controls.CheckBoxX
     Friend WithEvents Chk_MarcarOfertas As DevComponents.DotNetBar.Controls.CheckBoxX
     Friend WithEvents Chk_SumarStfisicoStTransito As DevComponents.DotNetBar.Controls.CheckBoxX
+    Friend WithEvents Chk_Incluir_Salidas_GDI As DevComponents.DotNetBar.Controls.CheckBoxX
+    Friend WithEvents Chk_Incluir_Salidas_GAR As DevComponents.DotNetBar.Controls.CheckBoxX
 End Class

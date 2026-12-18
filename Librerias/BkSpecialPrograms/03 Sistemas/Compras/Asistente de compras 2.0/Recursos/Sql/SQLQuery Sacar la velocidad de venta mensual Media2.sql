@@ -53,41 +53,73 @@ Set @dias_habiles_mes=@dias_habiles/@Meses
 --Set	@Meses = Round(@Dias/31,2)
 
 
-Select      Cast('' As Varchar(20)) As Codigo_Nodo_Madre,
-            TIDO,
-			NUDO,
-			FEEMLI,
-            KOPRCT As Codigo,
-			DAY(FEEMLI) as 'Dia',
-            MONTH(FEEMLI) as 'Mes',
-			YEAR(FEEMLI) as 'Año',
-            ROUND(SUM(
-            CASE WHEN TIDO IN ('NCE','NCV','NCX','NCZ','NEV','GRI') THEN CAPRCO1 * -1
-	        WHEN TIDO IN ('GDV','GDP') THEN CAPRCO1-CAPREX1
-	       	ELSE CAPRCO1 END	       	
-	       	),5) As 'CantUd1',
-	        ROUND(SUM(
-            CASE WHEN TIDO IN ('NCE','NCV','NCX','NCZ','NEV','GRI') THEN - 1 * CAPRCO2
-	        WHEN TIDO IN ('GDV','GDP') THEN CAPRCO2-CAPREX2
-	       	ELSE CAPRCO2 END	       	
-	       	),5) As 'CantUd2'
+SELECT
+    CAST('' AS VARCHAR(20)) AS Codigo_Nodo_Madre,
+    D.TIDO,
+    D.NUDO,
+    D.FEEMLI,
+    D.KOPRCT AS Codigo,
+    DAY(D.FEEMLI) AS Dia,
+    MONTH(D.FEEMLI) AS Mes,
+    YEAR(D.FEEMLI) AS Año,
+
+    -- Cantidad unidad 1
+    ROUND(SUM(
+        CASE
+
+            -- Notas de crédito y GAR:
+            -- invertir cantidades negativas
+            WHEN D.TIDO IN (
+                'NCE','NCV','NCX','NCZ','NEV','GRI','GAR'
+            )
+            THEN D.CAPRCO1 * -1
+
+            -- Guías de despacho
+            WHEN D.TIDO IN ('GDV','GDP')
+            THEN D.CAPRCO1 - D.CAPREX1
+
+            -- Resto de documentos, incluyendo GDI
+            ELSE D.CAPRCO1
+
+        END
+    ),5) AS CantUd1,
+
+    -- Cantidad unidad 2
+    ROUND(SUM(
+        CASE
+
+            -- Notas de crédito y GAR:
+            -- invertir cantidades negativas
+            WHEN D.TIDO IN (
+                'NCE','NCV','NCX','NCZ','NEV','GRI','GAR'
+            )
+            THEN D.CAPRCO2 * -1
+
+            -- Guías de despacho
+            WHEN D.TIDO IN ('GDV','GDP')
+            THEN D.CAPRCO2 - D.CAPREX2
+
+            -- Resto de documentos, incluyendo GDI
+            ELSE D.CAPRCO2
+
+        END
+    ),5) AS CantUd2
 			Into #Paso
-       FROM MAEDDO WITH ( NOLOCK )  
-       --INNER JOIN MAEEDO AS EDO ON IDMAEEDO=EDO.IDMAEEDO  
-       WHERE EMPRESA= @Empresa AND FEEMLI BETWEEN @Fecha1 And @Fecha2
-       --AND 
-       --TIDO IN  
-	   --('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV',
-	   -- 'GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')
+       FROM MAEDDO D WITH ( NOLOCK )  
+
+       WHERE D.EMPRESA= @Empresa AND D.FEEMLI BETWEEN @Fecha1 And @Fecha2
+
        #Filtro_Documentos#
        #Filtro_Bodega#
 	   #Filtro_Codigo#
        
-       AND LILG IN ('SI','GR')  
+       AND D.LILG IN ('SI','GR')  
+
+       #Filtro_EspecialGDI#
 
 	    #Entidades_Excluidas#
             
-GROUP BY SULIDO,BOSULIDO,KOPRCT,TIDO,NUDO,FEEMLI  
+GROUP BY D.SULIDO,D.BOSULIDO,D.KOPRCT,D.TIDO,D.NUDO,D.FEEMLI  
 
 Update #Paso Set #Codigo_Revision# = (Select top 1 #Codigo_Revision# From #TablaPaso# Z2 Where Z1.Codigo = Z2.Codigo)
 From #Paso Z1

@@ -3,6 +3,7 @@
     Public Property Ejecutar As Boolean
     Public Property Procesando As Boolean
     Public Property Log_Registro As String
+    Public Property MovDiaAnterior As Boolean
     Public Sub New()
 
     End Sub
@@ -19,6 +20,7 @@
         Fm.EjecutarProcesoTodosLosProductos = True
         Fm.ModoPruebas = False
         Fm.Empresa = _Empresa
+        Fm.MovDiaAnterior = MovDiaAnterior
         Fm.ShowDialog(_Formulario)
         Log_Registro = Fm.MensajeFinal
         Fm.Dispose()

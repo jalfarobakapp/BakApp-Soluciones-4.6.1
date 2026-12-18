@@ -929,7 +929,9 @@ Public Class Frm_Demonio_Configuraciones
         _Sql.Sb_Parametro_Informe_Sql(Chk_RecalculoPPP, "Demonio",
                                       Chk_RecalculoPPP.Name, Class_SQLite.Enum_Type._Boolean,
                                       Chk_RecalculoPPP.Checked, _Actualizar, "RecalculoPPP",, False)
-
+        _Sql.Sb_Parametro_Informe_Sql(Chk_MovDiaAnterior, "Demonio",
+                                      Chk_MovDiaAnterior.Name, Class_SQLite.Enum_Type._Boolean,
+                                      Chk_MovDiaAnterior.Checked, _Actualizar, "RecalculoPPP",, False)
     End Sub
 
     Private Sub Btn_Carpeta_Imagenes_Click(sender As Object, e As EventArgs) Handles Btn_Carpeta_Imagenes.Click

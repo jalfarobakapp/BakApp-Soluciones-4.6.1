@@ -385,7 +385,7 @@ DROP TABLE #TempRemotas;
 
 
                     ' Instanciamos el formulario y creamos el documento
-                    Dim Fm_Post As New Frm_Formulario_Documento(_Tido, csGlobales.Enum_Tipo_Documento.Compra, False, _RevisarListaSuperior:=False)
+                    Dim Fm_Post As New Frm_Formulario_Documento(_Tido, csGlobales.Enum_Tipo_Documento.Venta, False, _RevisarListaSuperior:=False)
                     Fm_Post.Sb_Limpiar(Mod_Modalidad)
 
                     Fm_Post.Sb_Crear_Documento_Desde_Otros_Documentos(Nothing, _Ds_Maeedo_Origen, False, False, _Fecha_Emision, False, True, _ConservaTrazabilidad:=True)
