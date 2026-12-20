@@ -252,16 +252,15 @@ Namespace My.Resources
         '''
         '''Select @CodFuncionario = &apos;#Funcionario#&apos;,@FechaInicio = &apos;#FechaInicio#&apos;,@FechaTermino = &apos;#FechaTermino#&apos;,@Mes = #Mes# 
         '''
-        '''
-        '''Select KOPRCT as &apos;Codigo&apos;,
-        '''       FEEMLI as &apos;Fecha&apos;,  
-        '''       Datename(Month,FEEMLI) as &apos;Mes_Palabra&apos;,
-        '''       Datepart(week, FEEMLI) as &apos;Semana&apos;,
-        '''       Month(FEEMLI) as &apos;Mes&apos;,
-        '''       Year(FEEMLI) as &apos;Ano&apos;,
+        '''Select KOPRCT As &apos;Codigo&apos;,
+        '''       FEEMLI As &apos;Fecha&apos;,  
+        '''       Datename(Month,FEEMLI) As &apos;Mes_Palabra&apos;,
+        '''       Datepart(week, FEEMLI) As &apos;Semana&apos;,
+        '''       Month(FEEMLI) As &apos;Mes&apos;,
+        '''       Year(FEEMLI) As &apos;Ano&apos;,
         '''       Round(Sum(
         '''       
-        '''       CASE WHEN TIDO IN (&apos;NCE&apos; [resto de la cadena truncado]&quot;;.
+        '''       CASE WHEN TIDO IN (&apos;NCE&apos;,&apos; [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend Shared ReadOnly Property SQLQuery_Info_Estadistica_X_Producto() As String
             Get
@@ -292,6 +291,35 @@ Namespace My.Resources
         Friend Shared ReadOnly Property SQLQuery_Info_Estadistica_X_Producto_Compra() As String
             Get
                 Return ResourceManager.GetString("SQLQuery_Info_Estadistica_X_Producto_Compra", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca una cadena traducida similar a SET NOCOUNT ON;
+        '''
+        '''------------------------------------------------------------
+        '''-- 1. PARAMETROS GENERALES
+        '''------------------------------------------------------------
+        '''
+        '''DECLARE
+        '''    @CodFuncionario CHAR(3),
+        '''    @FechaInicio     DATETIME,
+        '''    @FechaTermino    DATETIME,
+        '''    @Mes             INT;
+        '''
+        '''SELECT
+        '''    @CodFuncionario = &apos;#Funcionario#&apos;,
+        '''    @FechaInicio     = &apos;#FechaInicio#&apos;,
+        '''    @FechaTermino    = &apos;#FechaTermino#&apos;,
+        '''    @Mes             = #Mes#;
+        '''
+        '''
+        '''    
+        '''----------------------------------- [resto de la cadena truncado]&quot;;.
+        '''</summary>
+        Friend Shared ReadOnly Property SQLQuery_Info_Estadistica_X_Producto_GARGDI() As String
+            Get
+                Return ResourceManager.GetString("SQLQuery_Info_Estadistica_X_Producto_GARGDI", resourceCulture)
             End Get
         End Property
         
@@ -552,16 +580,21 @@ Namespace My.Resources
         '''@CodFuncionario Char(3) = &apos;#Funcionario#&apos;
         '''
         '''
-        '''SELECT      Cast(&apos;&apos; As Varchar(20)) As Codigo_Nodo_Madre,
-        '''            TIDO,
-        '''			NUDO,
-        '''			FEEMLI,
-        '''            KOPRCT As Codigo,
-        '''            YEAR(FEEMLI) as &apos;Año&apos;,
-        '''			MONTH(FEEMLI) as &apos;Mes&apos;,
-        '''            ROUND(SUM(
-        '''            CASE WHEN TIDO IN (&apos;NCE&apos;,&apos;NCV&apos;,&apos;NCX&apos;,&apos;NCZ&apos;,&apos;NEV&apos;) THEN CAPRCO1 * -1
-        '''	        WHEN TIDO IN (&apos;GDV&apos;,&apos;GDP&apos;) THEN CAPRCO1-CAPREX [resto de la cadena truncado]&quot;;.
+        '''SELECT
+        '''    CAST(&apos;&apos; AS VARCHAR(20)) AS Codigo_Nodo_Madre,
+        '''    D.TIDO,
+        '''    D.NUDO,
+        '''    D.FEEMLI,
+        '''    D.KOPRCT AS Codigo,
+        '''    YEAR(D.FEEMLI) AS Año,
+        '''    MONTH(D.FEEMLI) AS Mes,
+        '''
+        '''    -- Cantidad Unidad 1
+        '''    ROUND(SUM(
+        '''        CASE
+        '''            -- Notas de crédito y GAR
+        '''            WHEN D.TIDO IN (
+        '''                &apos;NCE&apos;,&apos;NCV&apos;,&apos;NCX&apos;,&apos;NCZ&apos;,&apos;NEV&apos;, [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend Shared ReadOnly Property SQLQuery_SumTotalQty_Venta_X_Periodo() As String
             Get
@@ -625,13 +658,12 @@ Namespace My.Resources
         '''
         '''
         '''CREATE TABLE [dbo].[#Paso] (
-        '''    [Orden]                       [Int]			DEFAULT (0),
-        '''    [CodPermiso]                  [Char](10)    DEFAULT &apos;&apos;,
-        '''    [Empresa]                     [Char](2)     DEFAULT &apos;&apos;,
-        '''    [Sucursal]                    [Char](3)     DEFAULT &apos;&apos;,
-        '''	[Bodega]                      [Char](3)     DEFAULT &apos;&apos;,
-        '''    [EMP_SUC_BOD]                 [Varchar](8)  DEFAULT &apos;&apos;,
-        '''    [SUC_B [resto de la cadena truncado]&quot;;.
+        '''    [Orden]                         [Int]           DEFAULT (0),
+        '''    [CodPermiso]                    [Char](10)      DEFAULT &apos;&apos;,
+        '''    [Empresa]                       [Char](2)       DEFAULT &apos;&apos;,
+        '''    [Sucursal]                      [Char](3)       DEFAULT &apos;&apos;,
+        '''	[Bodega]                        [Char](3)       DEFAULT &apos;&apos;,
+        '''    [EMP_SUC_BOD]                   [Varchar] [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend Shared ReadOnly Property Stock_productos_por_emp_suc_bod() As String
             Get

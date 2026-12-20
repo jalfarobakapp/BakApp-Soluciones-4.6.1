@@ -447,6 +447,7 @@ Select KOLT As Padre,KOLT+'-'+NOKOLT As Hijo From TABPP Where TILT = 'C'"
 
         AddHandler Fm_Hijo.STab_Ventas.Click, AddressOf STab_Ventas_Compras_Click
         AddHandler Fm_Hijo.STab_Compras.Click, AddressOf STab_Ventas_Compras_Click
+        AddHandler Fm_Hijo.STab_GARGDI.Click, AddressOf STab_Ventas_Compras_Click
 
         Sb_Refrescar_Grilla_Principal(Fm_Hijo.Grilla, True, True, False)
 
@@ -590,7 +591,7 @@ Select KOLT As Padre,KOLT+'-'+NOKOLT As Hijo From TABPP Where TILT = 'C'"
             .Columns("UD" & Ud).DisplayIndex = _DisplayIndex
             _DisplayIndex += 1
 
-            .Columns("Rtu").Width = 30
+            .Columns("Rtu").Width = 40
             .Columns("Rtu").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             .Columns("Rtu").ReadOnly = True
             .Columns("Rtu").Visible = True
@@ -900,7 +901,7 @@ Select KOLT As Padre,KOLT+'-'+NOKOLT As Hijo From TABPP Where TILT = 'C'"
             .Columns("Descripcion").SortMode = DataGridViewColumnSortMode.Automatic
             _DisplayIndex += 1
 
-            .Columns("Rtu").Width = 30
+            .Columns("Rtu").Width = 40
             .Columns("Rtu").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             .Columns("Rtu").ReadOnly = True
             .Columns("Rtu").Visible = True
@@ -1266,7 +1267,7 @@ Select KOLT As Padre,KOLT+'-'+NOKOLT As Hijo From TABPP Where TILT = 'C'"
             .Columns("UD" & Ud).DisplayIndex = _DisplayIndex
             _DisplayIndex += 1
 
-            .Columns("Rtu").Width = 30
+            .Columns("Rtu").Width = 40
             .Columns("Rtu").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             .Columns("Rtu").ReadOnly = True
             .Columns("Rtu").Visible = True
@@ -1580,7 +1581,7 @@ Select KOLT As Padre,KOLT+'-'+NOKOLT As Hijo From TABPP Where TILT = 'C'"
             .Columns("Descripcion").SortMode = DataGridViewColumnSortMode.Automatic
             _DisplayIndex += 1
 
-            .Columns("Rtu").Width = 30
+            .Columns("Rtu").Width = 40
             .Columns("Rtu").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             .Columns("Rtu").ReadOnly = True
             .Columns("Rtu").Visible = True
@@ -7707,8 +7708,7 @@ WHERE P.Activa = 'Si';
                 _Filtro_Codigos_Madre = "('@@@')"
             End If
 
-            Consulta_sql = "
-                                Select Codigo 
+            Consulta_sql = "Select Codigo 
                                 Into #Paso
                                 From " & _Global_BaseBk & "Zw_Prod_Asociacion 
                                 Where Codigo_Nodo In " & _Filtro_Codigos_Madre & " And Para_filtro = 1
@@ -7742,7 +7742,16 @@ WHERE P.Activa = 'Si';
         Dim _Fecha_Fin As Date = ultimodiadelmes(FechaDelServidor())
 
         Dim _Filtro_Bodega As String
-        Dim _TblBodegas As DataTable
+        Dim _TblBodegas As DataTable = _TblBodVenta
+
+        Dim _Filtro_Documentos As String = String.Empty
+
+        If Chk_Incluir_Salidas_GDI_OT.Checked Then
+            _Filtro_Documentos = "And (TIDO IN ('FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ','FEE','BLV','BLX','GDV','GDP','NCE','NCV','NCX','NCZ','NEV') Or " &
+                                  "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
+        Else
+            _Filtro_Documentos = "And TIDO IN ('FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ','FEE','BLV','BLX','GDV','GDP','NCE','NCV','NCX','NCZ','NEV')"
+        End If
 
         If Fm_Hijo.STab_Ventas.IsSelected Then
             Consulta_sql = My.Resources.Recursos_Asis_Compras.SQLQuery_Info_Estadistica_X_Producto
@@ -7759,7 +7768,15 @@ WHERE P.Activa = 'Si';
         Else
             _Filtro_Bodega = Generar_Filtro_IN(_TblBodegas, "Chk", "Codigo", False, True, "'")
             _Filtro_Bodega = "And EMPRESA+SULIDO+BOSULIDO In " & _Filtro_Bodega
-            '_Filtro_Bodega = String.Empty
+        End If
+
+        If Fm_Hijo.STab_GARGDI.IsSelected Then
+            Consulta_sql = My.Resources.Recursos_Asis_Compras.SQLQuery_Info_Estadistica_X_Producto_GARGDI
+            _Filtro_Bodega = Replace(_Filtro_Bodega, "EMPRESA+SULIDO+BOSULIDO", "D.EMPRESA+D.SULIDO+D.BOSULIDO")
+            _Filtro_Entidades_Excluidas = Replace(_Filtro_Entidades_Excluidas,
+                                                  "And Ltrim(Rtrim(ENDO))+Ltrim(Rtrim(SUENDO))",
+                                                  "And Ltrim(Rtrim(D.ENDO))+Ltrim(Rtrim(D.SUENDO))")
+            _Filtro_Documentos = "And D.TIDO IN ('GAR','GDI')"
         End If
 
         Consulta_sql = Replace(Consulta_sql, "#Codigo#", _Filtro_Productos)
@@ -7771,15 +7788,6 @@ WHERE P.Activa = 'Si';
         Consulta_sql = Replace(Consulta_sql, "#Filtro_Entidades_Excluidas#", _Filtro_Entidades_Excluidas)
         Consulta_sql = Replace(Consulta_sql, "#Filtro_Bodega#", _Filtro_Bodega)
         Consulta_sql = Replace(Consulta_sql, "#_Global_BaseBk#", _Global_BaseBk)
-
-        Dim _Filtro_Documentos As String
-
-        If Chk_Incluir_Salidas_GDI_OT.Checked Then
-            _Filtro_Documentos = "And (TIDO IN ('FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ','FEE','BLV','BLX','GDV','GDP','NCE','NCV','NCX','NCZ','NEV') Or " &
-                                  "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
-        Else
-            _Filtro_Documentos = "And TIDO IN ('FCV','FDB','FDV','FDX','FDZ','FEV','FVL','FVT','FVX','FVZ','FEE','BLV','BLX','GDV','GDP','NCE','NCV','NCX','NCZ','NEV')"
-        End If
 
         Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
 
@@ -7809,8 +7817,14 @@ WHERE P.Activa = 'Si';
 
         If Fm_Hijo.STab_Ventas.IsSelected Then
             _Tipo_entidad = "clientes" : _Tipo_Mov = "ventas" : _Ppm = "PPV" : _PpmTooltip = "Precio promedio venta"
-        Else
+        End If
+
+        If Fm_Hijo.STab_Compras.IsSelected Then
             _Tipo_entidad = "proveedores" : _Tipo_Mov = "compras" : _Ppm = "PPM" : _PpmTooltip = "Precio promedio compra"
+        End If
+
+        If Fm_Hijo.STab_GARGDI.IsSelected Then
+            _Tipo_entidad = "Consumo interno" : _Tipo_Mov = "Internos" : _Ppm = "PPM" : _PpmTooltip = "Precio promedio compra"
         End If
 
         With Fm_Hijo.Grill_Mensual

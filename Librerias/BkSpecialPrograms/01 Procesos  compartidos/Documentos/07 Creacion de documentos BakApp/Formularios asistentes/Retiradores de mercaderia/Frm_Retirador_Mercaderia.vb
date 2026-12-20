@@ -298,13 +298,13 @@ Public Class Frm_Retirador_Mercaderia
         _Filtrar.Descripcion = "NOKOEN"
 
         If _Filtrar.Fx_Filtrar(_Tbl_Filtro_Entidad,
-                               Clas_Filtros_Random.Enum_Tabla_Fl._Otra, "",
+                               Clas_Filtros_Random.Enum_Tabla_Fl._Entidades2, "",
                                False, False, True) Then
 
             _Tbl_Filtro_Entidad = _Filtrar.Pro_Tbl_Filtro
 
-            Dim _Koen = Mid(_Tbl_Filtro_Entidad.Rows(0).Item("Codigo"), 1, 13)
-            Dim _Suen = Mid(_Tbl_Filtro_Entidad.Rows(0).Item("Codigo"), 14, 10)
+            Dim _Koen = _Tbl_Filtro_Entidad.Rows(0).Item("Codigo")
+            Dim _Suen = _Tbl_Filtro_Entidad.Rows(0).Item("SubCodigo")
             Dim _Nokoen = _Tbl_Filtro_Entidad.Rows(0).Item("Descripcion")
 
             Txt_Koenresp.Text = _Koen

@@ -7,8 +7,8 @@ Public Class Frm_Transporte_DTE
 
     Public Property Zw_Transporte_Dte As New Zw_Transporte_Dte
     Public Property UltimoTransporte As Zw_Transporte_Dte
-
     Public Property Grabar As Boolean
+    Public Property PedirConfirmarDatosLectura As Boolean = True
 
     Public Sub New()
 
@@ -26,6 +26,8 @@ Public Class Frm_Transporte_DTE
         Dtp_FchSalida.IsEmpty = True
         Dtp_HraSalida.IsEmpty = True
         Dtp_FchLlegada.IsEmpty = True
+
+        Txt_Patente.ReadOnly = False
 
         With Zw_Transporte_Dte
 
@@ -213,35 +215,39 @@ Public Class Frm_Transporte_DTE
             End If
         End If
 
-        If cantidadDatosTransporte = 0 Then
-            _Mensaje = Fx_Confirmar_LecturaSINO(
-        "¿Desea continuar sin informar los datos de salida y llegada?",
-        "Fecha de salida, hora de salida y fecha de llegada están vacías.",
-        eTaskDialogIcon.Help,,,, False)
+        If PedirConfirmarDatosLectura Then
 
-            If _Mensaje.Resultado <> "Yes" Then
-                Return
+            If cantidadDatosTransporte = 0 Then
+                _Mensaje = Fx_Confirmar_LecturaSINO(
+            "¿Desea continuar sin informar los datos de salida y llegada?",
+            "Fecha de salida, hora de salida y fecha de llegada están vacías.",
+            eTaskDialogIcon.Help,,,, False)
+
+                If _Mensaje.Resultado <> "Yes" Then
+                    Return
+                End If
             End If
-        End If
 
-        Dim _Msg1 = "¿CONFIRMA LOS DATOS?"
-        Dim _Msg2 = vbCrLf & $"Patente: {Txt_Patente.Text}" & IIf(Txt_PatenteCarro.Text.Trim <> String.Empty, $" Patente Carro: {Txt_PatenteCarro.Text}", String.Empty) & vbCrLf &
-                    $"Rut Transporte: {Txt_RUTTrans.Text}" & vbCrLf &
-                    $"Patente Carro: {Txt_PatenteCarro.Text}" & vbCrLf &
-                    $"Rut Chofer: {Txt_RUTChofer.Text}" & vbCrLf &
-                    $"Nombre Chofer: {Txt_Chofer.Text}"
+            Dim _Msg1 = "¿CONFIRMA LOS DATOS?"
+            Dim _Msg2 = vbCrLf & $"Patente: {Txt_Patente.Text}" & IIf(Txt_PatenteCarro.Text.Trim <> String.Empty, $" Patente Carro: {Txt_PatenteCarro.Text}", String.Empty) & vbCrLf &
+                        $"Rut Transporte: {Txt_RUTTrans.Text}" & vbCrLf &
+                        $"Patente Carro: {Txt_PatenteCarro.Text}" & vbCrLf &
+                        $"Rut Chofer: {Txt_RUTChofer.Text}" & vbCrLf &
+                        $"Nombre Chofer: {Txt_Chofer.Text}"
 
-        _Mensaje = New LsValiciones.Mensajes
+            _Mensaje = New LsValiciones.Mensajes
 
-        ' Si los datos actuales son iguales a UltimoTransporte, no pedir confirmación.
-        Dim skipConfirmation As Boolean = ValoresIgualesAUltimo()
+            ' Si los datos actuales son iguales a UltimoTransporte, no pedir confirmación.
+            Dim skipConfirmation As Boolean = ValoresIgualesAUltimo()
 
-        If Not skipConfirmation Then
-            _Mensaje = Fx_Confirmar_LecturaSINO(_Msg1, _Msg2, eTaskDialogIcon.Help,,,, False)
+            If Not skipConfirmation Then
+                _Mensaje = Fx_Confirmar_LecturaSINO(_Msg1, _Msg2, eTaskDialogIcon.Help,,,, False)
 
-            If _Mensaje.Resultado <> "Yes" Then
-                Return
+                If _Mensaje.Resultado <> "Yes" Then
+                    Return
+                End If
             End If
+
         End If
 
         With Zw_Transporte_Dte
@@ -259,10 +265,6 @@ Public Class Frm_Transporte_DTE
             .FchLlegada = If(Dtp_FchLlegada.IsEmpty, Nothing, Dtp_FchLlegada.Value)
 
         End With
-
-        ' Si todo está bien, confirmar y cerrar formulario (o ajustar según necesidad)
-        'MessageBoxEx.Show(Me, "Datos guardados correctamente.", "Información",
-        '                MessageBoxButtons.OK, MessageBoxIcon.Information)
 
         ' Si se desea cerrar el formulario:
         Me.DialogResult = DialogResult.OK
@@ -342,4 +344,114 @@ Public Class Frm_Transporte_DTE
     Private Sub Dtp_FchLlegada_ButtonClearClick(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles Dtp_FchLlegada.ButtonClearClick
         Dtp_FchLlegada.IsEmpty = True
     End Sub
+
+    Private Sub Txt_RUTTrans_ButtonCustomClick(sender As Object, e As EventArgs) Handles Txt_RUTTrans.ButtonCustomClick
+
+        Dim Fm As New Frm_Retirador_Mercaderia("")
+        Fm.ShowDialog(Me)
+
+        If Fm.Grabar Then
+
+            Dim _Row As DataRow = Fm.Row_Tabreti
+
+            Dim _Koreti As String = _Row.Item("KORETI").ToString.Trim
+            Dim _Rureti As String = _Row.Item("RURETI").ToString.Trim
+            Dim _Noreti As String = _Row.Item("NORETI").ToString.Trim
+
+            Txt_RUTTrans.Tag = _Koreti
+            Txt_RUTTrans.Text = _Rureti
+            Txt_RUTChofer.Text = _Noreti
+
+        End If
+
+        Fm.Dispose()
+
+    End Sub
+
+    Private Sub Txt_RUTTrans_ButtonCustom2Click(sender As Object, e As EventArgs) Handles Txt_RUTTrans.ButtonCustom2Click
+
+        Try
+
+            Dim _Filtrar As New Clas_Filtros_Random(Me)
+
+            _Filtrar.Tabla = "TABRETI"
+            _Filtrar.Campo = "KORETI"
+            _Filtrar.Descripcion = "NORETI"
+
+            _Filtrar.Pro_Nombre_Encabezado_Informe = "RETIRADORES DE MERCADERIA"
+
+            If _Filtrar.Fx_Filtrar(Nothing,
+                                   Clas_Filtros_Random.Enum_Tabla_Fl._Otra, "",
+                                   Nothing, False, True) Then
+
+                Dim _Row_Retirador As DataRow = _Filtrar.Pro_Tbl_Filtro.Rows(0)
+
+                Consulta_sql = $"Select * From TABRETI Where KORETI = '{_Row_Retirador.Item("Codigo")}'"
+                Dim _Row As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
+
+                Dim _Koreti = _Row.Item("KORETI").ToString.Trim
+                Dim _Rureti = _Row.Item("RURETI").ToString.Trim
+                Dim _Noreti = _Row.Item("NORETI").ToString.Trim
+
+                If Not String.IsNullOrWhiteSpace(_Koreti) AndAlso
+                   _Koreti.Length = 8 AndAlso
+                   Not _Koreti.Contains("-") Then
+                    _Koreti &= "-" & RutDigito(_Koreti)
+                End If
+
+                If Not String.IsNullOrWhiteSpace(_Rureti) AndAlso
+                   _Rureti.Length = 8 AndAlso
+                   Not _Rureti.Contains("-") Then
+                    _Rureti &= "-" & RutDigito(_Rureti)
+                End If
+
+                Txt_RUTTrans.Text = _Koreti
+                Txt_RUTTrans.Tag = _Row.Item("KORETI").ToString
+                Txt_RUTChofer.Text = _Rureti
+                Txt_Chofer.Text = _Noreti
+
+            End If
+        Catch ex As Exception
+            MessageBoxEx.Show(Me, ex.Message, "Problema", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+        End Try
+
+    End Sub
+
+    Private Sub Txt_Patente_ButtonCustomClick(sender As Object, e As EventArgs) Handles Txt_Patente.ButtonCustomClick
+
+        Dim _Koenresp As String = _Sql.Fx_Trae_Dato("TABRETI", "KOENRESP", "KORETI = '" & Txt_RUTTrans.Tag & "'")
+
+        Dim _Sql_Filtro_Condicion_Extra As String
+
+        If Not String.IsNullOrEmpty(_Koenresp.Trim) Then
+
+            _Sql_Filtro_Condicion_Extra = "And KOENRESP = '" & _Koenresp & "'"
+
+        End If
+
+        Dim _Filtrar As New Clas_Filtros_Random(Me)
+
+        _Filtrar.Tabla = "TABPLACA"
+        _Filtrar.Campo = "PLACA"
+        _Filtrar.Descripcion = "DESCRIP"
+
+        _Filtrar.Pro_Nombre_Encabezado_Informe = "PLACAS PATENTE"
+
+        If _Filtrar.Fx_Filtrar(Nothing,
+                               Clas_Filtros_Random.Enum_Tabla_Fl._Otra, _Sql_Filtro_Condicion_Extra,
+                               Nothing, False, True) Then
+
+            Dim _Tbl_Placa As DataTable = _Filtrar.Pro_Tbl_Filtro
+
+            Dim _Row As DataRow = _Tbl_Placa.Rows(0)
+
+            Dim _Codigo = _Row.Item("Codigo").ToString.Trim
+            Dim _Descripcion = _Row.Item("Descripcion").ToString.Trim
+
+            Txt_Patente.Text = _Codigo
+
+        End If
+
+    End Sub
+
 End Class

@@ -248,19 +248,6 @@ Public Class Clase_Crear_Documento
         Dim _Empresa = _Row_Encabezado.Item("EMPRESA")
         Dim _Eliminar_Idmaeedo_Origen As Boolean
 
-        ' Se quita esto porque se repite el proceso mas abajo por producto
-
-        'For Each _Row As DataRow In _Tbl_Detalle.Rows
-
-        '    _Sulido = _Row.Item("Sucursal")
-        '    _Koprct = _Row.Item("Codigo")
-
-        '    _Row.Item("PmLinea") = _Sql.Fx_Trae_Dato("MAEPREM", "PM", "KOPR = '" & _Koprct & "' And EMPRESA = '" & _Empresa & "'", True)
-        '    _Row.Item("PmSucLinea") = _Sql.Fx_Trae_Dato("MAEPMSUC", "PMSUC", "KOPR = '" & _Koprct & "' AND EMPRESA = '" & _Empresa & "' AND KOSU = '" & _Sulido & "'", True)
-        '    _Row.Item("PmIFRS") = _Sql.Fx_Trae_Dato("MAEPREM", "PMIFRS", "EMPRESA = '" & _Empresa & "' And KOPR = '" & _Koprct & "'", True)
-
-        'Next
-
         Dim _DesdeProduccion As Boolean
         Dim _Filtro_Idmaeddo_Dori As String = Generar_Filtro_IN(_Tbl_Detalle, "", "Idmaeddo_Dori", 1, False, "")
         Dim _Tbl_Maeddo_Dori As DataTable

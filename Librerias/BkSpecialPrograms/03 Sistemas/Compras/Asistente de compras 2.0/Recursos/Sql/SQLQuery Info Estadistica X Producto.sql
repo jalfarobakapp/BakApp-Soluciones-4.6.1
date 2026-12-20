@@ -6,13 +6,12 @@ Declare
 
 Select @CodFuncionario = '#Funcionario#',@FechaInicio = '#FechaInicio#',@FechaTermino = '#FechaTermino#',@Mes = #Mes# 
 
-
-Select KOPRCT as 'Codigo',
-       FEEMLI as 'Fecha',  
-       Datename(Month,FEEMLI) as 'Mes_Palabra',
-       Datepart(week, FEEMLI) as 'Semana',
-       Month(FEEMLI) as 'Mes',
-       Year(FEEMLI) as 'Ano',
+Select KOPRCT As 'Codigo',
+       FEEMLI As 'Fecha',  
+       Datename(Month,FEEMLI) As 'Mes_Palabra',
+       Datepart(week, FEEMLI) As 'Semana',
+       Month(FEEMLI) As 'Mes',
+       Year(FEEMLI) As 'Ano',
        Round(Sum(
        
        CASE WHEN TIDO IN ('NCE','NCV','NCX','NCZ','NEV','GRI') THEN - 1 * CAPRCO1
@@ -32,14 +31,11 @@ Select KOPRCT as 'Codigo',
                        WHEN TIDO IN ('NCE','NCV','NCX','NCZ','NEV','GRI') THEN - 1 * VABRLI 
                        WHEN TIDO IN ('GDV','GDP') THEN CASE When CAPRCO1-CAPREX1 = 0 Then 0 Else CAPRCO1-CAPREX1 * (VABRLI/CAPRCO1) End 
                        ELSE VABRLI END),0)  As 'ValorB'     
-
        Into #Paso1#
        From MAEDDO 
        Where 
        KOPRCT In #Codigo#  
-       --And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') 
-       --     Or 
-       --     TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')
+
        #Filtro_Documentos# 
        And FEEMLI BETWEEN @FechaInicio AND @FechaTermino
        #Filtro_Entidades_Excluidas#
@@ -77,7 +73,7 @@ Select KOPRCT as 'Codigo',
        From MAEDDO 
        Where 
        KOPRCT In #Codigo# And 
-       TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV',
+       TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX',
 	            'GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') And
 	   FEEMLI BETWEEN @FechaInicio AND @FechaTermino  
 

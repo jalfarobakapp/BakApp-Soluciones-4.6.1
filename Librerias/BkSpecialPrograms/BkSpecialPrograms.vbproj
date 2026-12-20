@@ -434,6 +434,12 @@
       <DependentUpon>Recursos_Kardex.resx</DependentUpon>
     </Compile>
     <Compile Include="01 Procesos  compartidos\Documentos\05 Cambio Fecha Vencimientos\Cl_CambiarFechaVencimiento.vb" />
+    <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Frm_Formulario_LibroCompra.Designer.vb">
+      <DependentUpon>Frm_Formulario_LibroCompra.vb</DependentUpon>
+    </Compile>
+    <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Frm_Formulario_LibroCompra.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Lista Superior\Cl_DocListaSuperior.vb" />
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Cl_Documento.vb" />
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Cantidad Stock X Bodega\Frm_Formulario_Cantidad_Stock_X_Bodega.Designer.vb">
@@ -4845,6 +4851,9 @@
     <EmbeddedResource Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Frm_Formulario_Iva_Ila.resx">
       <DependentUpon>Frm_Formulario_Iva_Ila.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Frm_Formulario_LibroCompra.resx">
+      <DependentUpon>Frm_Formulario_LibroCompra.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Frm_Formulario_Oferta.resx">
       <DependentUpon>Frm_Formulario_Oferta.vb</DependentUpon>
     </EmbeddedResource>
@@ -8685,6 +8694,7 @@
     <None Include="03 Sistemas\Compras\Asistente de compras 2.0\Proyeccion Compras Agrupados %28SeaGarden%29\Recursos Proyeccion SeaGarden\SQLQuery_Proyeccion_Compras_30_60_120_CreaTablas.sql" />
     <None Include="03 Sistemas\Compras\Asistente de compras 2.0\Proyeccion Compras Agrupados %28SeaGarden%29\Recursos Proyeccion SeaGarden\SQLQuery_Proyeccion_Compras_30_60_120_ActualizaTablas.sql" />
     <Content Include="03 Sistemas\Compras\Asistente de compras 2.0\Recursos\Html\Crear Html Proveedores Con Productos Sin Stock.htm" />
+    <None Include="03 Sistemas\Compras\Asistente de compras 2.0\Recursos\Sql\SQLQuery Info Estadistica X Producto GARGDI.sql" />
     <Content Include="03 Sistemas\Compras\Asistente de compras 2.0\Recursos\Sql\SQLQuery Info Estadistica X Producto Compra.sql" />
     <None Include="03 Sistemas\Compras\Asistente de compras 2.0\Recursos\Sql\SQLQuery Sacar la velocidad de venta mensual Media2.sql" />
     <Content Include="03 Sistemas\Compras\Asistente de compras 2.0\Recursos\Sql\SQLQuery SumTotalQty Venta X Periodo.sql" />

@@ -1,4 +1,5 @@
-﻿Imports DevComponents.DotNetBar
+﻿Imports BkSpecialPrograms.LsValiciones
+Imports DevComponents.DotNetBar
 
 Public Class Frm_Formulario_Observaciones
 
@@ -23,6 +24,7 @@ Public Class Frm_Formulario_Observaciones
     Dim _Class_Referencias_DTE As Class_Referencias_DTE
 
     'Public Property GrabaNVVCustomizable As Boolean
+    Public Property Zw_Transporte_Dte As New Zw_Transporte_Dte
 
     Public ReadOnly Property Pro_Grabar() As Boolean
         Get
@@ -169,6 +171,9 @@ Public Class Frm_Formulario_Observaciones
     End Sub
 
     Private Sub Frm_Formulario_Observaciones_Load(sender As System.Object, e As System.EventArgs) Handles MyBase.Load
+
+        Btn_QuitarTransporte.Visible = False
+        Sb_ActualizarEstadoBtnQuitarTransporte()
 
         AddHandler Grilla_Obs_Adicionales.RowPostPaint, AddressOf Sb_Grilla_Detalle_RowPostPaint
 
@@ -741,20 +746,26 @@ Public Class Frm_Formulario_Observaciones
     End Sub
 
     Private Sub Txt_CodRetirador_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_CodRetirador.KeyDown
-        If e.KeyValue = Keys.Delete Then
-            Txt_CodRetirador.Tag = String.Empty
-            Txt_CodRetirador.Text = String.Empty
-            Lbl_Nombre_Retirador_Mercaderia.Text = String.Empty
-        ElseIf e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_CodRetirador.Text.Trim) Then
+        'If e.KeyValue = Keys.Delete Then
+        '    Txt_CodRetirador.Tag = String.Empty
+        '    Txt_CodRetirador.Text = String.Empty
+        '    Lbl_Nombre_Retirador_Mercaderia.Text = String.Empty
+        'ElseIf e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_CodRetirador.Text.Trim) Then
+        '    Call Txt_CodRetirador_ButtonCustom2Click(Nothing, Nothing)
+        'End If
+        If e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_CodRetirador.Text.Trim) Then
             Call Txt_CodRetirador_ButtonCustom2Click(Nothing, Nothing)
         End If
     End Sub
 
     Private Sub Txt_Placa_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_Placa.KeyDown
-        If e.KeyValue = Keys.Delete Then
-            Txt_Placa.Tag = String.Empty
-            Txt_Placa.Text = String.Empty
-        ElseIf e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_Placa.Text.Trim) Then
+        'If e.KeyValue = Keys.Delete Then
+        '    Txt_Placa.Tag = String.Empty
+        '    Txt_Placa.Text = String.Empty
+        'ElseIf e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_Placa.Text.Trim) Then
+        '    Sb_Placa_Patente()
+        'End If
+        If e.KeyValue = Keys.Enter And String.IsNullOrEmpty(Txt_Placa.Text.Trim) Then
             Sb_Placa_Patente()
         End If
     End Sub
@@ -974,6 +985,10 @@ Public Class Frm_Formulario_Observaciones
 
     Sub Sb_Placa_Patente()
 
+        Call Txt_CodRetirador_ButtonCustom2Click(Nothing, Nothing)
+
+        Return
+
         Dim _Koenresp As String = _Sql.Fx_Trae_Dato("TABRETI", "KOENRESP", "KORETI = '" & Txt_CodRetirador.Tag & "'")
 
         Dim _Sql_Filtro_Condicion_Extra As String
@@ -1013,6 +1028,7 @@ Public Class Frm_Formulario_Observaciones
     End Sub
 
     Private Sub Txt_CodRetirador_ButtonCustomClick(sender As Object, e As EventArgs) Handles Txt_CodRetirador.ButtonCustomClick
+
         Dim _TblPermisos As DataTable = _Ds_Matriz_Documentos.Tables("Permisos_Doc")
 
         If Fx_Agregar_Permiso_Otorgado_Al_Documento(Me, _TblPermisos, "Tbl00045", _Ds_Matriz_Documentos, "", "") Then
@@ -1032,38 +1048,63 @@ Public Class Frm_Formulario_Observaciones
             Fm.Dispose()
 
         End If
+
     End Sub
 
     Private Sub Txt_CodRetirador_ButtonCustom2Click(sender As Object, e As EventArgs) Handles Txt_CodRetirador.ButtonCustom2Click
-        Try
 
-            Dim _Filtrar As New Clas_Filtros_Random(Me)
+        Dim _Mensaje As New LsValiciones.Mensajes
 
-            _Filtrar.Tabla = "TABRETI"
-            _Filtrar.Campo = "KORETI"
-            _Filtrar.Descripcion = "NORETI"
+        Dim _Koen As String = _Row_Encabezado.Item("CodEntidad")
+        Dim _Suen As String = _Row_Encabezado.Item("CodSucEntidad")
 
-            _Filtrar.Pro_Nombre_Encabezado_Informe = "RETIRADORES DE MERCADERIA"
+        _Mensaje = Fx_AgregarDatosTransporte(Me, _Koen, _Suen, Zw_Transporte_Dte)
 
-            If _Filtrar.Fx_Filtrar(Nothing,
-                                   Clas_Filtros_Random.Enum_Tabla_Fl._Otra, "",
-                                   Nothing, False, True) Then
+        If Not _Mensaje.EsCorrecto Then
+            'MessageBoxEx.Show(Me, "Faltan los datos del transportista", "Validación",
+            '                                      MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Return
+        End If
 
-                Dim _Tbl_Retirador As DataTable = _Filtrar.Pro_Tbl_Filtro
+        Zw_Transporte_Dte = _Mensaje.Tag
 
-                Dim _Row As DataRow = _Tbl_Retirador.Rows(0)
+        Txt_CodRetirador.Text = Zw_Transporte_Dte.RUTChofer
+        Lbl_Nombre_Retirador_Mercaderia.Text = Zw_Transporte_Dte.Chofer
+        Txt_Placa.Text = Zw_Transporte_Dte.Patente
 
-                Dim _Codigo = _Row.Item("Codigo").ToString.Trim
-                Dim _Descripcion = _Row.Item("Descripcion").ToString.Trim
+        Sb_ActualizarEstadoBtnQuitarTransporte()
 
-                Txt_CodRetirador.Tag = _Codigo
-                Txt_CodRetirador.Text = _Codigo
-                Lbl_Nombre_Retirador_Mercaderia.Text = _Descripcion
+        Return
 
-            End If
-        Catch ex As Exception
-            MessageBoxEx.Show(Me, ex.Message, "Problema", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-        End Try
+        'Try
+
+        '    Dim _Filtrar As New Clas_Filtros_Random(Me)
+
+        '    _Filtrar.Tabla = "TABRETI"
+        '    _Filtrar.Campo = "KORETI"
+        '    _Filtrar.Descripcion = "NORETI"
+
+        '    _Filtrar.Pro_Nombre_Encabezado_Informe = "RETIRADORES DE MERCADERIA"
+
+        '    If _Filtrar.Fx_Filtrar(Nothing,
+        '                           Clas_Filtros_Random.Enum_Tabla_Fl._Otra, "",
+        '                           Nothing, False, True) Then
+
+        '        Dim _Tbl_Retirador As DataTable = _Filtrar.Pro_Tbl_Filtro
+
+        '        Dim _Row As DataRow = _Tbl_Retirador.Rows(0)
+
+        '        Dim _Codigo = _Row.Item("Codigo").ToString.Trim
+        '        Dim _Descripcion = _Row.Item("Descripcion").ToString.Trim
+
+        '        Txt_CodRetirador.Tag = _Codigo
+        '        Txt_CodRetirador.Text = _Codigo
+        '        Lbl_Nombre_Retirador_Mercaderia.Text = _Descripcion
+
+        '    End If
+        'Catch ex As Exception
+        '    MessageBoxEx.Show(Me, ex.Message, "Problema", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+        'End Try
 
     End Sub
 
@@ -1108,6 +1149,44 @@ Public Class Frm_Formulario_Observaciones
     Private Sub Txt_TipoCompra_ButtonCustom2Click(sender As Object, e As EventArgs) Handles Txt_TipoCompra.ButtonCustom2Click
         Txt_TipoCompra.Tag = 0
         Txt_TipoCompra.Text = String.Empty
+    End Sub
+
+    Private Sub Btn_QuitarTransporte_Click(sender As Object, e As EventArgs) Handles Btn_QuitarTransporte.Click
+
+        If MessageBoxEx.Show(Me, "¿Confirma quitar los datos del transportista, se borrarán todos esos registros?",
+                         "Quitar Transportista", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+            Return
+        End If
+
+        If Zw_Transporte_Dte IsNot Nothing Then
+            With Zw_Transporte_Dte
+                .Patente = Nothing
+                .PatenteCarro = String.Empty
+                .RUTTrans = String.Empty
+                .Chofer = String.Empty
+                .RUTChofer = String.Empty
+                .DirDest = String.Empty
+                .CmnaDest = String.Empty
+                .CiudadDest = String.Empty
+                .FchSalida = Nothing
+                .HraSalida = Nothing
+                .FchLlegada = Nothing
+            End With
+        End If
+
+        Txt_CodRetirador.Text = String.Empty
+        Txt_CodRetirador.Tag = String.Empty
+        Lbl_Nombre_Retirador_Mercaderia.Text = String.Empty
+        Txt_Placa.Text = String.Empty
+
+        Sb_ActualizarEstadoBtnQuitarTransporte()
+
+    End Sub
+
+    Private Sub Sb_ActualizarEstadoBtnQuitarTransporte()
+        Btn_QuitarTransporte.Visible =
+            Zw_Transporte_Dte IsNot Nothing AndAlso
+            Not String.IsNullOrWhiteSpace(Zw_Transporte_Dte.Patente)
     End Sub
 
 End Class

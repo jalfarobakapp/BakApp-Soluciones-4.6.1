@@ -141,6 +141,7 @@ Public Class Frm_Recalculo_PPPxProd
 
                 If _Tbl_Productos.Rows.Count = 0 Then
                     Me.Close()
+                    Return
                 End If
 
                 _ProductosTodos = False
