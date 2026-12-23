@@ -1348,8 +1348,9 @@ Public Class Class_Genera_DTE_RdBk
                 Dim _Patente = String.Empty
                 Dim _Chofer = String.Empty
 
-                If Not String.IsNullOrEmpty(_Rureti.Trim & _Nokoreti.Trim) Or
-               Not String.IsNullOrEmpty(_Placapat) Then
+                _Nokoreti = Fx_LimpiarTextoXML(_Nokoreti)
+
+                If Not String.IsNullOrEmpty(_Rureti.Trim & _Nokoreti.Trim) Or Not String.IsNullOrEmpty(_Placapat) Then
 
                     If Not String.IsNullOrEmpty(_Placapat) Then
                         _Patente = "<Patente>" & _Placapat & "</Patente>" & vbCrLf

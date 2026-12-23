@@ -214,7 +214,7 @@
         rrQAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="Txt_Placa.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="Txt_Patente.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAk1JREFUOE9j
         YIACZnYuBinTAAZ13xIGreBaMNYOqWXQAuHgWgZ1/1IGGctQBlYuAZgWBGDjEWYwyZzLYFuxKcG2YvNx
@@ -230,7 +230,7 @@
         YII=
 </value>
   </data>
-  <data name="Txt_CodRetirador.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="Txt_RUTTrans.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAcFJREFUOE9j
         YMACtIJrGWwrNl+0q9zyHxe2rdh8xyC+H10rBGiF1DKga8CGDRP6GRiEVS3ANmqHgHAdWLN57mIiDZjA
@@ -243,7 +243,7 @@
         BrOCCBQDQJpJAqYF4XDvgGi4zUAAAGuT4WyBga2zAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="Txt_CodRetirador.ButtonCustom2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="Txt_RUTTrans.ButtonCustom2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAjdJREFUOE+N
         k0FoU0EQhsciQsEoJYpBsRAkxJcetEJiNW8a60FEqKWaXIrSQlVoE62KzU5Ta9XagxRtMHgQJKZGeJCD

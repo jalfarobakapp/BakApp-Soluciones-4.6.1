@@ -1593,6 +1593,7 @@ Public Class Frm_Libro_Compras_Ventas
         If Not IsNothing(_Row_GRC) Then
 
             Me.Enabled = False
+            Me.Cursor = Cursors.WaitCursor
 
             Dim Fm_Espera As New Frm_Form_Esperar
 
@@ -1635,13 +1636,38 @@ Public Class Frm_Libro_Compras_Ventas
 
                 Dim _Libro As String
                 Dim _Fecha_Tributaria As DateTime?
+                Dim _FechaUltVencimiento As DateTime?
                 Dim _DialogResult_Libro As New DialogResult
 
+                'Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_Fecha_Emision, Mod_Modalidad)
+                '_Fm_Libro.MostraFechaVencimiento = True
+                '_Fm_Libro.ShowDialog(Me)
+                '_DialogResult_Libro = _Fm_Libro.DialogResult
+                '_Libro = _Fm_Libro.Libro
+                '_Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                '_FechaUltVencimiento = _Fm_Libro.FechaVencimiento
+                '_Fm_Libro.Dispose()
+
+                'If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
+                '    Return
+                'End If
+
+                Dim Fm_Post As New Frm_Formulario_Documento(_Tido, csGlobales.Enum_Tipo_Documento.Compra, False)
+                Fm_Post.Pro_SubTido = "100"
+                Fm_Post.Sb_Limpiar(Mod_Modalidad)
+                Fm_Post.Pro_Nudo = _Nudo
+                Fm_Post.Sb_Crear_Documento_Desde_Otros_Documentos(Me, _Ds_Maeedo_Origen, False, False, _Fecha_Emision, False, False)
+
+                _FechaUltVencimiento = Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("FechaUltVencimiento")
+
                 Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_Fecha_Emision, Mod_Modalidad)
+                _Fm_Libro.MostraFechaVencimiento = True
+                _Fm_Libro.Dtp_FechaVencimiento.Value = _FechaUltVencimiento
                 _Fm_Libro.ShowDialog(Me)
                 _DialogResult_Libro = _Fm_Libro.DialogResult
                 _Libro = _Fm_Libro.Libro
                 _Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                _FechaUltVencimiento = _Fm_Libro.FechaVencimiento
                 _Fm_Libro.Dispose()
 
                 If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
@@ -1652,15 +1678,10 @@ Public Class Frm_Libro_Compras_Ventas
                 Fm_Espera.BarraCircular.IsRunning = True
                 Fm_Espera.Show()
 
-                Dim Fm_Post As New Frm_Formulario_Documento(_Tido, csGlobales.Enum_Tipo_Documento.Compra, False)
-                Fm_Post.Pro_SubTido = "100"
-                Fm_Post.Sb_Limpiar(Mod_Modalidad)
-                Fm_Post.Pro_Nudo = _Nudo
-                Fm_Post.Sb_Crear_Documento_Desde_Otros_Documentos(Me, _Ds_Maeedo_Origen, False, False, _Fecha_Emision, False, False)
-
                 If _DialogResult_Libro = DialogResult.OK Then
                     Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("Libro") = _Libro
                     Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("Fecha_Tributaria") = Format(_Fecha_Tributaria, "yyyyMMdd")
+                    Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("FechaUltVencimiento") = _FechaUltVencimiento
                 End If
 
                 Fm_Post.Fx_Grabar_Documento(False, csGlobales.Mod_Enum_Listados_Globales.Enum_Tipo_de_Grabacion.Nuevo_documento, False)
@@ -1708,6 +1729,7 @@ Public Class Frm_Libro_Compras_Ventas
 
                 If Not Fm_Espera Is Nothing Then Fm_Espera.Dispose()
                 Me.Enabled = True
+                Me.Cursor = Cursors.Default
 
                 If _Actualizar Then
                     Sb_Actualizar_Grillas(Tab.SelectedTabIndex)

@@ -356,7 +356,19 @@ Public Class Frm_Transporte_DTE
 
             Dim _Koreti As String = _Row.Item("KORETI").ToString.Trim
             Dim _Rureti As String = _Row.Item("RURETI").ToString.Trim
-            Dim _Noreti As String = _Row.Item("NORETI").ToString.Trim
+            Dim _Noreti As String = Mid(_Row.Item("NORETI").ToString.Trim, 1, 30).Trim
+
+            If Not String.IsNullOrWhiteSpace(_Koreti) AndAlso
+                   _Koreti.Length = 8 AndAlso
+                   Not _Koreti.Contains("-") Then
+                _Koreti &= "-" & RutDigito(_Koreti)
+            End If
+
+            If Not String.IsNullOrWhiteSpace(_Rureti) AndAlso
+                   _Rureti.Length = 8 AndAlso
+                   Not _Rureti.Contains("-") Then
+                _Rureti &= "-" & RutDigito(_Rureti)
+            End If
 
             Txt_RUTTrans.Tag = _Koreti
             Txt_RUTTrans.Text = _Rureti
@@ -389,9 +401,9 @@ Public Class Frm_Transporte_DTE
                 Consulta_sql = $"Select * From TABRETI Where KORETI = '{_Row_Retirador.Item("Codigo")}'"
                 Dim _Row As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
 
-                Dim _Koreti = _Row.Item("KORETI").ToString.Trim
-                Dim _Rureti = _Row.Item("RURETI").ToString.Trim
-                Dim _Noreti = _Row.Item("NORETI").ToString.Trim
+                Dim _Koreti As String = _Row.Item("KORETI").ToString.Trim
+                Dim _Rureti As String = _Row.Item("RURETI").ToString.Trim
+                Dim _Noreti As String = Mid(_Row.Item("NORETI").ToString.Trim, 1, 30).Trim
 
                 If Not String.IsNullOrWhiteSpace(_Koreti) AndAlso
                    _Koreti.Length = 8 AndAlso

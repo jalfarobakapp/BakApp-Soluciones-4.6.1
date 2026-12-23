@@ -199,6 +199,7 @@ Public Class Clase_Crear_Documento
     Public Property Zw_Transporte_Dte As Zw_Transporte_Dte
     Public Property B2B As Boolean
     Public Property Ls_Lotes As New List(Of List(Of Zw_Docu_Det_Lote))
+    Public Property InsertarObsTransportistaEnDoc As Boolean
 
 #Region "FUNCION CREAR DOCUMENTO RANDOM DEFINITIVO"
 
@@ -860,7 +861,7 @@ Public Class Clase_Crear_Documento
                                            "' AND KOBO='" & _Bosulido & "' AND KOPR='" & _Koprct & "'" &
                                            vbCrLf &
                                            vbCrLf &
-                                           "UPDATE MAEPMSUC SET STFI1 = STFI1 " & _Signo & " 1,STFI2 = STFI2 " & _Signo & " 1" & vbCrLf &
+                                           "UPDATE MAEPMSUC SET STFI1 = STFI1 " & _Signo & " " & _Caprco1 & ",STFI2 = STFI2 " & _Signo & " " & _Caprco2 & vbCrLf &
                                            "WHERE EMPRESA = '" & _Empresa & "' AND KOSU = '" & _Sulido & "' AND KOPR = '" & _Koprct & "'"
 
                                 Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
@@ -1264,7 +1265,7 @@ Public Class Clase_Crear_Documento
                               "','" & _Suendo & "','SI','" & _Nulido & "','" & _Sulido & "','" & _Bosulido &
                               "','" & _Luvtlido & "','" & _Proyecto & "','" & _Kofulido & "','" & _Tipr & "','" & _Tict & "'," & CInt(_Prct) & ",'" & _Koprct &
                               "'," & _Udtrpr & "," & _Rludpr & "," & _Caprco1 & ",'" & _Ud01pr & "'," & _Caprco2 &
-                              ",'" & _Ud02pr & "'," & _Caprad1 & "," & _Caprad2 & "," & _Caprex1 & "," & _Caprex2 & "," & _Caprnc1 & "," & _Caprnc1 &
+                              ",'" & _Ud02pr & "'," & _Caprad1 & "," & _Caprad2 & "," & _Caprex1 & "," & _Caprex2 & "," & _Caprnc1 & "," & _Caprnc2 &
                               ",'TABPP" & _Koltpr & "'" &
                               ",'" & _Mopppr & "','" & _Timopppr & "'," & _Tamopppr &
                               "," & _Nuimli & "," & _Nudtli & "," & _Podtglli & "," & _Poimglli & "," & _Vaimli &
@@ -1525,7 +1526,7 @@ Public Class Clase_Crear_Documento
 
                                                 Consulta_sql = "Update " & _Global_BaseBk & "Zw_Prod_Stock_Lote Set " &
                                                                "Stfilt1 = Stfilt1+" & De_Num_a_Tx_01(.CantUd1, False, 5) &
-                                                               ",Stfilt2 = Stfilt2+" & De_Num_a_Tx_01(.CantUd1, False, 5) & vbCrLf &
+                                                               ",Stfilt2 = Stfilt2+" & De_Num_a_Tx_01(.CantUd2, False, 5) & vbCrLf &
                                                                "Where Empresa = '" & .Empresa & "' And Sucursal = '" & .Sucursal & "' And Bodega = '" & .Bodega & "' " &
                                                                "And NroLote = '" & .NroLote & "' And SubLote = '" & .SubLote & "' And Codigo = '" & .Codigo & "'"
                                                 Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
@@ -2424,13 +2425,17 @@ Public Class Clase_Crear_Documento
                         Comando.Transaction = myTrans
                         Comando.ExecuteNonQuery()
 
-                        Consulta_sql = $"Update MAEEDOOB Set TEXTO1 = '{ .Patente}',TEXTO2 = '{ .RUTTrans}'," &
+                        If InsertarObsTransportistaEnDoc Then
+
+                            Consulta_sql = $"Update MAEEDOOB Set TEXTO1 = '{ .Patente}',TEXTO2 = '{ .RUTTrans}'," &
                                        $"TEXTO3 = '{ .RUTChofer}',TEXTO4 = '{ .Chofer}',TEXTO5 = '{ .DirDest}'," &
                                        $"TEXTO6 = '{ .CiudadDest}',TEXTO7 = '{ .CmnaDest}'" & vbCrLf &
                                        "Where IDMAEEDO = " & _Idmaeedo
-                        Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
-                        Comando.Transaction = myTrans
-                        Comando.ExecuteNonQuery()
+                            Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
+                            Comando.Transaction = myTrans
+                            Comando.ExecuteNonQuery()
+
+                        End If
 
                     End If
 

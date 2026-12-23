@@ -27,6 +27,8 @@ Partial Class Frm_Transporte_DTE
         Me.Btn_Grabar = New DevComponents.DotNetBar.ButtonItem()
         Me.Btn_UltTransporte = New DevComponents.DotNetBar.ButtonItem()
         Me.GroupPanel2 = New DevComponents.DotNetBar.Controls.GroupPanel()
+        Me.Txt_Patente = New DevComponents.DotNetBar.Controls.TextBoxX()
+        Me.Txt_RUTTrans = New DevComponents.DotNetBar.Controls.TextBoxX()
         Me.Dtp_HraSalida = New DevComponents.Editors.DateTimeAdv.DateTimeInput()
         Me.Dtp_FchLlegada = New DevComponents.Editors.DateTimeAdv.DateTimeInput()
         Me.Dtp_FchSalida = New DevComponents.Editors.DateTimeAdv.DateTimeInput()
@@ -52,8 +54,6 @@ Partial Class Frm_Transporte_DTE
         Me.LabelX3 = New DevComponents.DotNetBar.LabelX()
         Me.Line2 = New DevComponents.DotNetBar.Controls.Line()
         Me.Line1 = New DevComponents.DotNetBar.Controls.Line()
-        Me.Txt_RUTTrans = New DevComponents.DotNetBar.Controls.TextBoxX()
-        Me.Txt_Patente = New DevComponents.DotNetBar.Controls.TextBoxX()
         CType(Me.Bar1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupPanel2.SuspendLayout()
         CType(Me.Dtp_HraSalida, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -159,6 +159,47 @@ Partial Class Frm_Transporte_DTE
         Me.GroupPanel2.StyleMouseOver.CornerType = DevComponents.DotNetBar.eCornerType.Square
         Me.GroupPanel2.TabIndex = 46
         '
+        'Txt_Patente
+        '
+        Me.Txt_Patente.BackColor = System.Drawing.Color.White
+        '
+        '
+        '
+        Me.Txt_Patente.Border.Class = "TextBoxBorder"
+        Me.Txt_Patente.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Txt_Patente.ButtonCustom.Image = CType(resources.GetObject("Txt_Patente.ButtonCustom.Image"), System.Drawing.Image)
+        Me.Txt_Patente.ButtonCustom.Visible = True
+        Me.Txt_Patente.DisabledBackColor = System.Drawing.Color.White
+        Me.Txt_Patente.ForeColor = System.Drawing.Color.Black
+        Me.Txt_Patente.Location = New System.Drawing.Point(98, 5)
+        Me.Txt_Patente.MaxLength = 20
+        Me.Txt_Patente.Name = "Txt_Patente"
+        Me.Txt_Patente.PreventEnterBeep = True
+        Me.Txt_Patente.ReadOnly = True
+        Me.Txt_Patente.Size = New System.Drawing.Size(89, 22)
+        Me.Txt_Patente.TabIndex = 58
+        '
+        'Txt_RUTTrans
+        '
+        Me.Txt_RUTTrans.BackColor = System.Drawing.Color.White
+        '
+        '
+        '
+        Me.Txt_RUTTrans.Border.Class = "TextBoxBorder"
+        Me.Txt_RUTTrans.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Txt_RUTTrans.ButtonCustom.Image = CType(resources.GetObject("Txt_RUTTrans.ButtonCustom.Image"), System.Drawing.Image)
+        Me.Txt_RUTTrans.ButtonCustom.Visible = True
+        Me.Txt_RUTTrans.ButtonCustom2.Image = CType(resources.GetObject("Txt_RUTTrans.ButtonCustom2.Image"), System.Drawing.Image)
+        Me.Txt_RUTTrans.ButtonCustom2.Visible = True
+        Me.Txt_RUTTrans.DisabledBackColor = System.Drawing.Color.White
+        Me.Txt_RUTTrans.ForeColor = System.Drawing.Color.Black
+        Me.Txt_RUTTrans.Location = New System.Drawing.Point(98, 33)
+        Me.Txt_RUTTrans.MaxLength = 20
+        Me.Txt_RUTTrans.Name = "Txt_RUTTrans"
+        Me.Txt_RUTTrans.PreventEnterBeep = True
+        Me.Txt_RUTTrans.Size = New System.Drawing.Size(133, 22)
+        Me.Txt_RUTTrans.TabIndex = 2
+        '
         'Dtp_HraSalida
         '
         Me.Dtp_HraSalida.BackColor = System.Drawing.Color.White
@@ -209,7 +250,7 @@ Partial Class Frm_Transporte_DTE
         Me.Dtp_HraSalida.MonthCalendar.Visible = False
         Me.Dtp_HraSalida.MonthCalendar.WeeklyMarkedDays = New System.DayOfWeek(-1) {}
         Me.Dtp_HraSalida.Name = "Dtp_HraSalida"
-        Me.Dtp_HraSalida.Size = New System.Drawing.Size(75, 22)
+        Me.Dtp_HraSalida.Size = New System.Drawing.Size(102, 22)
         Me.Dtp_HraSalida.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Dtp_HraSalida.TabIndex = 9
         '
@@ -261,7 +302,7 @@ Partial Class Frm_Transporte_DTE
         Me.Dtp_FchLlegada.MonthCalendar.TodayButtonVisible = True
         Me.Dtp_FchLlegada.MonthCalendar.WeeklyMarkedDays = New System.DayOfWeek(-1) {}
         Me.Dtp_FchLlegada.Name = "Dtp_FchLlegada"
-        Me.Dtp_FchLlegada.Size = New System.Drawing.Size(75, 22)
+        Me.Dtp_FchLlegada.Size = New System.Drawing.Size(102, 22)
         Me.Dtp_FchLlegada.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Dtp_FchLlegada.TabIndex = 10
         '
@@ -313,7 +354,7 @@ Partial Class Frm_Transporte_DTE
         Me.Dtp_FchSalida.MonthCalendar.TodayButtonVisible = True
         Me.Dtp_FchSalida.MonthCalendar.WeeklyMarkedDays = New System.DayOfWeek(-1) {}
         Me.Dtp_FchSalida.Name = "Dtp_FchSalida"
-        Me.Dtp_FchSalida.Size = New System.Drawing.Size(75, 22)
+        Me.Dtp_FchSalida.Size = New System.Drawing.Size(102, 22)
         Me.Dtp_FchSalida.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
         Me.Dtp_FchSalida.TabIndex = 8
         '
@@ -639,47 +680,6 @@ Partial Class Frm_Transporte_DTE
         Me.Line1.Size = New System.Drawing.Size(491, 23)
         Me.Line1.TabIndex = 47
         Me.Line1.Text = "Line1"
-        '
-        'Txt_RUTTrans
-        '
-        Me.Txt_RUTTrans.BackColor = System.Drawing.Color.White
-        '
-        '
-        '
-        Me.Txt_RUTTrans.Border.Class = "TextBoxBorder"
-        Me.Txt_RUTTrans.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
-        Me.Txt_RUTTrans.ButtonCustom.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom.Image"), System.Drawing.Image)
-        Me.Txt_RUTTrans.ButtonCustom.Visible = True
-        Me.Txt_RUTTrans.ButtonCustom2.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom2.Image"), System.Drawing.Image)
-        Me.Txt_RUTTrans.ButtonCustom2.Visible = True
-        Me.Txt_RUTTrans.DisabledBackColor = System.Drawing.Color.White
-        Me.Txt_RUTTrans.ForeColor = System.Drawing.Color.Black
-        Me.Txt_RUTTrans.Location = New System.Drawing.Point(98, 33)
-        Me.Txt_RUTTrans.MaxLength = 20
-        Me.Txt_RUTTrans.Name = "Txt_RUTTrans"
-        Me.Txt_RUTTrans.PreventEnterBeep = True
-        Me.Txt_RUTTrans.Size = New System.Drawing.Size(133, 22)
-        Me.Txt_RUTTrans.TabIndex = 2
-        '
-        'Txt_Patente
-        '
-        Me.Txt_Patente.BackColor = System.Drawing.Color.White
-        '
-        '
-        '
-        Me.Txt_Patente.Border.Class = "TextBoxBorder"
-        Me.Txt_Patente.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
-        Me.Txt_Patente.ButtonCustom.Image = CType(resources.GetObject("Txt_Placa.ButtonCustom.Image"), System.Drawing.Image)
-        Me.Txt_Patente.ButtonCustom.Visible = True
-        Me.Txt_Patente.DisabledBackColor = System.Drawing.Color.White
-        Me.Txt_Patente.ForeColor = System.Drawing.Color.Black
-        Me.Txt_Patente.Location = New System.Drawing.Point(98, 5)
-        Me.Txt_Patente.MaxLength = 20
-        Me.Txt_Patente.Name = "Txt_Patente"
-        Me.Txt_Patente.PreventEnterBeep = True
-        Me.Txt_Patente.ReadOnly = True
-        Me.Txt_Patente.Size = New System.Drawing.Size(89, 22)
-        Me.Txt_Patente.TabIndex = 58
         '
         'Frm_Transporte_DTE
         '

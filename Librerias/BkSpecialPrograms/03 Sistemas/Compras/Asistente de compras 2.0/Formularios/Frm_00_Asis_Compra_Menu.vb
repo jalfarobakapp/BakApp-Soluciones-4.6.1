@@ -1586,7 +1586,7 @@ DROP TABLE #Paso;
                         _Fl_Excluidas2 = Replace(_EntExcluidas, "(ENDO)", "(M.ENDO)")
                         _Fl_Excluidas2 = Replace(_Fl_Excluidas2, "(SUENDO)", "(M.SUENDO)")
 
-                        Consulta_sql = $"
+                        Dim Consulta_sql2 = $"
 -- Crear campos para movimientos GAR y GDI
 
 IF COL_LENGTH('{_TblPasoInforme}', 'GAR_Ult_Year_Ing') IS NULL

@@ -57,6 +57,14 @@ Public Class Frm_Formulario_LibroCompra
         End Get
     End Property
 
+    Public ReadOnly Property FechaVencimiento As Date
+        Get
+            Return Dtp_FechaVencimiento.Value
+        End Get
+    End Property
+
+    Public Property MostraFechaVencimiento As Boolean
+
     Public Sub New(_FechaEmision As Date, _Modalidas As String)
 
         ' Esta llamada es exigida por el diseñador.
@@ -80,6 +88,9 @@ Public Class Frm_Formulario_LibroCompra
 
         Chk_CreditoFiscal.Checked = True
         Chk_IncluirLibroCompras.Checked = True
+
+        Lbl_FechaVencimiento.Visible = MostraFechaVencimiento
+        Dtp_FechaVencimiento.Visible = MostraFechaVencimiento
 
     End Sub
 

@@ -1,5 +1,4 @@
 ﻿Imports System.IO
-Imports System.Runtime.InteropServices
 Imports System.Threading
 Imports BkSpecialPrograms.Bk_Comporamiento_UdMedidas
 Imports BkSpecialPrograms.DocumentoListaSuperior
@@ -13197,6 +13196,8 @@ Public Class Frm_Formulario_Documento
 
             End If
 
+            _TblEncabezado.Rows(0).Item("Pickear") = Chk_Pickear.Checked
+
             Dim _Crear_Doc As New Clase_Crear_Documento
             Dim _Id_DocEnc As Integer = _Crear_Doc.Fx_Crear_Documento_En_BakApp_Casi(_Ds_Matriz_Documentos, False, True)
 
@@ -19643,6 +19644,36 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
         If _Solicitar_Observaciones Then
 
+            If _Tipo_Documento = csGlobales.Mod_Enum_Listados_Globales.Enum_Tipo_Documento.Compra Then
+
+                If _Tido = "FCC" OrElse _Tido = "NCC" Then
+
+                    Dim _Libro As String
+                    Dim _Fecha_Tributaria As DateTime?
+                    Dim _DialogResult_Libro As New DialogResult
+
+                    Dim _FechaEmision As Date = _TblEncabezado.Rows(0).Item("FechaEmision")
+
+                    Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_FechaEmision, ModModalidad_Doc)
+                    _Fm_Libro.ShowDialog(Me)
+                    _DialogResult_Libro = _Fm_Libro.DialogResult
+                    _Libro = _Fm_Libro.Libro
+                    _Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                    _Fm_Libro.Dispose()
+
+                    If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
+                        Return _Mensaje
+                    End If
+
+                    If _DialogResult_Libro = DialogResult.OK Then
+                        _TblEncabezado.Rows(0).Item("Libro") = _Libro
+                        _TblEncabezado.Rows(0).Item("Fecha_Tributaria") = Format(_Fecha_Tributaria, "yyyyMMdd")
+                    End If
+
+                End If
+
+            End If
+
             Dim _Documento_Autorizado = Fx_Documento_Autorizado()
 
             Dim Fm_Obs As New Frm_Formulario_Observaciones(_Ds_Matriz_Documentos, _RowEntidad, _Tipo_Documento, _Documento_Autorizado)
@@ -19680,9 +19711,6 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                     '-- 101 Conderecho a credito fiscal y documento contiene activo fijo
                     '-- 100 Con derecho a credito fiscal y sin documento contiene activo fijo
                     '-- ''  No incluye este documento en el libro de compras 
-
-                    'Dim d As DateTime? = Nothing
-                    'Dim boolNotSet As Boolean = d.HasValue
 
                     If String.IsNullOrWhiteSpace(_TblEncabezado.Rows(0).Item("Libro")) Then
 
@@ -19950,6 +19978,10 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
         For Each _Fl As DataRow In _TblDetalle.Rows
             _Fl.Item("Grupo") = _Sql.Fx_Trae_Dato("TABFUGD", "KOGRU", "KOFU = '" & _Fl.Item("CodVendedor") & "'",, False)
         Next
+
+        Dim _InsertarObsTransportistaEnDoc As Boolean = _Global_Row_Configuracion_General.Item("InsertarObsTransportistaEnDoc")
+
+        _New_Doc.InsertarObsTransportistaEnDoc = _InsertarObsTransportistaEnDoc
 
         If _TipoGrab = _Tipo_de_Grabacion.Nuevo_documento Then
 
@@ -21202,7 +21234,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
             Try
                 _TblEncabezado.Rows(0).Item("Pickear") = _RowMaeedo_Origen.Item("Pickear")
             Catch ex As Exception
-                _TblEncabezado.Rows(0).Item("Pickear") = False
+                _TblEncabezado.Rows(0).Item("Pickear") = Chk_Pickear.Checked
             End Try
 
             If _Conservar_Nudo Then
@@ -32739,7 +32771,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
             Dim _Cantidad As Integer
             Dim _Cancelado As Boolean
             Dim _Aceptar As Boolean = InputBox_Bk(Me, "Ingrese la cantidad de Pallet", "Ingresar Pallet",
-                                                  _Cantidad, False,, 2, True, _Tipo_Imagen.Product,,
+                                                  _Cantidad, False,, 3, True, _Tipo_Imagen.Product,,
                                                   _Tipo_Caracter.Solo_Numeros_Enteros, False,,,,, , _Cancelado)
 
             If Not _Aceptar Then
