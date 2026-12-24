@@ -26,6 +26,7 @@ Partial Class Modulo_Programas_Especiales
         Me.MetroTilePanel1 = New DevComponents.DotNetBar.Metro.MetroTilePanel()
         Me.MnuEspecialOtros = New DevComponents.DotNetBar.ItemContainer()
         Me.Btn_Demonio = New DevComponents.DotNetBar.Metro.MetroTileItem()
+        Me.Btn_Demonio2 = New DevComponents.DotNetBar.Metro.MetroTileItem()
         Me.BtnSQL2Excel = New DevComponents.DotNetBar.Metro.MetroTileItem()
         Me.BtnDTE2PDF = New DevComponents.DotNetBar.Metro.MetroTileItem()
         Me.BtnCorreos_SMTP = New DevComponents.DotNetBar.Metro.MetroTileItem()
@@ -79,7 +80,7 @@ Partial Class Modulo_Programas_Especiales
         Me.MnuEspecialOtros.FixedSize = New System.Drawing.Size(1000, 550)
         Me.MnuEspecialOtros.MultiLine = True
         Me.MnuEspecialOtros.Name = "MnuEspecialOtros"
-        Me.MnuEspecialOtros.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_Demonio, Me.BtnSQL2Excel, Me.BtnDTE2PDF, Me.BtnCorreos_SMTP, Me.Btn_CRV_Control_Ruta_Vehiculos, Me.Btn_Etiquetas_De_Barra, Me.BtnCrearFormatos, Me.Btn_DTE_Respuestas_XML, Me.Btn_Precios_PrestaShop, Me.Btn_Huella, Me.Btn_Pocket_PC, Me.Btn_Archivador, Me.Btn_Cierre_Reactivacion_Documentos, Me.Btn_Habilitar_Nvv_Para_Facturar, Me.Btn_Patentes_rvm, Me.Btn_SisComisiones, Me.Btn_Tickets, Me.Btn_Sgem, Me.Btn_Ferias})
+        Me.MnuEspecialOtros.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_Demonio, Me.Btn_Demonio2, Me.BtnSQL2Excel, Me.BtnDTE2PDF, Me.BtnCorreos_SMTP, Me.Btn_CRV_Control_Ruta_Vehiculos, Me.Btn_Etiquetas_De_Barra, Me.BtnCrearFormatos, Me.Btn_DTE_Respuestas_XML, Me.Btn_Precios_PrestaShop, Me.Btn_Huella, Me.Btn_Pocket_PC, Me.Btn_Archivador, Me.Btn_Cierre_Reactivacion_Documentos, Me.Btn_Habilitar_Nvv_Para_Facturar, Me.Btn_Patentes_rvm, Me.Btn_SisComisiones, Me.Btn_Tickets, Me.Btn_Sgem, Me.Btn_Ferias})
         '
         '
         '
@@ -112,6 +113,32 @@ Partial Class Modulo_Programas_Especiales
         Me.Btn_Demonio.TileStyle.PaddingTop = 4
         Me.Btn_Demonio.TileStyle.TextColor = System.Drawing.Color.White
         Me.Btn_Demonio.TitleText = "BakApp"
+        '
+        'Btn_Demonio2
+        '
+        Me.Btn_Demonio2.Image = CType(resources.GetObject("Btn_Demonio2.Image"), System.Drawing.Image)
+        Me.Btn_Demonio2.ImageIndent = New System.Drawing.Point(8, -10)
+        Me.Btn_Demonio2.ImageTextAlignment = System.Drawing.ContentAlignment.BottomRight
+        Me.Btn_Demonio2.Name = "Btn_Demonio2"
+        Me.Btn_Demonio2.SymbolColor = System.Drawing.Color.Empty
+        Me.Btn_Demonio2.Text = "<font size=""+4""><b>DEMONIO 2</b></font><br/><font size=""-1"">Panel de tareas automáticas</font>"
+        Me.Btn_Demonio2.TileColor = DevComponents.DotNetBar.Metro.eMetroTileColor.Green
+        Me.Btn_Demonio2.TileSize = New System.Drawing.Size(200, 100)
+        '
+        '
+        '
+        Me.Btn_Demonio2.TileStyle.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(90, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Btn_Demonio2.TileStyle.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(90, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Btn_Demonio2.TileStyle.BackColorGradientAngle = 45
+        Me.Btn_Demonio2.TileStyle.BorderColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(90, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Btn_Demonio2.TileStyle.BorderColor2 = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(90, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Btn_Demonio2.TileStyle.CornerType = DevComponents.DotNetBar.eCornerType.Rounded
+        Me.Btn_Demonio2.TileStyle.PaddingBottom = 4
+        Me.Btn_Demonio2.TileStyle.PaddingLeft = 4
+        Me.Btn_Demonio2.TileStyle.PaddingRight = 4
+        Me.Btn_Demonio2.TileStyle.PaddingTop = 4
+        Me.Btn_Demonio2.TileStyle.TextColor = System.Drawing.Color.White
+        Me.Btn_Demonio2.TitleText = "BakApp"
         '
         'BtnSQL2Excel
         '
@@ -662,6 +689,7 @@ Partial Class Modulo_Programas_Especiales
     Friend WithEvents MetroTilePanel1 As DevComponents.DotNetBar.Metro.MetroTilePanel
     Friend WithEvents MnuEspecialOtros As DevComponents.DotNetBar.ItemContainer
     Private WithEvents Btn_Demonio As DevComponents.DotNetBar.Metro.MetroTileItem
+    Private WithEvents Btn_Demonio2 As DevComponents.DotNetBar.Metro.MetroTileItem
     Private WithEvents BtnSQL2Excel As DevComponents.DotNetBar.Metro.MetroTileItem
     Friend WithEvents Bar2 As DevComponents.DotNetBar.Bar
     Friend WithEvents BtnSalir As DevComponents.DotNetBar.ButtonItem

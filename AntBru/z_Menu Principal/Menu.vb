@@ -808,6 +808,13 @@ Public Class Menu
 
     Private Sub Btn_CambioDeEmpresa_Click(sender As Object, e As EventArgs) Handles Btn_CambioDeEmpresa.Click
 
+        If Cl_Dem2_Programas.Fx_Abiertos().Count > 0 Then
+            MessageBoxEx.Show(Frm_Menu, "El Demonio 2 se encuentra en ejecución." & vbCrLf &
+                              "No se puede hacer cambio de empresa cuando el Demonio 2 esta corriendo.", "Validación",
+                              MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Return
+        End If
+
         Dim _Ejecutando_Notificaciones As Process() = Process.GetProcessesByName(_Global_Nombre_BakApp_Notificaciones)
         Dim _Ejecutando_Demonio As Process() = Process.GetProcessesByName(_Global_Nombre_BakApp_Demonio)
         Dim _Ejecutando_DTEMonitor As Process() = Process.GetProcessesByName(_Global_Nombre_BakApp_DTEMonitor)

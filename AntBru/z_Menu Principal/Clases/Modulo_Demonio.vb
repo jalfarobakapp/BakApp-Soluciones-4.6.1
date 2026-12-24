@@ -106,6 +106,34 @@ Module Modulo_Demonio
 
     End Function
 
+    ''' <summary>Abre el panel del Demonio 2. Si ya está abierto, muestra su ventana.</summary>
+    Function Fx_Ejecutar_Diablito2(Formulario As Form) As Boolean
+
+        Dim _Ruta As String = Path.Combine(Application.StartupPath, Cl_Dem2_Programas.Panel & ".exe")
+
+        If Not File.Exists(_Ruta) Then
+            MessageBoxEx.Show(Formulario,
+                              "No se encontro el archivo " & Cl_Dem2_Programas.Panel & ".exe en el directorio (" & Application.StartupPath & ")",
+                              "Demonio 2", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Return False
+        End If
+
+        Dim _Argumentos As String = String.Empty
+
+        If Cl_Dem2_Programas.Fx_Abiertos(Cl_Dem2_Programas.Panel).Count = 0 Then
+            _Argumentos = """" & Replace(Cadena_ConexionSQL_Server, " ", "@@") & """"
+        End If
+
+        Try
+            Process.Start(New ProcessStartInfo(_Ruta, _Argumentos) With {.WorkingDirectory = Application.StartupPath, .UseShellExecute = False})
+            Return True
+        Catch ex As Exception
+            MessageBoxEx.Show(Formulario, ex.Message, "Demonio 2", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Return False
+        End Try
+
+    End Function
+
     Function Fx_Ejecutar_Demonio_Impresion(Formulario As Form, _Mostrar_Mensaje As Boolean) As Boolean
 
         Dim ejecutando As Process() = Process.GetProcessesByName(_Global_Nombre_BakApp_Demonio_Impresion)

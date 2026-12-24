@@ -1250,6 +1250,10 @@ Public Class Frm_Menu
         Fx_Ejecutar_Demonio2(Me, True)
     End Sub
 
+    Private Sub Btn_Demonio2_Click(sender As Object, e As EventArgs) Handles Btn_Demonio2.Click
+        Fx_Ejecutar_Diablito2(Me)
+    End Sub
+
     Private Sub Frm_Menu_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Dim _Path = AppPath() & "\Data\" & RutEmpresa & "\Tmp\Print_Borrar"
         If Not Directory.Exists(_Path) Then

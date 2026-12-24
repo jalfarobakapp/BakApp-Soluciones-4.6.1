@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "BakApp_Demonio2", "AntBru\BakApp_Demonio2.vbproj", "{EB415C38-5FD3-4A97-8B1F-4702F857B3C1}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "BkSpecialPrograms", "..\..\Librerias\BkSpecialPrograms\BkSpecialPrograms.vbproj", "{B1123A46-6005-434A-9458-B58E8D51EE34}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB415C38-5FD3-4A97-8B1F-4702F857B3C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB415C38-5FD3-4A97-8B1F-4702F857B3C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB415C38-5FD3-4A97-8B1F-4702F857B3C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB415C38-5FD3-4A97-8B1F-4702F857B3C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1123A46-6005-434A-9458-B58E8D51EE34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1123A46-6005-434A-9458-B58E8D51EE34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1123A46-6005-434A-9458-B58E8D51EE34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1123A46-6005-434A-9458-B58E8D51EE34}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AD4A14C5-DBE4-410F-A892-04B19B956F95}
+	EndGlobalSection
+EndGlobal

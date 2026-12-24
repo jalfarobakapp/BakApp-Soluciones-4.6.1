@@ -497,6 +497,23 @@ Public Module Mod_Variables
 
         Next
 
+        ' CIERRA DIABLITO 2: se le pide que termine lo que está haciendo, no se corta a la fuerza
+        If Cl_Dem2_Programas.Fx_Abiertos().Count > 0 Then
+
+            Dim _Cerrar_Diablito2 As Boolean = True
+
+            If _Preguntar_Cierra_Demonio Then
+                _Cerrar_Diablito2 = MessageBoxEx.Show(Frm_Menu, "El Demonio 2 se encuentra en ejecución." & vbCrLf &
+                                                      "¿Desea cerrarlo tambien?", "Demonio 2", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes
+            End If
+
+            If _Cerrar_Diablito2 Then
+                Cursor.Current = Cursors.WaitCursor
+                Cl_Dem2_Programas.Sb_Cerrar_Todos()
+            End If
+
+        End If
+
         Application.ExitThread()
 
     End Sub

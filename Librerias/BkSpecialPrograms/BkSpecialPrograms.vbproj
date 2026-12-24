@@ -536,6 +536,7 @@
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Formularios asistentes\Retiradores de mercaderia\Frm_Retirador_Mercaderia.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\MultiNVV\Cl_LogMultiNVV.vb" />
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\MultiNVV\Cl_MultiNVV.vb" />
     <Compile Include="01 Procesos  compartidos\Documentos\07 Creacion de documentos BakApp\Recursos_Documento.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -1988,6 +1989,43 @@
     <Compile Include="03 Sistemas\Demonio automatico\Clases Demonios\Cl_Programacion.vb" />
     <Compile Include="03 Sistemas\Demonio automatico\Clases Demonios\Cl_Solicitud_Productos_Bodega.vb" />
     <Compile Include="03 Sistemas\Demonio automatico\Clases Demonios\Cl_Wordpress.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Arranque.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Bloqueo.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Iconos.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Programacion.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Programas.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Registro.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Sql.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Tarea.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Cl_Dem2_Tema.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Comun\Mod_Dem2_Ventanas.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Cl_Dem2_Documento.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Cl_Dem2_Impresion_Datos.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Cl_Dem2_Impresion_Motor.vb" />
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Conf_Impresion.Designer.vb">
+      <DependentUpon>Frm_Dem2_Conf_Impresion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Conf_Impresion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Impresion.Designer.vb">
+      <DependentUpon>Frm_Dem2_Impresion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Impresion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Retenidos.Designer.vb">
+      <DependentUpon>Frm_Dem2_Retenidos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Retenidos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Panel\Frm_Dem2_Panel.Designer.vb">
+      <DependentUpon>Frm_Dem2_Panel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="03 Sistemas\Demonio automatico2\Panel\Frm_Dem2_Panel.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="03 Sistemas\Demonio automatico\Frm_Demonio_05_FunConecExt.Designer.vb">
       <DependentUpon>Frm_Demonio_05_FunConecExt.vb</DependentUpon>
     </Compile>
@@ -5566,6 +5604,20 @@
     <EmbeddedResource Include="03 Sistemas\Compras\Revisar Compras Vs SII\Frm_Libro_DescPDF.resx">
       <DependentUpon>Frm_Libro_DescPDF.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="03 Sistemas\Demonio automatico2\Comun\Recursos\Recursos_Demonio2.resx" />
+    <EmbeddedResource Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Conf_Impresion.resx">
+      <DependentUpon>Frm_Dem2_Conf_Impresion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Impresion.resx">
+      <DependentUpon>Frm_Dem2_Impresion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="03 Sistemas\Demonio automatico2\Impresion\Frm_Dem2_Retenidos.resx">
+      <DependentUpon>Frm_Dem2_Retenidos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="03 Sistemas\Demonio automatico2\Panel\Frm_Dem2_Panel.resx">
+      <DependentUpon>Frm_Dem2_Panel.vb</DependentUpon>
+    </EmbeddedResource>
+    <None Include="03 Sistemas\Demonio automatico2\Comun\Sql\Crear_Tablas_Demonio2.sql" />
     <EmbeddedResource Include="03 Sistemas\Demonio automatico\Frm_Demonio_05_FunConecExt.resx">
       <DependentUpon>Frm_Demonio_05_FunConecExt.vb</DependentUpon>
     </EmbeddedResource>

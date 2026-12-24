@@ -58,6 +58,7 @@ Partial Class Frm_Menu
         Me.Silenciar_Notificaciones = New DevComponents.DotNetBar.CheckBoxItem()
         Me.Mos_Notif_X_CdPermiso = New DevComponents.DotNetBar.CheckBoxItem()
         Me.Btn_Demonio = New DevComponents.DotNetBar.ButtonItem()
+        Me.Btn_Demonio2 = New DevComponents.DotNetBar.ButtonItem()
         Me.Btn_Descargar_Version = New DevComponents.DotNetBar.ButtonItem()
         Me.Context_Menu_Solicitud_Compra = New DevComponents.DotNetBar.ContextMenuBar()
         Me.Menu_Contextual_01 = New DevComponents.DotNetBar.ButtonItem()
@@ -222,7 +223,7 @@ Partial Class Frm_Menu
         '
         Me.Menu_Contextual_Menu_Extra.AutoExpandOnClick = True
         Me.Menu_Contextual_Menu_Extra.Name = "Menu_Contextual_Menu_Extra"
-        Me.Menu_Contextual_Menu_Extra.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Lbl_MenuBarraTareas, Me.ButtonItem3, Me.Mnu_Buscar_Documento, Me.Btn_Mnu_Permisos_Remotos, Me.Btn_Teamviewer, Me.Btn_Notificaciones, Me.Btn_Demonio, Me.Btn_Descargar_Version})
+        Me.Menu_Contextual_Menu_Extra.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Lbl_MenuBarraTareas, Me.ButtonItem3, Me.Mnu_Buscar_Documento, Me.Btn_Mnu_Permisos_Remotos, Me.Btn_Teamviewer, Me.Btn_Notificaciones, Me.Btn_Demonio, Me.Btn_Demonio2, Me.Btn_Descargar_Version})
         Me.Menu_Contextual_Menu_Extra.Text = "Opciones"
         '
         'Lbl_MenuBarraTareas
@@ -401,6 +402,13 @@ Partial Class Frm_Menu
         Me.Btn_Demonio.Name = "Btn_Demonio"
         Me.Btn_Demonio.Text = "Demonio"
         Me.Btn_Demonio.Tooltip = "Ingresar al asistente de impresión de picking automatico..."
+        '
+        'Btn_Demonio2
+        '
+        Me.Btn_Demonio2.Image = CType(resources.GetObject("Btn_Demonio2.Image"), System.Drawing.Image)
+        Me.Btn_Demonio2.Name = "Btn_Demonio2"
+        Me.Btn_Demonio2.Text = "Demonio 2"
+        Me.Btn_Demonio2.Tooltip = "Abrir el panel de tareas automáticas"
         '
         'Btn_Descargar_Version
         '
@@ -1031,4 +1039,5 @@ Partial Class Frm_Menu
     Friend WithEvents BtnConfTipoEstacionNormal As DevComponents.DotNetBar.ButtonItem
     Friend WithEvents BtnConfTipoEstacionB4A As DevComponents.DotNetBar.ButtonItem
     Public WithEvents Btn_Demonio As DevComponents.DotNetBar.ButtonItem
+    Public WithEvents Btn_Demonio2 As DevComponents.DotNetBar.ButtonItem
 End Class

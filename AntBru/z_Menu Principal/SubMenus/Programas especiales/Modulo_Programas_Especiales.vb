@@ -49,6 +49,10 @@ Public Class Modulo_Programas_Especiales
         '_Fm_Menu_Padre.ShowModalPanel(NewPanel, DevComponents.DotNetBar.Controls.eSlideSide.Right)
     End Sub
 
+    Private Sub Btn_Demonio2_Click(sender As Object, e As EventArgs) Handles Btn_Demonio2.Click
+        Fx_Ejecutar_Diablito2(_Fm_Menu_Padre)
+    End Sub
+
     Private Sub BtnSalir_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles BtnSalir.Click
 
         _Fm_Menu_Padre.CloseModalPanel(Me, DevComponents.DotNetBar.Controls.eSlideSide.Left)
