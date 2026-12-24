@@ -24,9 +24,9 @@ Partial Class Frm_Formulario_Observaciones
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Frm_Formulario_Observaciones))
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.TxtOrdendecompra = New DevComponents.DotNetBar.Controls.TextBoxX()
         Me.LabelX3 = New DevComponents.DotNetBar.LabelX()
         Me.TxtFormadepago = New DevComponents.DotNetBar.Controls.TextBoxX()
@@ -63,6 +63,7 @@ Partial Class Frm_Formulario_Observaciones
         Me.Imagenes_32x32 = New System.Windows.Forms.ImageList(Me.components)
         Me.Btn_GDI_GTI = New DevComponents.DotNetBar.ButtonX()
         Me.Chk_GrabaNVVCustomizable = New DevComponents.DotNetBar.Controls.CheckBoxX()
+        Me.Btn_QuitarTransporte = New DevComponents.DotNetBar.ButtonX()
         CType(Me.DtpFechaEntrega, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Bar2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupPanel1.SuspendLayout()
@@ -346,6 +347,7 @@ Partial Class Frm_Formulario_Observaciones
         '
         Me.Grupo_OtrasObservaciones.BackColor = System.Drawing.Color.White
         Me.Grupo_OtrasObservaciones.ColorSchemeStyle = DevComponents.DotNetBar.eDotNetBarStyle.Office2007
+        Me.Grupo_OtrasObservaciones.Controls.Add(Me.Btn_QuitarTransporte)
         Me.Grupo_OtrasObservaciones.Controls.Add(Me.Txt_TipoCompra)
         Me.Grupo_OtrasObservaciones.Controls.Add(Me.Lbl_TipoCompra)
         Me.Grupo_OtrasObservaciones.Controls.Add(Me.Txt_MotivoNCV)
@@ -508,7 +510,6 @@ Partial Class Frm_Formulario_Observaciones
         Me.Txt_CodRetirador.Border.Class = "TextBoxBorder"
         Me.Txt_CodRetirador.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
         Me.Txt_CodRetirador.ButtonCustom.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom.Image"), System.Drawing.Image)
-        Me.Txt_CodRetirador.ButtonCustom.Visible = True
         Me.Txt_CodRetirador.ButtonCustom2.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom2.Image"), System.Drawing.Image)
         Me.Txt_CodRetirador.ButtonCustom2.Visible = True
         Me.Txt_CodRetirador.DisabledBackColor = System.Drawing.Color.White
@@ -544,11 +545,12 @@ Partial Class Frm_Formulario_Observaciones
         '
         Me.Lbl_Nombre_Retirador_Mercaderia.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square
         Me.Lbl_Nombre_Retirador_Mercaderia.ForeColor = System.Drawing.Color.Black
-        Me.Lbl_Nombre_Retirador_Mercaderia.Location = New System.Drawing.Point(377, 36)
+        Me.Lbl_Nombre_Retirador_Mercaderia.Location = New System.Drawing.Point(371, 45)
         Me.Lbl_Nombre_Retirador_Mercaderia.Name = "Lbl_Nombre_Retirador_Mercaderia"
-        Me.Lbl_Nombre_Retirador_Mercaderia.Size = New System.Drawing.Size(196, 23)
+        Me.Lbl_Nombre_Retirador_Mercaderia.Size = New System.Drawing.Size(192, 23)
         Me.Lbl_Nombre_Retirador_Mercaderia.TabIndex = 9
         Me.Lbl_Nombre_Retirador_Mercaderia.Text = "Orden de compra"
+        Me.Lbl_Nombre_Retirador_Mercaderia.TextAlignment = System.Drawing.StringAlignment.Far
         '
         'SuperTabControl1
         '
@@ -635,36 +637,36 @@ Partial Class Frm_Formulario_Observaciones
         Me.Grilla_Obs_Adicionales.AllowUserToAddRows = False
         Me.Grilla_Obs_Adicionales.AllowUserToDeleteRows = False
         Me.Grilla_Obs_Adicionales.BackgroundColor = System.Drawing.Color.White
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Grilla_Obs_Adicionales.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle7.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Grilla_Obs_Adicionales.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle7
         Me.Grilla_Obs_Adicionales.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.Grilla_Obs_Adicionales.DefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle8.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle8.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.Grilla_Obs_Adicionales.DefaultCellStyle = DataGridViewCellStyle8
         Me.Grilla_Obs_Adicionales.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Grilla_Obs_Adicionales.EnableHeadersVisualStyles = False
         Me.Grilla_Obs_Adicionales.GridColor = System.Drawing.Color.FromArgb(CType(CType(170, Byte), Integer), CType(CType(170, Byte), Integer), CType(CType(170, Byte), Integer))
         Me.Grilla_Obs_Adicionales.Location = New System.Drawing.Point(0, 0)
         Me.Grilla_Obs_Adicionales.Name = "Grilla_Obs_Adicionales"
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle3.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Grilla_Obs_Adicionales.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle9.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle9.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Grilla_Obs_Adicionales.RowHeadersDefaultCellStyle = DataGridViewCellStyle9
         Me.Grilla_Obs_Adicionales.Size = New System.Drawing.Size(670, 359)
         Me.Grilla_Obs_Adicionales.StandardTab = True
         Me.Grilla_Obs_Adicionales.TabIndex = 28
@@ -732,6 +734,21 @@ Partial Class Frm_Formulario_Observaciones
         Me.Chk_GrabaNVVCustomizable.TabIndex = 145
         Me.Chk_GrabaNVVCustomizable.Text = "Grabar nota de venta como CUSTOMIZABLE"
         '
+        'Btn_QuitarTransporte
+        '
+        Me.Btn_QuitarTransporte.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton
+        Me.Btn_QuitarTransporte.ColorTable = DevComponents.DotNetBar.eButtonColor.OrangeWithBackground
+        Me.Btn_QuitarTransporte.Image = CType(resources.GetObject("Btn_QuitarTransporte.Image"), System.Drawing.Image)
+        Me.Btn_QuitarTransporte.ImageAlt = CType(resources.GetObject("Btn_QuitarTransporte.ImageAlt"), System.Drawing.Image)
+        Me.Btn_QuitarTransporte.ImagePosition = DevComponents.DotNetBar.eImagePosition.Right
+        Me.Btn_QuitarTransporte.Location = New System.Drawing.Point(569, 45)
+        Me.Btn_QuitarTransporte.Name = "Btn_QuitarTransporte"
+        Me.Btn_QuitarTransporte.Size = New System.Drawing.Size(75, 23)
+        Me.Btn_QuitarTransporte.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
+        Me.Btn_QuitarTransporte.TabIndex = 16
+        Me.Btn_QuitarTransporte.Text = "<- Quitar"
+        Me.Btn_QuitarTransporte.Tooltip = "Quitar los datos del transporte"
+        '
         'Frm_Formulario_Observaciones
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -789,11 +806,8 @@ Partial Class Frm_Formulario_Observaciones
     Friend WithEvents Warning_Visado As DevComponents.DotNetBar.Controls.WarningBox
     Friend WithEvents Imagenes_32x32 As ImageList
     Public WithEvents Btn_Referencias_DTE As DevComponents.DotNetBar.ButtonItem
-    Friend WithEvents Txt_Placa As DevComponents.DotNetBar.Controls.TextBoxX
     Friend WithEvents LabelX5 As DevComponents.DotNetBar.LabelX
-    Friend WithEvents Txt_CodRetirador As DevComponents.DotNetBar.Controls.TextBoxX
     Friend WithEvents LabelX4 As DevComponents.DotNetBar.LabelX
-    Friend WithEvents Lbl_Nombre_Retirador_Mercaderia As DevComponents.DotNetBar.LabelX
     Public WithEvents Btn_Solo_Grabar As DevComponents.DotNetBar.ButtonItem
     Public WithEvents Btn_Grabar_Pagar As DevComponents.DotNetBar.ButtonItem
     Friend WithEvents Btn_GDI_GTI As DevComponents.DotNetBar.ButtonX
@@ -803,4 +817,8 @@ Partial Class Frm_Formulario_Observaciones
     Friend WithEvents Chk_Deshabilitar_ObsAdicionales As DevComponents.DotNetBar.Controls.CheckBoxX
     Friend WithEvents Txt_TipoCompra As DevComponents.DotNetBar.Controls.TextBoxX
     Friend WithEvents Lbl_TipoCompra As DevComponents.DotNetBar.LabelX
+    Public WithEvents Txt_Placa As DevComponents.DotNetBar.Controls.TextBoxX
+    Public WithEvents Txt_CodRetirador As DevComponents.DotNetBar.Controls.TextBoxX
+    Public WithEvents Lbl_Nombre_Retirador_Mercaderia As DevComponents.DotNetBar.LabelX
+    Friend WithEvents Btn_QuitarTransporte As DevComponents.DotNetBar.ButtonX
 End Class

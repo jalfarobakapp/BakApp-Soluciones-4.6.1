@@ -5775,6 +5775,8 @@ Public Module Crear_Documentos_Desde_Otro
         _Texto = Replace(_Texto, "Ó", "O")
         _Texto = Replace(_Texto, "Ú", "U")
 
+        _Texto = Replace(_Texto, "Ö", "O")
+        _Texto = Replace(_Texto, "ö", "o")
         _Texto = Replace(_Texto, "ü", "u")
         _Texto = Replace(_Texto, "Ü", "U")
 

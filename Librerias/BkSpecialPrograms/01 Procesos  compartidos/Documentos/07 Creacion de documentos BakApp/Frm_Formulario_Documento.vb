@@ -5892,7 +5892,8 @@ Public Class Frm_Formulario_Documento
                                  Optional _Mostrar_Oferta As Boolean = True,
                                  Optional _CodAlternativo As String = "",
                                  Optional _RevisarNMarca As Boolean = False,
-                                 Optional _Precio_Def As Double = 0)
+                                 Optional _Precio_Def As Double = 0,
+                                 Optional _Editar_Descripcion As Boolean = True)
 
         Dim _Codigo As String = _RowProducto.Item("KOPR")
         Dim _Descripcion As String = _Fila.Cells("Descripcion").Value
@@ -6075,9 +6076,9 @@ Public Class Frm_Formulario_Documento
 
         If Not _Desde_Otro_Documento Then
 
-            If _Tipr = "SSN" Or _Prrg Then
+            If _Editar_Descripcion And (_Tipr = "SSN" Or _Prrg) Then
 
-                Dim _Editar_Descripcion As Boolean
+                _Editar_Descripcion = False
 
                 If _Nuevo_Producto Then
 
@@ -8918,7 +8919,7 @@ Public Class Frm_Formulario_Documento
         If Not IsNothing(_RowProducto) Then
 
             Dim _Codigo As String = _RowProducto.Item("KOPR")
-            Dim _Bloqueapr As String = _RowProducto.Item("BLOQUEAPR")
+            Dim _Bloqueapr As String = NuloPorNro(_RowProducto.Item("BLOQUEAPR"), "")
             Dim _Bloqueado As Boolean
             Dim _Msg As String = String.Empty
 
@@ -13195,6 +13196,8 @@ Public Class Frm_Formulario_Documento
 
             End If
 
+            _TblEncabezado.Rows(0).Item("Pickear") = Chk_Pickear.Checked
+
             Dim _Crear_Doc As New Clase_Crear_Documento
             Dim _Id_DocEnc As Integer = _Crear_Doc.Fx_Crear_Documento_En_BakApp_Casi(_Ds_Matriz_Documentos, False, True)
 
@@ -13325,6 +13328,7 @@ Public Class Frm_Formulario_Documento
         _Tido = _TblEncabezado_StBy.Rows(0).Item("TipoDoc")
         _Vizado = _TblEncabezado_StBy.Rows(0).Item("Vizado")
 
+        Dim _Stand_by As Boolean
 
         With _TblEncabezado.Rows(0)
 
@@ -13350,6 +13354,8 @@ Public Class Frm_Formulario_Documento
             .Item("Modalidad") = _Modalidad
             .Item("Empresa") = _TblEncabezado_StBy.Rows(0).Item("Empresa")
             .Item("Sucursal") = _TblEncabezado_StBy.Rows(0).Item("Sucursal")
+
+            _Stand_by = _TblEncabezado_StBy.Rows(0).Item("Stand_by")
 
             _NroDocumento = _TblEncabezado_StBy.Rows(0).Item("NroDocumento")
 
@@ -13380,17 +13386,6 @@ Public Class Frm_Formulario_Documento
             .Item("Cuotas") = _TblEncabezado_StBy.Rows(0).Item("Cuotas")
             .Item("Dias_1er_Vencimiento") = _TblEncabezado_StBy.Rows(0).Item("Dias_1er_Vencimiento")
             .Item("Dias_Vencimiento") = _TblEncabezado_StBy.Rows(0).Item("Dias_Vencimiento")
-
-
-            'With _VencimientosCliente
-            '    .FechaEmision = _TblEncabezado_StBy.Rows(0).Item("FechaEmision")
-            '    .Fecha_1er_Vencimiento = _TblEncabezado_StBy.Rows(0).Item("Fecha_1er_Vencimiento")
-            '    .FechaUltVencimiento = _TblEncabezado_StBy.Rows(0).Item("FechaUltVencimiento")
-            '    .Cuotas = _TblEncabezado_StBy.Rows(0).Item("Cuotas")
-            '    .Dias_1er_Vencimiento = _TblEncabezado_StBy.Rows(0).Item("Dias_1er_Vencimiento")
-            '    .Dias_Vencimiento = _TblEncabezado_StBy.Rows(0).Item("Dias_Vencimiento")
-            'End With
-
 
             .Item("Moneda_Doc") = _TblEncabezado_StBy.Rows(0).Item("Moneda_Doc")
             .Item("TipoMoneda") = _TblEncabezado_StBy.Rows(0).Item("TipoMoneda")
@@ -13499,23 +13494,6 @@ Public Class Frm_Formulario_Documento
 
         Chk_Pickear.Checked = _TblEncabezado_StBy.Rows(0).Item("Pickear")
 
-        'If PreVenta Then
-
-        '    Consulta_sql = "Select * From " & _Global_BaseBk & "Zw_Contenedor_DocTom Where Id_DocEnc = " & _Id_DocEnc
-        '    Dim _Row As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
-
-        '    If Not IsNothing(_Row) Then
-
-        '        Dim _Cl_Contenedor As New Cl_Contenedor
-
-        '        _Zw_Contenedor = _Cl_Contenedor.Fx_Llenar_Contenedor(_Row.Item("IdCont"))
-        '        _TblEncabezado.Rows(0).Item("IdCont") = _Zw_Contenedor.Id
-
-        '    End If
-
-        'End If
-
-
         Dim _Contador = 0
 
         For Each _Fila As DataRow In _TblDetalle_StBy.Rows
@@ -13528,6 +13506,28 @@ Public Class Frm_Formulario_Documento
             Dim _FechaRecepcion_Linea As Date = _Fila.Item("FechaRecepcion_Linea")
 
             Dim _Codigo As String = _Fila.Item("Codigo")
+            Dim _Tipr As String = _Fila.Item("Tipr")
+
+            If _Stand_by Then
+
+                Dim _ObligaPonerProductoDespacho As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Despachos_Configuracion",
+                                                    "ObligaPonerProductoDespacho",
+                                                    $"Empresa = '{ModEmpresa_Doc}' And Sucursal = '{ModSucursal_Doc}'",
+                                                    _Es_Boolean:=True)
+
+                If _ObligaPonerProductoDespacho AndAlso _Tipr = "SSN" Then
+
+                    Dim _Reg As Integer = _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Despachos_DespCm",
+                                                                           $"Empresa = '{ModEmpresa_Doc}' And Sucursal = '{ModSucursal_Doc}' And CodDespacho ='{_Codigo}'")
+
+                    If CBool(_Reg) Then
+                        Continue For
+                    End If
+
+                End If
+
+            End If
+
             Dim _Descripcion As String = _Fila.Item("Descripcion")
             Dim _NroLinea As String = _Fila.Item("NroLinea")
 
@@ -13604,7 +13604,6 @@ Public Class Frm_Formulario_Documento
 
             _Row.Cells("Id_Feria").Value = _Fila.Item("Id_Feria")
             _Row.Cells("TipoCarga").Value = _Fila.Item("TipoCarga")
-
 
             Dim _RowProducto As DataRow
 
@@ -14048,8 +14047,6 @@ Public Class Frm_Formulario_Documento
                 End If
 
             Else
-
-                Dim _Stand_by As Boolean = _TblEncabezado_StBy.Rows(0).Item("Stand_by")
 
                 Fx_Eliminar_Kasidoc_BakApp(_Id_DocEnc, _NombreEquipo, _Stand_by)
 
@@ -17029,6 +17026,16 @@ Public Class Frm_Formulario_Documento
                     ModModalidad_Doc = _Modalidad_Seleccionada
                 End If
 
+                ModEmpresa_Doc = Mod_Empresa
+                ModSucursal_Doc = Mod_Sucursal
+                ModBodega_Doc = Mod_Bodega
+
+                'Dim _Mod As New Clas_Modalidades
+
+                '_Mod.FormMenu = Nothing
+                '_Mod.Sb_Actualiza_Formatos_X_Modalidad()
+                '_Mod.Sb_Actualizar_Variables_Modalidad(_Modalidad_Seleccionada)
+
             End If
 
         Else
@@ -17891,43 +17898,43 @@ Public Class Frm_Formulario_Documento
                         _Caja_Habilitada = False
                     End Try
 
+                    Dim _PideTransportista As Boolean = False
 
-                    If _Tido = "FCV" OrElse _Tido = "GDP" OrElse _Tido = "GDV" OrElse _Tido = "GDD" Or _Tido = "GTI" Then
+                    If False Then
 
-                        Dim _PideTransportista As Boolean = True
+                        If _Tido = "FCV" OrElse _Tido = "GDP" OrElse _Tido = "GDV" OrElse _Tido = "GDD" Or _Tido = "GTI" Then
 
-                        If _Tido = "FCV" Then
+                            If _Tido = "FCV" Then
 
-                            If MessageBoxEx.Show(Me, "Desea agregar los datos del transporte", "Transportista",
-                                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
-                                _PideTransportista = False
+                                If MessageBoxEx.Show(Me, "Desea agregar los datos del transporte", "Transportista",
+                                                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+                                    _PideTransportista = False
+                                End If
+
                             End If
 
-                        End If
+                            If _PideTransportista Then
 
-                        If _PideTransportista Then
+                                Dim _Mensaje As New LsValiciones.Mensajes
 
-                            Dim _Mensaje As New LsValiciones.Mensajes
+                                Dim _Koen As String = _TblEncabezado.Rows(0).Item("CodEntidad")
+                                Dim _Suen As String = _TblEncabezado.Rows(0).Item("CodSucEntidad")
 
-                            _Mensaje = Fx_AgregarDatosTransporte()
+                                _Mensaje = Fx_AgregarDatosTransporte(Me, _Koen, _Suen, Zw_Transporte_Dte)
 
-                            If Not _Mensaje.EsCorrecto Then
-                                'If MessageBoxEx.Show(Me, _Mensaje.Detalle & vbCrLf & vbCrLf & "¿Confirma grabar el documento sin datos del transporte?",
-                                '                     "Validación",
-                                '                     MessageBoxButtons.YesNo, MessageBoxIcon.Stop) <> DialogResult.Yes Then
-                                '    Return
-                                'End If
-                                MessageBoxEx.Show(Me, "Faltan los datos del transportista", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-                                Return
+                                If Not _Mensaje.EsCorrecto Then
+                                    MessageBoxEx.Show(Me, "Faltan los datos del transportista", "Validación",
+                                                      MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                                    Return
+                                End If
+
+                                Zw_Transporte_Dte = _Mensaje.Tag
+
                             End If
-
-                            Zw_Transporte_Dte = _Mensaje.Tag
 
                         End If
 
                     End If
-
-
 
                     Dim Fm_Obs As New Frm_Formulario_Observaciones(_Ds_Matriz_Documentos, _RowEntidad, _Tipo_Documento, _Documento_Autorizado)
                     Fm_Obs.Btn_Grabar_Observaciones.Visible = False
@@ -17937,7 +17944,16 @@ Public Class Frm_Formulario_Documento
                     Fm_Obs.Chk_GrabaNVVCustomizable.Visible = (_Tido = "NVV" AndAlso _Global_Row_Configuracion_General.Item("HabilitarNVVConProdCustomizables"))
                     Fm_Obs.GrabaNVVCustomizable = _TblEncabezado.Rows(0).Item("Customizable")
                     Fm_Obs.SobreStock = SobreStock
+
+                    If Not IsNothing(Zw_Transporte_Dte) Then
+                        Fm_Obs.Txt_CodRetirador.Text = Zw_Transporte_Dte.RUTChofer
+                        Fm_Obs.Lbl_Nombre_Retirador_Mercaderia.Text = Zw_Transporte_Dte.Chofer
+                        Fm_Obs.Txt_Placa.Text = Zw_Transporte_Dte.Patente
+                    End If
+
+                    Fm_Obs.Zw_Transporte_Dte = Zw_Transporte_Dte
                     Fm_Obs.ShowDialog(Me)
+                    Zw_Transporte_Dte = Fm_Obs.Zw_Transporte_Dte
 
                     _Grabar_Obs = Fm_Obs.Pro_Grabar
                     _Class_Referencias_DTE = Fm_Obs.Pro_Class_Referencias_DTE
@@ -17950,68 +17966,11 @@ Public Class Frm_Formulario_Documento
 
                     If _Grabar_Obs Then
 
-                        'Dim _Mensaje As New LsValiciones.Mensajes
-
-                        '_Mensaje = Fx_AgregarDatosTransporte()
-
-                        'If Not _Mensaje.EsCorrecto Then
-                        '    If MessageBoxEx.Show(Me, _Mensaje.Detalle & vbCrLf & vbCrLf & "¿Confirma grabar el documento sin datos del transporte?", "Validación",
-                        '                         MessageBoxButtons.YesNo, MessageBoxIcon.Stop) <> DialogResult.Yes Then
-                        '        Return
-                        '    End If
-                        'End If
-
-                        'Zw_Transporte_Dte = _Mensaje.Tag
-
                         _Solicitar_Observaciones_Al_Grabar = False
 
                     Else
 
-                        If Not IsNothing(_Cl_Despacho) Then
-
-                            Consulta_sql = "Select * From " & _Global_BaseBk & "Zw_Chilexpress_Env Where IdDespacho = " & _Cl_Despacho.Id_Despacho
-                            Dim _Row_Chilexpress As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
-
-                            Dim _EliminarUltFilaDespacho As Boolean
-                            Dim _Msj As String
-
-                            If Not IsNothing(_Row_Chilexpress) Then
-
-                                Consulta_sql = "Delete " & _Global_BaseBk & "Zw_Chilexpress_Env Where IdDespacho = " & _Cl_Despacho.Id_Despacho
-                                _Sql.Ej_consulta_IDU(Consulta_sql)
-
-                                _Msj = "Este documento se encontraba con una cotización a Chilexpress." & vbCrLf &
-                                       "La orden se eliminara y si necesita volver hacer el despacho debe llenar nuevamente la solicitud." & vbCrLf &
-                                       "No esta permitido salir y volver al documento cuando hay una orden de Chilexpress en proceso"
-                                _EliminarUltFilaDespacho = True
-
-                            End If
-
-                            If Not IsNothing(_Cl_Despacho.Row_ProductoDespacho) Then
-
-                                _Msj = "Existe un despacho automático en proceso para este documento." & vbCrLf &
-                                       "Si requiere realizar nuevamente el despacho, deberá crear una nueva solicitud." & vbCrLf &
-                                       "No está permitido salir y volver a ingresar al documento mientras el despacho automático se encuentre en ejecución."
-                                _EliminarUltFilaDespacho = True
-
-                            End If
-
-                            If _EliminarUltFilaDespacho Then
-
-                                Consulta_sql = "Delete " & _Global_BaseBk & "Zw_Despachos Where Id_Despacho = " & _Cl_Despacho.Id_Despacho
-                                _Sql.Ej_consulta_IDU(Consulta_sql)
-
-                                Dim _FilasEliminar As DataGridViewRow = Grilla_Detalle.Rows(Grilla_Detalle.Rows.Count - 1)
-                                Sb_Eliminar_Fila(_FilasEliminar, True)
-
-                                _Cl_Despacho = Nothing
-
-                                MessageBoxEx.Show(Me, _Msj, "Validacón Despacho", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-
-                            End If
-
-                        End If
-
+                        Sb_BorrarDespachos(True)
                         Sb_EliminarFilaPuntos()
                         Sb_EliminarFilaPallet()
 
@@ -18214,6 +18173,13 @@ Public Class Frm_Formulario_Documento
             Else
 
                 _Documento_Autorizado = True
+
+            End If
+
+            If Not _Documento_Autorizado Then
+
+                Sb_BorrarDespachos(True)
+                Return
 
             End If
 
@@ -18607,109 +18573,69 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
     End Sub
 
-    Function Fx_AgregarDatosTransporte() As LsValiciones.Mensajes
 
-        Dim _Mensaje As New LsValiciones.Mensajes
+    Sub Sb_BorrarDespachos(_MostrarMensaje As Boolean)
 
-        'If _Tido <> "GTI" Then
-        '    _Mensaje.EsCorrecto = True
-        '    _Mensaje.Tag = Nothing
-        '    Return _Mensaje
-        'End If
+        If Not IsNothing(_Cl_Despacho) Then
 
-        Dim _Zw_Transporte_Dte As New Zw_Transporte_Dte
+            Dim _Koen = _RowEntidad.Item("KOEN").ToString.Trim
+            Dim _Suen = _RowEntidad.Item("SUEN").ToString.Trim
 
-        'Dim _AgregarTransporteNVIparaGTI As Boolean = (_Global_Row_Configuracion_General.Item("AgregarTransporteNVIparaGTI") Or
-        '                                           _Global_Row_Configuracion_Estacion.Item("AgregarTransporteNVIparaGTI"))
+            Consulta_sql = "Select * From " & _Global_BaseBk & "Zw_Chilexpress_Env Where IdDespacho = " & _Cl_Despacho.Id_Despacho
+            Dim _Row_Chilexpress As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
 
-        'If Not _AgregarTransporteNVIparaGTI Then
-        '    _Mensaje.EsCorrecto = True
-        '    _Mensaje.Tag = Nothing
-        '    Return _Mensaje
-        'End If
+            Dim _EliminarUltFilaDespacho As Boolean
+            Dim _Msj As String
 
-        Try
+            If Not IsNothing(_Row_Chilexpress) Then
 
-            Dim _Grabar As Boolean
-            Dim _Tiene_Transporte As Boolean = False
+                Consulta_sql = "Delete " & _Global_BaseBk & "Zw_Chilexpress_Env Where IdDespacho = " & _Cl_Despacho.Id_Despacho
+                _Sql.Ej_consulta_IDU(Consulta_sql)
 
-            With _Zw_Transporte_Dte
+                _Msj = "Este documento se encontraba con una cotización a Chilexpress." & vbCrLf &
+                       "La orden se eliminara y si necesita volver hacer el despacho debe llenar nuevamente la solicitud." & vbCrLf &
+                       "No esta permitido salir y volver al documento cuando hay una orden de Chilexpress en proceso"
+                _EliminarUltFilaDespacho = True
 
-                .Id = 0
-                .Id_Enc = 0
-                .Idmaeedo = 0
-                .Tido = String.Empty
-                .Nudo = String.Empty
-                .Empresa = Mod_Empresa
-
-            End With
-
-            If Not IsNothing(Zw_Transporte_Dte) Then
-                _Zw_Transporte_Dte = Zw_Transporte_Dte
             End If
 
-            Dim _Koen As String = _TblEncabezado.Rows(0).Item("CodEntidad")
-            Dim _Suen As String = _TblEncabezado.Rows(0).Item("CodSucEntidad")
+            If Not IsNothing(_Cl_Despacho.Row_ProductoDespacho) Then
 
-            Consulta_sql = "Select KOEN,SUEN,Isnull(NOKOEN,'') As 'NOKOEN',Isnull(DIEN,'') As 'DIEN',Isnull(PAEN,'') As 'PAEN'," &
-                           "Isnull(p.NOKOPA,'') As 'NOKOPA',Isnull(CIEN,'') As 'CIEN'," &
-                           "Isnull(c.NOKOCI,'') As 'NOKOCI',Isnull(CMEN,'') As 'CMEN',Isnull(cm.NOKOCM,'') As 'NOKOCM'" & vbCrLf &
-                           "From MAEEN En" & vbCrLf &
-                           "Left Join TABPA p On p.KOPA = En.PAEN" & vbCrLf &
-                           "Left Join TABCI c On c.KOPA = En.PAEN And c.KOCI = En.CIEN" & vbCrLf &
-                           "Left Join TABCM cm On cm.KOPA = En.PAEN And cm.KOCI = En.CIEN And cm.KOCM = En.CMEN" & vbCrLf &
-                           $"Where KOEN = '{_Koen}' And SUEN = '{_Suen}'"
-            Dim _Row As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
+                _Msj = "Existe un despacho automático en proceso para este documento." & vbCrLf &
+                       "Si requiere realizar nuevamente el despacho, deberá crear una nueva solicitud." & vbCrLf &
+                       "No está permitido salir y volver a ingresar al documento mientras el despacho automático se encuentre en ejecución."
+                _EliminarUltFilaDespacho = True
 
-            If Not IsNothing(_Row) Then
-                With _Zw_Transporte_Dte
-                    .DirDest = If(IsDBNull(_Row.Item("DIEN")), String.Empty, _Row.Item("DIEN").ToString().Trim)
-
-                    ' Obtener el valor seguro de NOKOCI
-                    Dim _Ciudad As String = If(IsDBNull(_Row.Item("NOKOCI")), String.Empty, _Row.Item("NOKOCI").ToString().Trim)
-                    Dim _Comuna As String = If(IsDBNull(_Row.Item("NOKOCM")), String.Empty, _Row.Item("NOKOCM").ToString().Trim)
-
-                    ' Recortar a un máximo de 30 caracteres
-                    If _Ciudad.Length > 20 Then _Ciudad = _Ciudad.Substring(0, 20)
-                    If _Comuna.Length > 20 Then _Comuna = _Comuna.Substring(0, 20)
-
-                    .CiudadDest = _Ciudad.Trim
-                    .CmnaDest = _Comuna.Trim
-                End With
             End If
 
-            Dim Fm As New Frm_Transporte_DTE
-            Fm.Zw_Transporte_Dte = _Zw_Transporte_Dte
-            Fm.ShowDialog(Me)
-            If Fm.DialogResult = DialogResult.OK Then
-                _Grabar = True
-                _Zw_Transporte_Dte = Fm.Zw_Transporte_Dte
-            End If
-            Fm.Dispose()
-
-            If Not _Grabar Then
-                _Mensaje.EsCorrecto = False
-                _Mensaje.Detalle = "No se agregó el transporte a la GTI." & vbCrLf &
-                                  "Por lo tanto no se podrá generar la guía de despacho GTI."
-                _Mensaje.Tag = Nothing
-                _Mensaje.Icono = MessageBoxIcon.Stop
-                Return _Mensaje
+            Dim _NoCobrarDespachoAuto As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Entidades", "NoCobrarDespachoAuto",
+                                                                            "CodEntidad = '" & _Koen & "' And CodSucEntidad = '" & _Suen & "'")
+            If _NoCobrarDespachoAuto Then
+                _EliminarUltFilaDespacho = False
             End If
 
-            _Mensaje.EsCorrecto = True
-            _Mensaje.Tag = _Zw_Transporte_Dte
-            _Mensaje.Icono = MessageBoxIcon.Information
-            _Mensaje.Detalle = "Transporte agregado correctamente a la GTI."
+            If _EliminarUltFilaDespacho Then
 
-        Catch ex As Exception
-            _Mensaje.EsCorrecto = False
-            _Mensaje.Detalle = ex.Message
-            _Mensaje.Tag = Nothing
-        End Try
+                Consulta_sql = "Delete " & _Global_BaseBk & "Zw_Despachos Where Id_Despacho = " & _Cl_Despacho.Id_Despacho
+                _Sql.Ej_consulta_IDU(Consulta_sql)
 
-        Return _Mensaje
+                Dim _FilasEliminar As DataGridViewRow = Grilla_Detalle.Rows(Grilla_Detalle.Rows.Count - 1)
 
-    End Function
+                If _FilasEliminar.Cells("Codigo").Value = _Cl_Despacho.Row_ProductoDespacho.Item("KOPR") Then
+                    Sb_Eliminar_Fila(_FilasEliminar, True)
+                End If
+
+                _Cl_Despacho = Nothing
+
+                If _MostrarMensaje Then
+                    MessageBoxEx.Show(Me, _Msj, "Validacón Despacho", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                End If
+
+            End If
+
+        End If
+
+    End Sub
 
     Function Fx_AgregarTransporteNVVparaFCV() As LsValiciones.Mensajes
 
@@ -19718,6 +19644,36 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
         If _Solicitar_Observaciones Then
 
+            If _Tipo_Documento = csGlobales.Mod_Enum_Listados_Globales.Enum_Tipo_Documento.Compra Then
+
+                If _Tido = "FCC" OrElse _Tido = "NCC" Then
+
+                    Dim _Libro As String
+                    Dim _Fecha_Tributaria As DateTime?
+                    Dim _DialogResult_Libro As New DialogResult
+
+                    Dim _FechaEmision As Date = _TblEncabezado.Rows(0).Item("FechaEmision")
+
+                    Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_FechaEmision, ModModalidad_Doc)
+                    _Fm_Libro.ShowDialog(Me)
+                    _DialogResult_Libro = _Fm_Libro.DialogResult
+                    _Libro = _Fm_Libro.Libro
+                    _Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                    _Fm_Libro.Dispose()
+
+                    If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
+                        Return _Mensaje
+                    End If
+
+                    If _DialogResult_Libro = DialogResult.OK Then
+                        _TblEncabezado.Rows(0).Item("Libro") = _Libro
+                        _TblEncabezado.Rows(0).Item("Fecha_Tributaria") = Format(_Fecha_Tributaria, "yyyyMMdd")
+                    End If
+
+                End If
+
+            End If
+
             Dim _Documento_Autorizado = Fx_Documento_Autorizado()
 
             Dim Fm_Obs As New Frm_Formulario_Observaciones(_Ds_Matriz_Documentos, _RowEntidad, _Tipo_Documento, _Documento_Autorizado)
@@ -19756,24 +19712,25 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                     '-- 100 Con derecho a credito fiscal y sin documento contiene activo fijo
                     '-- ''  No incluye este documento en el libro de compras 
 
-                    Dim d As DateTime? = Nothing
-                    Dim boolNotSet As Boolean = d.HasValue
+                    If String.IsNullOrWhiteSpace(_TblEncabezado.Rows(0).Item("Libro")) Then
 
-                    Dim _FechaEmision As Date = _TblEncabezado.Rows(0).Item("FechaEmision")
+                        Dim _FechaEmision As Date = _TblEncabezado.Rows(0).Item("FechaEmision")
 
-                    Dim _Periodo = _FechaEmision.Year & numero_(_FechaEmision.Month, 2) & Mod_Sucursal 'Now.Year & numero_(Now.Month, 2) & Mod_Sucursal '
+                        Dim _Periodo = _FechaEmision.Year & numero_(_FechaEmision.Month, 2) & Mod_Sucursal 'Now.Year & numero_(Now.Month, 2) & Mod_Sucursal '
 
-                    Dim _Maxlibro As String = _Sql.Fx_Trae_Dato("MAEEDO", "MAX(LIBRO)",
-                                                                "EMPRESA = '" & ModEmpresa_Doc & "' AND SUBSTRING(LIBRO,1,9)='" & _Periodo & "' AND TIDO<>'BLC'")
+                        Dim _Maxlibro As String = _Sql.Fx_Trae_Dato("MAEEDO", "MAX(LIBRO)",
+                                                                    "EMPRESA = '" & ModEmpresa_Doc & "' AND SUBSTRING(LIBRO,1,9)='" & _Periodo & "' AND TIDO<>'BLC'")
 
-                    If String.IsNullOrEmpty(_Maxlibro) Then _Maxlibro = _Periodo & "00000"
+                        If String.IsNullOrEmpty(_Maxlibro) Then _Maxlibro = _Periodo & "00000"
 
-                    _Maxlibro = Replace(_Maxlibro, _Periodo, "")
+                        _Maxlibro = Replace(_Maxlibro, _Periodo, "")
 
-                    Dim _Libro = _Periodo & Fx_Proximo_NroDocumento(_Maxlibro, 14)
+                        Dim _Libro = _Periodo & Fx_Proximo_NroDocumento(_Maxlibro, 14)
 
-                    _TblEncabezado.Rows(0).Item("Libro") = _Libro
-                    _TblEncabezado.Rows(0).Item("Fecha_Tributaria") = Format(_FechaEmision.Date, "yyyyMMdd")
+                        _TblEncabezado.Rows(0).Item("Libro") = _Libro
+                        _TblEncabezado.Rows(0).Item("Fecha_Tributaria") = Format(_FechaEmision.Date, "yyyyMMdd")
+
+                    End If
 
                 End If
 
@@ -20021,6 +19978,10 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
         For Each _Fl As DataRow In _TblDetalle.Rows
             _Fl.Item("Grupo") = _Sql.Fx_Trae_Dato("TABFUGD", "KOGRU", "KOFU = '" & _Fl.Item("CodVendedor") & "'",, False)
         Next
+
+        Dim _InsertarObsTransportistaEnDoc As Boolean = _Global_Row_Configuracion_General.Item("InsertarObsTransportistaEnDoc")
+
+        _New_Doc.InsertarObsTransportistaEnDoc = _InsertarObsTransportistaEnDoc
 
         If _TipoGrab = _Tipo_de_Grabacion.Nuevo_documento Then
 
@@ -21273,7 +21234,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
             Try
                 _TblEncabezado.Rows(0).Item("Pickear") = _RowMaeedo_Origen.Item("Pickear")
             Catch ex As Exception
-                _TblEncabezado.Rows(0).Item("Pickear") = False
+                _TblEncabezado.Rows(0).Item("Pickear") = Chk_Pickear.Checked
             End Try
 
             If _Conservar_Nudo Then
@@ -21798,6 +21759,26 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                 Dim _Tict As String = _Fila.Item("TICT")
                 Dim _Tipr As String = _Fila.Item("TIPR")
 
+                If _Editar_documento Then
+
+                    Dim _ObligaPonerProductoDespacho As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Despachos_Configuracion",
+                                                                "ObligaPonerProductoDespacho",
+                                                                $"Empresa = '{ModEmpresa_Doc}' And Sucursal = '{ModSucursal_Doc}'",
+                                                                _Es_Boolean:=True)
+
+                    If _ObligaPonerProductoDespacho AndAlso _Tipr = "SSN" Then
+
+                        Dim _Reg As Integer = _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Despachos_DespCm",
+                                                                       $"Empresa = '{ModEmpresa_Doc}' And Sucursal = '{ModSucursal_Doc}' And CodDespacho ='{_Codigo}'")
+
+                        If CBool(_Reg) Then
+                            Continue For
+                        End If
+
+                    End If
+
+                End If
+
                 'Sb_Agregar_Concepto
                 Dim _Cantidad As Double = _Fila.Item("Cantidad")
 
@@ -21892,6 +21873,8 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                 Catch ex As Exception
                     _DescuentoPorc = 0
                 End Try
+
+                _DescuentoPorc = Math.Round(_DescuentoPorc, 2)
 
                 If _DescuentoPorc = 0 Then
 
@@ -22492,7 +22475,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
                                 End If
 
-                                _DescuentoValor = Math.Round(_DescuentoValor, 0)
+                                _DescuentoValor = Math.Round(_DescuentoValor, 5)
 
                                 _New_Fila.Cells("DescuentoValor").Value = _DescuentoValor
                                 _New_Fila.Cells("NroDscto").Value = _NroDscto
@@ -22545,9 +22528,6 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                                                                         .CantOriUd2 = _Row.Item("SaldoUd2")}
 
                                                 nuevaLista.Add(_Lote_Madre)
-
-                                                'Dim _Cl_Lotes As New Cl_Lotes_Bk(Ls_Lotes, _Lote_Madre)
-                                                'Dim _Lotes As List(Of Zw_Docu_Det_Lote) = _Cl_Lotes.Fx_ObtenerLotesPorFila(_New_Fila)
 
                                             End If
 
@@ -29249,8 +29229,16 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
             Try
 
                 Consulta_sql = "Select * From " & _Global_BaseBk & "Zw_Despachos_Configuracion" & vbCrLf &
-                               "Where Empresa = '" & ModEmpresa_Doc & "'"
+                               $"Where Empresa = '{ModEmpresa_Doc}' And Sucursal = '{ModSucursal_Doc}'"
                 Dim _RowConfDesp As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
+
+                If IsNothing(_RowConfDesp) Then
+                    MessageBoxEx.Show(Me, "Faltan los datos de configuración de despacho para esta sucursal" & vbCrLf &
+                                      "Menú principal -> Despachos -> Configuración" & vbCrLf & vbCrLf &
+                                      "Informe de esto al administrador del sistema", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    _Cl_Despacho = Nothing
+                    Return
+                End If
 
                 Dim _ObligaPonerProductoDespacho As Boolean = _RowConfDesp.Item("ObligaPonerProductoDespacho")
 
@@ -29350,10 +29338,22 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
                     End If
 
+                    Dim _Koen = _RowEntidad.Item("KOEN").ToString
+                    Dim _Suen = _RowEntidad.Item("SUEN").ToString
 
                     Dim _Tipo_Envio As String = _Cl_Despacho.Row_Despacho.Item("Tipo_Envio")
+                    Dim _Transportista As String = _Cl_Despacho.Row_Despacho.Item("Transportista").ToString.Trim
 
-                    If _ObligaPonerProductoDespacho AndAlso _Tipo_Envio = "DD" Then
+                    Dim _NoCobrarDespachoAuto As Boolean = _Sql.Fx_Trae_Dato(_Global_BaseBk & "Zw_Entidades", "NoCobrarDespachoAuto",
+                                                                            "CodEntidad = '" & _Koen & "' And CodSucEntidad = '" & _Suen & "'",
+                                                                            _Es_Boolean:=True)
+
+                    If _NoCobrarDespachoAuto Then
+                        MessageBoxEx.Show(Me, "Cliente sin cobro de despacho", "Despacho", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        Return
+                    End If
+
+                    If _ObligaPonerProductoDespacho AndAlso _Tipo_Envio = "DD" AndAlso _Transportista <> "MONSALVE" AndAlso Not _NoCobrarDespachoAuto Then
 
                         Dim _CodDespacho As String = _Cl_Despacho.Row_ProductoDespacho.Item("KOPR")
 
@@ -29365,7 +29365,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                             Dim _Kopr As String = _Row.Item("Codigo")
                             Dim _Kilos As Double = _Sql.Fx_Trae_Dato("MAEPR", "PESOUBIC", "KOPR = '" & _Kopr & "'")
                             Dim _Cantidad As Double = _Row.Item("CantUd1")
-
+                            Dim _SumaKilos As Double = _Row.Item("SumaKilos")
                             _CantidadKilos += _Kilos * _Cantidad
 
                         Next
@@ -29376,16 +29376,24 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
                         Dim _NewFila As DataGridViewRow = Grilla_Detalle.Rows(Grilla_Detalle.RowCount - 1)
 
-                        Sb_Traer_Producto_Grilla(_NewFila, _RowProducto, False, _RevisarNMarca:=True)
+                        Sb_Traer_Producto_Grilla(_NewFila, _RowProducto, False, _RevisarNMarca:=True, _Editar_Descripcion:=False)
 
                         _NewFila.Cells("Cantidad").Value = _CantidadKilos
 
                         Dim _PrecioLista As Double
+                        ' Dim _PrecioNew As Double
 
                         If ChkValores.Checked Then
                             _PrecioLista = Math.Round(NuloPorNro(_NewFila.Cells("PrecioNetoUdLista").Value, 0), 0)
                         Else
                             _PrecioLista = NuloPorNro(_NewFila.Cells("PrecioBrutoUdLista").Value, 0)
+                        End If
+
+                        If _PrecioLista = 0 Then
+                            MessageBoxEx.Show(Me, $"El despacho: {_NewFila.Cells("Codigo").Value.ToString.Trim} - {_NewFila.Cells("Descripcion").Value.ToString.Trim} NO tiene precio en la lista de precios",
+                                              "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                            Sb_BorrarDespachos(False)
+                            Return
                         End If
 
                         Dim _DescMaximo = NuloPorNro(_NewFila.Cells("DescMaximo").Value, 0)
@@ -29400,10 +29408,28 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
                             _TblMaedtli = Fx_Crea_Tabla_Con_Filtro(_Ds_Matriz_Documentos.Tables("Descuentos_Doc"), "Id = " & _Id, "Id")
                         End If
 
-                        Dim _Recargo_Valor As Double = _NewFila.Cells("Recargo_Valor").Value
+                        If Math.Round(_NewFila.Cells("DescuentoPorc").Value, 0) <> 100 Then
 
-                        If CBool(_Recargo_Valor) Then
-                            Sb_Procesar_Datos_De_Grilla(_NewFila, "Cantidad", False, False)
+                            Dim _DescuentoPorc As Double
+
+                            Dim _Aceptar As Boolean = InputBox_Bk(Me, $"Ingrese el descuento que desea agregar a este despacho, descuento en %",
+                                                                  "% Descuento por despacho",
+                                                              _DescuentoPorc, False, _Tipo_Mayus_Minus.Normal,
+                                                              _Mostrar_Cancelar:=True,
+                                                              _Imagen:=_Tipo_Imagen.Texto,
+                                                              _Tipo_de_caracter:=_Tipo_Caracter.Moneda,
+                                                              _Permitir_Valor_Cero:=True,
+                                                              _MaxValor:=100)
+
+                            If Not _Aceptar Then
+                                _DescuentoPorc = 0
+                            End If
+
+                            If _DescuentoPorc > 0 Then
+                                _NewFila.Cells("DescuentoPorc").Value = _DescuentoPorc
+                                Sb_Procesar_Datos_De_Grilla(_NewFila, "DescuentoPorc", False, False)
+                            End If
+
                         End If
 
                         Dim _Tict = NuloPorNro(_NewFila.Cells("Tict").Value, "")
@@ -29420,9 +29446,11 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
 
                         End If
 
+                        _Costoenvio = _NewFila.Cells("ValNetoLinea").Value
+
                         MessageBoxEx.Show(Me, "El servicio por despacho se incorporo en el documento por un monto de " & FormatCurrency(_Costoenvio, 0),
-                                          "Cobro de despacho",
-                                          MessageBoxButtons.OK, MessageBoxIcon.Information)
+                                      "Cobro de despacho",
+                                      MessageBoxButtons.OK, MessageBoxIcon.Information)
 
 
                     End If
@@ -32743,7 +32771,7 @@ WHERE (X.PqteHabilitado - X.TotalFacturado) <= 0
             Dim _Cantidad As Integer
             Dim _Cancelado As Boolean
             Dim _Aceptar As Boolean = InputBox_Bk(Me, "Ingrese la cantidad de Pallet", "Ingresar Pallet",
-                                                  _Cantidad, False,, 2, True, _Tipo_Imagen.Product,,
+                                                  _Cantidad, False,, 3, True, _Tipo_Imagen.Product,,
                                                   _Tipo_Caracter.Solo_Numeros_Enteros, False,,,,, , _Cancelado)
 
             If Not _Aceptar Then

@@ -75,6 +75,8 @@ Public Class Frm_InpunBox_Bk
     Public Property ConFechaMinima As Boolean
     Public Property FechaMinima As DateTime
     Public Property NoPermitirEntradaDeTeclado As Boolean
+    Public Property MaxValor As Double
+
 
     Private Sub Frm_InpunBox_Bk_Load(sender As System.Object, e As System.EventArgs) Handles MyBase.Load
 
@@ -140,6 +142,29 @@ Public Class Frm_InpunBox_Bk
     Sub Sb_Aceptar()
 
         _Nueva_Descripcion = TxtDescripcion.Text
+
+        If (_Tipo_de_Caracter = _Tipo_Caracter.Moneda OrElse
+            _Tipo_de_Caracter = _Tipo_Caracter.Solo_Numeros_Enteros) AndAlso
+            Not String.IsNullOrWhiteSpace(_Nueva_Descripcion) Then
+
+            Dim _ValorIngresado As String = _Nueva_Descripcion.Trim()
+
+            If _ValorIngresado.Replace(".", "").Length = 0 Then
+                _Nueva_Descripcion = "0"
+            End If
+
+            If MaxValor > 0 Then
+
+                Dim _Valor_Ingresado As Double = De_Txt_a_Num_01(_Nueva_Descripcion, 5)
+
+                If _Valor_Ingresado > MaxValor Then
+                    MessageBoxEx.Show(Me, "El valor máximo a ingresar es de " & MaxValor, "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    TxtDescripcion.Focus()
+                    Return
+                End If
+            End If
+
+        End If
 
         If _Tipo_de_Caracter = _Tipo_Caracter.Fecha Then
 
@@ -220,7 +245,7 @@ Public Class Frm_InpunBox_Bk
                 TxtDescripcion.Focus()
             End If
 
-        ElseIf IsNumeric(TxtDescripcion.Text) AndAlso Val(TxtDescripcion.Text) = 0 Then
+        ElseIf IsNumeric(_Nueva_Descripcion) AndAlso Val(_Nueva_Descripcion) = 0 Then
 
             If _Permitir_Valor_Cero Then
                 _Aceptado = True

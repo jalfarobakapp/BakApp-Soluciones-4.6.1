@@ -222,7 +222,7 @@ Public Class Frm_Demonio_DTEMonitor
 
             Consulta_sql = "Select Top 20 Id_Dte,Idmaeedo,Tido,Nudo,Trackid,FechaSolicitud,Xml,Firma,CaratulaXml,Respuesta,AmbienteCertificacion,Procesar,Procesado" & vbCrLf &
                            "From " & _Global_BaseBk & "Zw_DTE_Documentos" & vbCrLf &
-                           "Where Procesar = 1 And Procesado = 0 And AmbienteCertificacion = " & _AmbienteCertificacion & " And Tido <> 'BLV'" & vbCrLf &
+                           "Where Procesar = 1 And Procesado = 0 And AmbienteCertificacion = " & _AmbienteCertificacion & " And Tido <> 'BLV' And FechaSolicitud <= '" & _FechaHoy & "'" & vbCrLf &
                            "Order By Tido,Nudo"
 
             Dim _Tbl_DTE_Documentos As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql, False)
@@ -1476,8 +1476,8 @@ Public Class Frm_Demonio_DTEMonitor
         Consulta_sql = "Select Top 1 * From " & _Global_BaseBk & "Zw_DTE_Firmar" & vbCrLf &
                        "Where Firmar = 1 And AmbienteCertificacion = " & _AmbienteCertificacion
 
-        Consulta_sql = "Select Top 1 * From " & _Global_BaseBk & "Zw_DTE_Firmar" & vbCrLf &
-                       "Where Id = 284688"
+        'Consulta_sql = "Select Top 1 * From " & _Global_BaseBk & "Zw_DTE_Firmar" & vbCrLf &
+        '               "Where Id = 289626"
 
         Dim _RowFirmar As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql, False)
 

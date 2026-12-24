@@ -484,13 +484,13 @@
                 Application.DoEvents()
             End If
 
-            If String.IsNullOrEmpty(_SqlQuery) Then
+            'If String.IsNullOrEmpty(_SqlQuery) Then
 
-                Pm = Pm_Maeprem
-                Fepm = Fepm_Maeprem
-                _ActualizarPPP = False
+            '    Pm = Pm_Maeprem
+            '    Fepm = Fepm_Maeprem
+            '    _ActualizarPPP = False
 
-            End If
+            'End If
 
             _SqlQuery += "Update MAEPREM Set PM = " & De_Num_a_Tx_01(_Pm, False, 5) & ",FEPM = '" & Format(Fepm, "yyyyMMdd") & "' Where EMPRESA = '" & Empresa & "' And KOPR = '" & _Codigo & "'" & vbCrLf &
                          "Update MAEPR Set PM = " & De_Num_a_Tx_01(_Pm, False, 5) & ",FEPM = '" & Format(Fepm, "yyyyMMdd") & "' Where KOPR = '" & _Codigo & "'" & vbCrLf &

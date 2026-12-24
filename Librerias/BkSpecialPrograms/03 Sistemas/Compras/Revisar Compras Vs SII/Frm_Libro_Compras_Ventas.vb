@@ -175,40 +175,59 @@ Public Class Frm_Libro_Compras_Ventas
 
             Dim _Filtro_SII As String = "And Tido+Nudo+Endo+Libro+Rut_Proveedor+Razon_Social+Cmp.Folio+STR(Monto_Total) LIKE '%" & _Cadena_SII & "%'"
 
-            Consulta_sql = "-- Tabla 0 
+            Consulta_sql = $"-- Tabla 0 
                         Select Case When DteD.[Xml] IS NULL then 'No' Else 'Si' End As 'TPDF',Cmp.*,DteD.[Xml],Cast(0 As Bit) As 'TieneOccRef',Cast('' As Varchar(20)) As 'OccRef' 
-                        From " & _Global_BaseBk & "Zw_Compras_en_SII Cmp
-                        Left Join " & _Global_BaseBk & "Zw_DTE_ReccDet DteD On Cmp.Rut_Proveedor = DteD.RutEmisor And Cmp.Folio = DteD.Folio
-                        Where Periodo = " & _Periodo & " And Mes = " & _Mes & vbCrLf &
-                            _Filtro_SII & "
+                        From {_Global_BaseBk}Zw_Compras_en_SII Cmp
+                        Left Join {_Global_BaseBk}Zw_DTE_ReccDet DteD On Cmp.Rut_Proveedor = DteD.RutEmisor And Cmp.Folio = DteD.Folio
+                        Where Periodo = {_Periodo} And Mes = {_Mes}
+                            {_Filtro_SII}
                         Order by Libro  
 
                         -- Tabla 1
-                        Select * From " & _Global_BaseBk & "Zw_Compras_en_SII Cmp
-                        Where Libro <> '' And Libro Like '" & _Libro & "%' And Periodo = " & _Periodo & " And Mes = " & _Mes & vbCrLf &
-                            _Filtro_SII & "
+                        Select * From {_Global_BaseBk}Zw_Compras_en_SII Cmp
+                        Where Libro <> '' And Libro Like '{_Libro}%' And Periodo = {_Periodo} And Mes = {_Mes}
+                            {_Filtro_SII}
                         Order by Libro
                        
                         -- Tabla 2
-                        Update " & _Global_BaseBk & "Zw_Compras_en_SII Set Idmaeedo_GRC = Isnull((Select IDMAEEDO From MAEEDO Where TIDO = 'GRC' And NUDO = Nudo And ENDO = Endo),0)
-                        Where Libro = '' And Periodo = " & _Periodo & " And Mes = " & _Mes & " And Idmaeedo = 0
+                        --Update {_Global_BaseBk}Zw_Compras_en_SII Set Idmaeedo_GRC = Isnull((Select IDMAEEDO From MAEEDO Where TIDO = 'GRC' And NUDO = Nudo And ENDO = Endo),0)
+                        --Where Libro = '' And Periodo = {_Periodo} And Mes = {_Mes} And Idmaeedo = 0
+
+                        UPDATE C
+                        SET C.Idmaeedo_GRC = ISNULL(
+                            (
+                                SELECT TOP 1 M.IDMAEEDO
+                                FROM MAEEDO M
+                                WHERE M.TIDO = 'GRC'
+                                  AND M.NUDO = C.Nudo
+                                  AND M.ENDO = C.Endo
+                                  AND YEAR(M.FEEMDO) = C.Periodo
+                                  AND M.ESDO = ''
+                                ORDER BY M.FEEMDO DESC, M.IDMAEEDO DESC
+                            ), 0)
+                        FROM {_Global_BaseBk}Zw_Compras_en_SII C
+                        WHERE C.Libro = ''
+                          AND C.Periodo = {_Periodo}
+                          AND C.Mes = {_Mes}
+                          AND C.Idmaeedo = 0;
+
 
                         Select Case When DteD.[Xml] IS NULL then 'No' Else 'Si' End As 'TPDF',Cmp.*,DteD.[Xml],Cast(0 As Bit) As 'TieneOccRef',Cast('' As Varchar(20)) As 'OccRef'
-                        From " & _Global_BaseBk & "Zw_Compras_en_SII Cmp
-                        Left Join " & _Global_BaseBk & "Zw_DTE_ReccDet DteD On Cmp.Rut_Proveedor = DteD.RutEmisor And Cmp.Folio = DteD.Folio
-                        Where Libro = '' And Periodo = " & _Periodo & " And Mes = " & _Mes & vbCrLf &
-                           _Filtro_SII & "
+                        From {_Global_BaseBk}Zw_Compras_en_SII Cmp
+                        Left Join {_Global_BaseBk}Zw_DTE_ReccDet DteD On Cmp.Rut_Proveedor = DteD.RutEmisor And Cmp.Folio = DteD.Folio
+                        Where Libro = '' And Periodo = {_Periodo} And Mes = {_Mes}
+                           {_Filtro_SII}
                        
                         -- Tabla 3 
-                        Select * From " & _Global_BaseBk & "Zw_Compras_en_SII Cmp
-                        Where Libro <> '' And Libro not Like '" & _Libro & "%' And Periodo = " & _Periodo & " And Mes = " & _Mes & vbCrLf &
-                            _Filtro_SII & "
+                        Select * From {_Global_BaseBk}Zw_Compras_en_SII Cmp
+                        Where Libro <> '' And Libro not Like '{_Libro}%' And Periodo = {_Periodo} And Mes = {_Mes}
+                            {_Filtro_SII}
                         Order by Libro
                        
                         -- Tabla 4
-                        Select * From " & _Global_BaseBk & "Zw_Compras_en_SII Cmp
-                        Where Diferencia <> 0 And Periodo = " & _Periodo & " And Mes = " & _Mes & vbCrLf &
-                            _Filtro_SII
+                        Select * From {_Global_BaseBk}Zw_Compras_en_SII Cmp
+                        Where Diferencia <> 0 And Periodo = {_Periodo} And Mes = {_Mes}
+                            {_Filtro_SII}"
 
             Dim _Ds As DataSet = _Sql.Fx_Get_DataSet(Consulta_sql)
 
@@ -218,7 +237,7 @@ Public Class Frm_Libro_Compras_Ventas
             _Inf_03_SII_Random_Otro_Mes = _Ds.Tables(3)
             _Inf_04_SII_Random_Direfencias = _Ds.Tables(4)
 
-            Dim _Cadena_Random As String = CADENA_A_BUSCAR(_Descripcion, "TIDO+NUDO+ENDO+LIBRO+NOKOEN+STR(VABRDO) LIKE '%")
+            Dim _Cadena_Random As String = CADENA_A_BUSCAR(_Descripcion, "TIDO+NUDO+ENDO+LIBRO+NOKOEN+STR(VABRDO) Like '%")
 
             Dim _Filtro_Random As String = "And TIDO+NUDO+ENDO+LIBRO+NOKOEN+STR(VABRDO) LIKE '%" & _Cadena_Random & "%'"
 
@@ -1544,6 +1563,7 @@ Public Class Frm_Libro_Compras_Ventas
     Private Sub Btn_Crear_FCC_desde_GRC_Click(sender As Object, e As EventArgs) Handles Btn_Crear_FCC_desde_GRC.Click
 
         Dim _Fila As DataGridViewRow = Grilla_02.Rows(Grilla_02.CurrentRow.Index)
+        Dim _Actualizar As Boolean = False
 
         Dim _Tido = "FCC"
         Dim _Id = _Fila.Cells("Id").Value
@@ -1573,11 +1593,9 @@ Public Class Frm_Libro_Compras_Ventas
         If Not IsNothing(_Row_GRC) Then
 
             Me.Enabled = False
+            Me.Cursor = Cursors.WaitCursor
 
             Dim Fm_Espera As New Frm_Form_Esperar
-            Fm_Espera.Pro_Texto = "CREANDO DOCUMENTO, POR FAVOR ESPERE..."
-            Fm_Espera.BarraCircular.IsRunning = True
-            Fm_Espera.Show()
 
             Try
 
@@ -1616,11 +1634,56 @@ Public Class Frm_Libro_Compras_Ventas
 
                 Dim _Ds_Maeedo_Origen As DataSet = _Sql.Fx_Get_DataSet(Consulta_sql)
 
+                Dim _Libro As String
+                Dim _Fecha_Tributaria As DateTime?
+                Dim _FechaUltVencimiento As DateTime?
+                Dim _DialogResult_Libro As New DialogResult
+
+                'Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_Fecha_Emision, Mod_Modalidad)
+                '_Fm_Libro.MostraFechaVencimiento = True
+                '_Fm_Libro.ShowDialog(Me)
+                '_DialogResult_Libro = _Fm_Libro.DialogResult
+                '_Libro = _Fm_Libro.Libro
+                '_Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                '_FechaUltVencimiento = _Fm_Libro.FechaVencimiento
+                '_Fm_Libro.Dispose()
+
+                'If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
+                '    Return
+                'End If
+
                 Dim Fm_Post As New Frm_Formulario_Documento(_Tido, csGlobales.Enum_Tipo_Documento.Compra, False)
                 Fm_Post.Pro_SubTido = "100"
                 Fm_Post.Sb_Limpiar(Mod_Modalidad)
                 Fm_Post.Pro_Nudo = _Nudo
                 Fm_Post.Sb_Crear_Documento_Desde_Otros_Documentos(Me, _Ds_Maeedo_Origen, False, False, _Fecha_Emision, False, False)
+
+                _FechaUltVencimiento = Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("FechaUltVencimiento")
+
+                Dim _Fm_Libro As New Frm_Formulario_LibroCompra(_Fecha_Emision, Mod_Modalidad)
+                _Fm_Libro.MostraFechaVencimiento = True
+                _Fm_Libro.Dtp_FechaVencimiento.Value = _FechaUltVencimiento
+                _Fm_Libro.ShowDialog(Me)
+                _DialogResult_Libro = _Fm_Libro.DialogResult
+                _Libro = _Fm_Libro.Libro
+                _Fecha_Tributaria = _Fm_Libro.FechaTributaria
+                _FechaUltVencimiento = _Fm_Libro.FechaVencimiento
+                _Fm_Libro.Dispose()
+
+                If _DialogResult_Libro <> DialogResult.OK And _DialogResult_Libro <> DialogResult.No Then
+                    Return
+                End If
+
+                Fm_Espera.Pro_Texto = "CREANDO DOCUMENTO, POR FAVOR ESPERE..."
+                Fm_Espera.BarraCircular.IsRunning = True
+                Fm_Espera.Show()
+
+                If _DialogResult_Libro = DialogResult.OK Then
+                    Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("Libro") = _Libro
+                    Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("Fecha_Tributaria") = Format(_Fecha_Tributaria, "yyyyMMdd")
+                    Fm_Post.Pro_Ds_Matriz_Documentos.Tables("Encabezado_Doc").Rows(0).Item("FechaUltVencimiento") = _FechaUltVencimiento
+                End If
+
                 Fm_Post.Fx_Grabar_Documento(False, csGlobales.Mod_Enum_Listados_Globales.Enum_Tipo_de_Grabacion.Nuevo_documento, False)
                 Dim _Idmaeedo_FCC = Fm_Post.Pro_Idmaeedo
                 Fm_Post.Dispose()
@@ -1632,28 +1695,29 @@ Public Class Frm_Libro_Compras_Ventas
                     If _Sql.Ej_consulta_IDU(Consulta_sql) Then
 
                         Consulta_sql = "Update " & _Global_BaseBk & "Zw_Compras_en_SII Set Libro = LIBRO, Vanedo = VANEDO,Vaivdo = VAIVDO,Vabrdo = VABRDO
-                                    From MAEEDO Edo 
-                                    Inner Join " & _Global_BaseBk & "Zw_Compras_en_SII Sii On Edo.IDMAEEDO = Sii.Idmaeedo
-                                    Where Idmaeedo = " & _Idmaeedo_FCC
+                                        From MAEEDO Edo 
+                                        Inner Join " & _Global_BaseBk & "Zw_Compras_en_SII Sii On Edo.IDMAEEDO = Sii.Idmaeedo
+                                        Where Idmaeedo = " & _Idmaeedo_FCC
                         _Sql.Ej_consulta_IDU(Consulta_sql)
 
                         Consulta_sql = "Select * From MAEEDO Where IDMAEEDO = " & _Idmaeedo_FCC
                         Dim _Row_FCC As DataRow = _Sql.Fx_Get_DataRow(Consulta_sql)
 
-                        Dim _Libro As String = _Row_FCC.Item("LIBRO")
-                        Dim _Feemdo As DateTime = _Row_FCC.Item("FEEMDO")
+                        _Libro = _Row_FCC.Item("LIBRO")
 
                         Fm_Espera.Dispose()
                         Fm_Espera = Nothing
 
                         MessageBoxEx.Show(Me, "Proveedor: " & _Razon_Social & vbCrLf & vbCrLf &
                                           "Factura Nro: " & _Nudo & vbCrLf &
-                                          "Fecha Emisión: " & FormatDateTime(_Feemdo, DateFormat.ShortDate) & vbCrLf &
+                                          "Fecha Emisión: " & FormatDateTime(_Fecha_Emision, DateFormat.ShortDate) & vbCrLf &
                                           "Corr. Libro: " & _Libro,
                                           "Documento incorporado correctamente al libro de compras.",
                                           MessageBoxButtons.OK, MessageBoxIcon.Information)
 
                     End If
+
+                    _Actualizar = True
 
                 End If
 
@@ -1665,8 +1729,12 @@ Public Class Frm_Libro_Compras_Ventas
 
                 If Not Fm_Espera Is Nothing Then Fm_Espera.Dispose()
                 Me.Enabled = True
-                Sb_Actualizar_Grillas(Tab.SelectedTabIndex)
-                Sb_Refrescar_Grillas()
+                Me.Cursor = Cursors.Default
+
+                If _Actualizar Then
+                    Sb_Actualizar_Grillas(Tab.SelectedTabIndex)
+                    Sb_Refrescar_Grillas()
+                End If
 
             End Try
 

@@ -32,7 +32,8 @@ CREATE TABLE [dbo].[Zw_Entidades](
     [EsCiaSeguro]                   [bit]           NOT NULL DEFAULT(0),
     [Pais]                          [varchar](30)   NOT NULL DEFAULT(''),    
     [Ciudad]                        [varchar](50)   NOT NULL DEFAULT(''),    
-    [Comuna]                        [varchar](50)   NOT NULL DEFAULT(''),    
+    [Comuna]                        [varchar](50)   NOT NULL DEFAULT(''),
+    [NoCobrarDespachoAuto]          [bit]           NOT NULL DEFAULT(0),    
  CONSTRAINT [PK_Zw_Entidades] PRIMARY KEY CLUSTERED 
 (
 	[CodEntidad] ASC,

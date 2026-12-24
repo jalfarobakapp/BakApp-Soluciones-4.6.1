@@ -29,15 +29,15 @@ Partial Class Frm_Despacho_DespCm
         Me.Bar2 = New DevComponents.DotNetBar.Bar()
         Me.Btn_AgregarComuna = New DevComponents.DotNetBar.ButtonItem()
         Me.GroupPanel4 = New DevComponents.DotNetBar.Controls.GroupPanel()
-        Me.Grilla_Comunas = New DevComponents.DotNetBar.Controls.DataGridViewX()
         Me.ContextMenuBar1 = New DevComponents.DotNetBar.ContextMenuBar()
         Me.Menu_Contextual_01 = New DevComponents.DotNetBar.ButtonItem()
         Me.Btn_Mnu_Editar = New DevComponents.DotNetBar.ButtonItem()
         Me.Btn_Mnu_Eliminar = New DevComponents.DotNetBar.ButtonItem()
+        Me.Grilla_Comunas = New DevComponents.DotNetBar.Controls.DataGridViewX()
         CType(Me.Bar2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupPanel4.SuspendLayout()
-        CType(Me.Grilla_Comunas, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.ContextMenuBar1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Grilla_Comunas, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Bar2
@@ -62,7 +62,7 @@ Partial Class Frm_Despacho_DespCm
         Me.Btn_AgregarComuna.Image = CType(resources.GetObject("Btn_AgregarComuna.Image"), System.Drawing.Image)
         Me.Btn_AgregarComuna.ImageAlt = CType(resources.GetObject("Btn_AgregarComuna.ImageAlt"), System.Drawing.Image)
         Me.Btn_AgregarComuna.Name = "Btn_AgregarComuna"
-        Me.Btn_AgregarComuna.Tooltip = "Configuración Impresora/salidas de impresión letrero"
+        Me.Btn_AgregarComuna.Tooltip = "Agregar comuna y producto de despacho asociado."
         '
         'GroupPanel4
         '
@@ -105,6 +105,40 @@ Partial Class Frm_Despacho_DespCm
         Me.GroupPanel4.TabIndex = 155
         Me.GroupPanel4.Text = "Comunas a despachar y su código de despacho asociado"
         '
+        'ContextMenuBar1
+        '
+        Me.ContextMenuBar1.AntiAlias = True
+        Me.ContextMenuBar1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.ContextMenuBar1.Items.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Menu_Contextual_01})
+        Me.ContextMenuBar1.Location = New System.Drawing.Point(329, 184)
+        Me.ContextMenuBar1.Name = "ContextMenuBar1"
+        Me.ContextMenuBar1.Size = New System.Drawing.Size(130, 25)
+        Me.ContextMenuBar1.Stretch = True
+        Me.ContextMenuBar1.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
+        Me.ContextMenuBar1.TabIndex = 125
+        Me.ContextMenuBar1.TabStop = False
+        Me.ContextMenuBar1.Text = "ContextMenuBar1"
+        '
+        'Menu_Contextual_01
+        '
+        Me.Menu_Contextual_01.AutoExpandOnClick = True
+        Me.Menu_Contextual_01.Name = "Menu_Contextual_01"
+        Me.Menu_Contextual_01.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_Mnu_Editar, Me.Btn_Mnu_Eliminar})
+        Me.Menu_Contextual_01.Text = "Opciones"
+        '
+        'Btn_Mnu_Editar
+        '
+        Me.Btn_Mnu_Editar.Image = CType(resources.GetObject("Btn_Mnu_Editar.Image"), System.Drawing.Image)
+        Me.Btn_Mnu_Editar.Name = "Btn_Mnu_Editar"
+        Me.Btn_Mnu_Editar.Text = "Cambiar producto"
+        '
+        'Btn_Mnu_Eliminar
+        '
+        Me.Btn_Mnu_Eliminar.Image = CType(resources.GetObject("Btn_Mnu_Eliminar.Image"), System.Drawing.Image)
+        Me.Btn_Mnu_Eliminar.ImageAlt = CType(resources.GetObject("Btn_Mnu_Eliminar.ImageAlt"), System.Drawing.Image)
+        Me.Btn_Mnu_Eliminar.Name = "Btn_Mnu_Eliminar"
+        Me.Btn_Mnu_Eliminar.Text = "Eliminar comuna destino"
+        '
         'Grilla_Comunas
         '
         Me.Grilla_Comunas.AllowUserToAddRows = False
@@ -145,40 +179,6 @@ Partial Class Frm_Despacho_DespCm
         Me.Grilla_Comunas.StandardTab = True
         Me.Grilla_Comunas.TabIndex = 27
         '
-        'ContextMenuBar1
-        '
-        Me.ContextMenuBar1.AntiAlias = True
-        Me.ContextMenuBar1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.ContextMenuBar1.Items.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Menu_Contextual_01})
-        Me.ContextMenuBar1.Location = New System.Drawing.Point(329, 184)
-        Me.ContextMenuBar1.Name = "ContextMenuBar1"
-        Me.ContextMenuBar1.Size = New System.Drawing.Size(130, 25)
-        Me.ContextMenuBar1.Stretch = True
-        Me.ContextMenuBar1.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled
-        Me.ContextMenuBar1.TabIndex = 125
-        Me.ContextMenuBar1.TabStop = False
-        Me.ContextMenuBar1.Text = "ContextMenuBar1"
-        '
-        'Menu_Contextual_01
-        '
-        Me.Menu_Contextual_01.AutoExpandOnClick = True
-        Me.Menu_Contextual_01.Name = "Menu_Contextual_01"
-        Me.Menu_Contextual_01.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_Mnu_Editar, Me.Btn_Mnu_Eliminar})
-        Me.Menu_Contextual_01.Text = "Opciones"
-        '
-        'Btn_Mnu_Editar
-        '
-        Me.Btn_Mnu_Editar.Image = CType(resources.GetObject("Btn_Mnu_Editar.Image"), System.Drawing.Image)
-        Me.Btn_Mnu_Editar.Name = "Btn_Mnu_Editar"
-        Me.Btn_Mnu_Editar.Text = "Cambiar producto"
-        '
-        'Btn_Mnu_Eliminar
-        '
-        Me.Btn_Mnu_Eliminar.Image = CType(resources.GetObject("Btn_Mnu_Eliminar.Image"), System.Drawing.Image)
-        Me.Btn_Mnu_Eliminar.ImageAlt = CType(resources.GetObject("Btn_Mnu_Eliminar.ImageAlt"), System.Drawing.Image)
-        Me.Btn_Mnu_Eliminar.Name = "Btn_Mnu_Eliminar"
-        Me.Btn_Mnu_Eliminar.Text = "Eliminar comuna destino"
-        '
         'Frm_Despacho_DespCm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -197,8 +197,8 @@ Partial Class Frm_Despacho_DespCm
         Me.Text = "COMUNAS A DESPACHAR"
         CType(Me.Bar2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupPanel4.ResumeLayout(False)
-        CType(Me.Grilla_Comunas, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.ContextMenuBar1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Grilla_Comunas, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub

@@ -145,6 +145,9 @@
   <data name="SQLQuery_Info_Estadistica_X_Producto_Compra" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>sql\sqlquery info estadistica x producto compra.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
+  <data name="SQLQuery_Info_Estadistica_X_Producto_GARGDI" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Sql\SQLQuery Info Estadistica X Producto GARGDI.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
+  </data>
   <data name="SQLQuery_Insertar_Productos_en_tabla_de_paso_inf_compra" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>sql\sqlquery insertar productos en tabla de paso inf compra.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>

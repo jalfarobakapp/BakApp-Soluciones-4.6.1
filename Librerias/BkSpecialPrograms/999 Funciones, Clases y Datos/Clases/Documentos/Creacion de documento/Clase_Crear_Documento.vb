@@ -199,6 +199,7 @@ Public Class Clase_Crear_Documento
     Public Property Zw_Transporte_Dte As Zw_Transporte_Dte
     Public Property B2B As Boolean
     Public Property Ls_Lotes As New List(Of List(Of Zw_Docu_Det_Lote))
+    Public Property InsertarObsTransportistaEnDoc As Boolean
 
 #Region "FUNCION CREAR DOCUMENTO RANDOM DEFINITIVO"
 
@@ -247,19 +248,6 @@ Public Class Clase_Crear_Documento
 
         Dim _Empresa = _Row_Encabezado.Item("EMPRESA")
         Dim _Eliminar_Idmaeedo_Origen As Boolean
-
-        ' Se quita esto porque se repite el proceso mas abajo por producto
-
-        'For Each _Row As DataRow In _Tbl_Detalle.Rows
-
-        '    _Sulido = _Row.Item("Sucursal")
-        '    _Koprct = _Row.Item("Codigo")
-
-        '    _Row.Item("PmLinea") = _Sql.Fx_Trae_Dato("MAEPREM", "PM", "KOPR = '" & _Koprct & "' And EMPRESA = '" & _Empresa & "'", True)
-        '    _Row.Item("PmSucLinea") = _Sql.Fx_Trae_Dato("MAEPMSUC", "PMSUC", "KOPR = '" & _Koprct & "' AND EMPRESA = '" & _Empresa & "' AND KOSU = '" & _Sulido & "'", True)
-        '    _Row.Item("PmIFRS") = _Sql.Fx_Trae_Dato("MAEPREM", "PMIFRS", "EMPRESA = '" & _Empresa & "' And KOPR = '" & _Koprct & "'", True)
-
-        'Next
 
         Dim _DesdeProduccion As Boolean
         Dim _Filtro_Idmaeddo_Dori As String = Generar_Filtro_IN(_Tbl_Detalle, "", "Idmaeddo_Dori", 1, False, "")
@@ -873,7 +861,7 @@ Public Class Clase_Crear_Documento
                                            "' AND KOBO='" & _Bosulido & "' AND KOPR='" & _Koprct & "'" &
                                            vbCrLf &
                                            vbCrLf &
-                                           "UPDATE MAEPMSUC SET STFI1 = STFI1 " & _Signo & " 1,STFI2 = STFI2 " & _Signo & " 1" & vbCrLf &
+                                           "UPDATE MAEPMSUC SET STFI1 = STFI1 " & _Signo & " " & _Caprco1 & ",STFI2 = STFI2 " & _Signo & " " & _Caprco2 & vbCrLf &
                                            "WHERE EMPRESA = '" & _Empresa & "' AND KOSU = '" & _Sulido & "' AND KOPR = '" & _Koprct & "'"
 
                                 Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
@@ -1277,7 +1265,7 @@ Public Class Clase_Crear_Documento
                               "','" & _Suendo & "','SI','" & _Nulido & "','" & _Sulido & "','" & _Bosulido &
                               "','" & _Luvtlido & "','" & _Proyecto & "','" & _Kofulido & "','" & _Tipr & "','" & _Tict & "'," & CInt(_Prct) & ",'" & _Koprct &
                               "'," & _Udtrpr & "," & _Rludpr & "," & _Caprco1 & ",'" & _Ud01pr & "'," & _Caprco2 &
-                              ",'" & _Ud02pr & "'," & _Caprad1 & "," & _Caprad2 & "," & _Caprex1 & "," & _Caprex2 & "," & _Caprnc1 & "," & _Caprnc1 &
+                              ",'" & _Ud02pr & "'," & _Caprad1 & "," & _Caprad2 & "," & _Caprex1 & "," & _Caprex2 & "," & _Caprnc1 & "," & _Caprnc2 &
                               ",'TABPP" & _Koltpr & "'" &
                               ",'" & _Mopppr & "','" & _Timopppr & "'," & _Tamopppr &
                               "," & _Nuimli & "," & _Nudtli & "," & _Podtglli & "," & _Poimglli & "," & _Vaimli &
@@ -1538,7 +1526,7 @@ Public Class Clase_Crear_Documento
 
                                                 Consulta_sql = "Update " & _Global_BaseBk & "Zw_Prod_Stock_Lote Set " &
                                                                "Stfilt1 = Stfilt1+" & De_Num_a_Tx_01(.CantUd1, False, 5) &
-                                                               ",Stfilt2 = Stfilt2+" & De_Num_a_Tx_01(.CantUd1, False, 5) & vbCrLf &
+                                                               ",Stfilt2 = Stfilt2+" & De_Num_a_Tx_01(.CantUd2, False, 5) & vbCrLf &
                                                                "Where Empresa = '" & .Empresa & "' And Sucursal = '" & .Sucursal & "' And Bodega = '" & .Bodega & "' " &
                                                                "And NroLote = '" & .NroLote & "' And SubLote = '" & .SubLote & "' And Codigo = '" & .Codigo & "'"
                                                 Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
@@ -2437,13 +2425,17 @@ Public Class Clase_Crear_Documento
                         Comando.Transaction = myTrans
                         Comando.ExecuteNonQuery()
 
-                        Consulta_sql = $"Update MAEEDOOB Set TEXTO1 = '{ .Patente}',TEXTO2 = '{ .RUTTrans}'," &
+                        If InsertarObsTransportistaEnDoc Then
+
+                            Consulta_sql = $"Update MAEEDOOB Set TEXTO1 = '{ .Patente}',TEXTO2 = '{ .RUTTrans}'," &
                                        $"TEXTO3 = '{ .RUTChofer}',TEXTO4 = '{ .Chofer}',TEXTO5 = '{ .DirDest}'," &
                                        $"TEXTO6 = '{ .CiudadDest}',TEXTO7 = '{ .CmnaDest}'" & vbCrLf &
                                        "Where IDMAEEDO = " & _Idmaeedo
-                        Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
-                        Comando.Transaction = myTrans
-                        Comando.ExecuteNonQuery()
+                            Comando = New SqlClient.SqlCommand(Consulta_sql, cn2)
+                            Comando.Transaction = myTrans
+                            Comando.ExecuteNonQuery()
+
+                        End If
 
                     End If
 

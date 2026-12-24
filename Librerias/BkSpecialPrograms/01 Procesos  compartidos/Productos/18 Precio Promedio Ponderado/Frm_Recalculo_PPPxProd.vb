@@ -27,6 +27,7 @@ Public Class Frm_Recalculo_PPPxProd
     Public Property ModoPruebas As Boolean = False
     Public Property MensajeFinal As String = String.Empty
     Public Property Empresa As String
+    Public Property MovDiaAnterior As Boolean = False
 
     Private _CodigosProductosAProcesar As List(Of String)
     Private _SeIndicaronProductosAProcesar As Boolean
@@ -124,9 +125,31 @@ Public Class Frm_Recalculo_PPPxProd
 
         AddHandler Grilla.RowPostPaint, AddressOf Sb_Grilla_Detalle_RowPostPaint
 
-        Sb_Actualizar_Grilla()
-
         If _EsEjecucionAutomatica Then
+
+            If MovDiaAnterior Then
+
+                Dim _Fecha_Movimientos As Date = FechaDelServidor.AddDays(-1)
+
+                Consulta_sql = "Select KOPR AS 'Codigo', NOKOPR AS 'Descripcion',Cast(1 As Bit) As 'Chk'" &
+                               "From MAEPR" & vbCrLf &
+                               $"Where TIPR In ('FPN','FIN') And" & Space(1) &
+                               "KOPR IN (Select Distinct KOPRCT From MAEDDO" & Space(1) &
+                               $"Where EMPRESA = '{Empresa}' And FEEMLI BETWEEN '{Format(_Fecha_Movimientos, "yyyyMMdd")}' And " &
+                               $"'{Format(_Fecha_Movimientos, "yyyyMMdd")}')"
+                _Tbl_Productos = _Sql.Fx_Get_DataTable(Consulta_sql)
+
+                If _Tbl_Productos.Rows.Count = 0 Then
+                    Me.Close()
+                    Return
+                End If
+
+                _ProductosTodos = False
+
+                Sb_Actualizar_Grilla()
+
+            End If
+
             Dim t As New Timer()
             t.Interval = 2000
             AddHandler t.Tick, Sub(s, ev)
@@ -137,6 +160,8 @@ Public Class Frm_Recalculo_PPPxProd
                                    End If
                                End Sub
             t.Start()
+        Else
+            Sb_Actualizar_Grilla()
         End If
 
     End Sub
@@ -304,24 +329,6 @@ Public Class Frm_Recalculo_PPPxProd
     End Sub
 
     Private Sub Btn_TraerProductos_Click(sender As Object, e As EventArgs) Handles Btn_TraerProductos.Click
-
-        'Dim _Sql_Filtro_Condicion_Extra = "And TIPR In ('FPN','FIN')"
-
-        'Dim _Filtrar As New Clas_Filtros_Random(Me)
-
-        'If _Filtrar.Fx_Filtrar(_Tbl_Productos,
-        '                       Clas_Filtros_Random.Enum_Tabla_Fl._Productos, _Sql_Filtro_Condicion_Extra,
-        '                       False, False) Then
-
-        '    _Tbl_Productos = _Filtrar.Pro_Tbl_Filtro
-        '    If _Filtrar.Pro_Filtro_Todas Then
-        '        _ProductosTodos = True
-        '        _Tbl_Productos = Nothing
-        '    End If
-
-        '    Sb_Actualizar_Grilla()
-
-        'End If
 
         Dim _Tbl As New DataTable
         Dim _DialogResult As DialogResult

@@ -406,26 +406,27 @@ Public Class Frm_Sincronizador
                                       End If
                                   End Sub)
 
-                        'Dim r3 = _CL_ProcesaDatos.Fx_RellenarInterStockCredito(Txt_Log)
+                        '------- FLujo de credito ------
+                        Dim r3 = _CL_ProcesaDatos.Fx_RellenarInterStockCredito(Txt_Log)
 
-                        'Me.Invoke(Sub()
-                        '              If r3.EsCorrecto Then
-                        '                  Sb_AddToLog("SincroStock", "Proceso de rellenado de credito: " & r3.Mensaje, Txt_Log)
-                        '              Else
-                        '                  Sb_AddToLog("SincroStock", "Error al rellenar el credito: " & r3.Mensaje, Txt_Log)
-                        '              End If
-                        '          End Sub)
+                        Me.Invoke(Sub()
+                                      If r3.EsCorrecto Then
+                                          Sb_AddToLog("SincroStock", "Proceso de rellenado de credito: " & r3.Mensaje, Txt_Log)
+                                      Else
+                                          Sb_AddToLog("SincroStock", "Error al rellenar el credito: " & r3.Mensaje, Txt_Log)
+                                      End If
+                                  End Sub)
 
 
 
-                        'Dim r4 = _CL_ProcesaDatos.GenerarDocumentosCredito(Txt_Log)
-                        'Me.Invoke(Sub()
-                        '              If r4.EsCorrecto Then
-                        '                  Sb_AddToLog("SincroStock", "Documentos de credito creados correctamente: " & r4.Mensaje, Txt_Log)
-                        '              Else
-                        '                  Sb_AddToLog("SincroStock", "Error al crear documentos de credito: " & r4.Mensaje, Txt_Log)
-                        '              End If
-                        '          End Sub)
+                        Dim r4 = _CL_ProcesaDatos.GenerarDocumentosCredito(Txt_Log)
+                        Me.Invoke(Sub()
+                                      If r4.EsCorrecto Then
+                                          Sb_AddToLog("SincroStock", "Documentos de credito creados correctamente: " & r4.Mensaje, Txt_Log)
+                                      Else
+                                          Sb_AddToLog("SincroStock", "Error al crear documentos de credito: " & r4.Mensaje, Txt_Log)
+                                      End If
+                                  End Sub)
 
 
                         ' Indicamos que el hilo terminó correctamente

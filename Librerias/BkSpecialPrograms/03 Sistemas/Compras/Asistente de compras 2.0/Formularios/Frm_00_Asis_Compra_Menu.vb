@@ -1416,26 +1416,6 @@ Public Class Frm_00_Asis_Compra_Menu
 
                     Else
 
-                        Consulta_sql = "Declare @Fecha_Inicio As Datetime = DATEADD(YEAR,-1,Getdate()),
-                                            @Fecha_Fin As Datetime = Getdate()
-
-                                    Select Z1.Codigo,(Select Count(*) From " & _Global_BaseBk & "Zw_Prod_Doc_Ult_Ventas Where Codigo = Z1.Codigo And Tido = 'BLV' And Feemli BETWEEN @Fecha_Inicio And @Fecha_Fin) As 'BLV',
-                                    (Select Count(*) From " & _Global_BaseBk & "Zw_Prod_Doc_Ult_Ventas Where Codigo = Z1.Codigo And Tido = 'FCV' And Feemli BETWEEN @Fecha_Inicio And @Fecha_Fin) As 'FCV',
-                                    (Select Count(*) From " & _Global_BaseBk & "Zw_Prod_Doc_Ult_Ventas Where Codigo = Z1.Codigo And Tido = 'NCV' And Feemli BETWEEN @Fecha_Inicio And @Fecha_Fin) As 'NCV',
-                                    Isnull((Select Top 1 FEEMLI From MAEDDO WITH (NOLOCK) Where KOPRCT = Z1.Codigo And TIDO In
-                                     ('BLV','BLX','BSV','ESC','FCV','FDB','FDV','FDX','FDZ','FEE','FEV','FVL','FVT','FVX','FVZ','NCE','NCV','NCX','NCZ','NEV','RIN') 
-                                                                      " & _Filtro_Bodega & "
-                                    " & _EntExcluidas & vbCrLf &
-                                        "Order By FEEMLI Desc),'19000101') As Fecha_Ult_Venta
-                                    Into #Paso
-                                    From " & _TblPasoInforme & " Z1
-
-                                    Update " & _TblPasoInforme & " Set BLV_Ult_Year = Z2.BLV,FCV_Ult_Year = Z2.FCV,NCV_Ult_Year = Z2.NCV, Fecha_Ult_Venta = Z2.Fecha_Ult_Venta
-                                    From #Paso Z2
-                                    Inner Join " & _TblPasoInforme & " Z1 On Z1.Codigo = Z2.Codigo
-
-                                    Select * From #Paso"
-
                         Consulta_sql = $"
 DECLARE @Fecha_Inicio DATETIME = DATEADD(YEAR,-1,GETDATE()),
         @Fecha_Fin    DATETIME = GETDATE();
@@ -1449,7 +1429,9 @@ WITH Ventas AS
         COUNT(*) AS Cnt
     FROM MAEDDO WITH (NOLOCK)
     WHERE FEEMLI BETWEEN @Fecha_Inicio AND @Fecha_Fin
-      AND TIDO IN ('BLV','FCV','NCV')
+      AND TIDO IN ('BLV','BLX','BSV',
+                   'FCV','FDB','FDV','FDX','FDZ','FEE','FEV','FVL','FVT','FVX','FVZ',
+                   'NCE','NCV','NCX','NCZ','NEV')
     GROUP BY KOPRCT, TIDO
 ),
 
@@ -1467,20 +1449,9 @@ UltVenta AS
         WHERE M.KOPRCT = Z1.Codigo
           AND M.TIDO IN ('BLV','BLX','BSV','ESC','FCV','FDB','FDV','FDX','FDZ','FEE','FEV','FVL','FVT','FVX','FVZ',
                          'NCE','NCV','NCX','NCZ','NEV','RIN')
-          --AND M.EMPRESA = '02'
-          --AND M.SULIDO = 'SC1'
-          --AND M.BOSULIDO = 'BS0'
          {_Filtro_Bodega}
          {_EntExcluidas}
-          --AND NOT EXISTS
-          --(
-          --    SELECT 1
-          --    FROM BAKAPP_SUPERMERCADO_SPA.dbo.Zw_TblInf_EntExcluidas E
-          --    WHERE LTRIM(RTRIM(E.Codigo))   = LTRIM(RTRIM(M.ENDO))
-          --      AND LTRIM(RTRIM(E.Sucursal)) = LTRIM(RTRIM(M.SUENDO))
-          --      AND E.Funcionario = 'BAK'
-          --      AND E.Excluida IN ('V','A','T')
-          --)
+
         ORDER BY M.FEEMLI DESC
     ) U
 )
@@ -1515,37 +1486,593 @@ Order By Codigo
 Drop Table #Paso
 "
 
+                        Consulta_sql = $"
+DECLARE @Fecha_Inicio DATETIME = DATEADD(YEAR,-1,GETDATE()),
+        @Fecha_Fin    DATETIME = GETDATE();
+
+;WITH Ventas AS
+(
+    SELECT
+        KOPRCT AS Codigo,
+        TipoAgrupado =
+            CASE
+                WHEN TIDO LIKE 'B%' THEN 'BLV'
+                WHEN TIDO LIKE 'F%' THEN 'FCV'
+                WHEN TIDO LIKE 'N%' THEN 'NCV'
+            END,
+        COUNT(*) AS Cnt
+    FROM MAEDDO WITH (NOLOCK)
+    WHERE FEEMLI BETWEEN @Fecha_Inicio AND @Fecha_Fin
+      AND TIDO IN ('BLV','BLX','BSV',
+                   'FCV','FDB','FDV','FDX','FDZ','FEE','FEV','FVL','FVT','FVX','FVZ',
+                   'NCE','NCV','NCX','NCZ','NEV')
+             {_Filtro_Bodega}
+             {_EntExcluidas}
+    GROUP BY
+        KOPRCT,
+        CASE
+            WHEN TIDO LIKE 'B%' THEN 'BLV'
+            WHEN TIDO LIKE 'F%' THEN 'FCV'
+            WHEN TIDO LIKE 'N%' THEN 'NCV'
+        END
+),
+UltVenta AS
+(
+    SELECT
+        Z1.Codigo,
+        ISNULL(U.FEEMLI,'19000101') AS Fecha_Ult_Venta
+    FROM {_TblPasoInforme} Z1
+    OUTER APPLY
+    (
+        SELECT TOP 1 M.FEEMLI
+        FROM MAEDDO M WITH (NOLOCK)
+        WHERE M.KOPRCT = Z1.Codigo
+          AND M.TIDO IN ('BLV','BLX','BSV',
+                         'ESC',
+                         'FCV','FDB','FDV','FDX','FDZ','FEE','FEV','FVL','FVT','FVX','FVZ',
+                         'NCE','NCV','NCX','NCZ','NEV',
+                         'RIN')
+             {_Filtro_Bodega}
+             {_EntExcluidas}
+
+        ORDER BY M.FEEMLI DESC
+    ) U
+)
+
+SELECT
+    Z1.Codigo,
+    BLV = ISNULL(V1.Cnt,0),
+    FCV = ISNULL(V2.Cnt,0),
+    NCV = ISNULL(V3.Cnt,0),
+    U.Fecha_Ult_Venta
+INTO #Paso
+FROM {_TblPasoInforme} Z1
+LEFT JOIN Ventas V1
+       ON V1.Codigo = Z1.Codigo
+      AND V1.TipoAgrupado = 'BLV'
+LEFT JOIN Ventas V2
+       ON V2.Codigo = Z1.Codigo
+      AND V2.TipoAgrupado = 'FCV'
+LEFT JOIN Ventas V3
+       ON V3.Codigo = Z1.Codigo
+      AND V3.TipoAgrupado = 'NCV'
+LEFT JOIN UltVenta U
+       ON U.Codigo = Z1.Codigo;
+
+-- Revisión previa
+SELECT *
+FROM #Paso
+ORDER BY Codigo;
+
+-- UPDATE
+UPDATE Z1
+   SET BLV_Ult_Year   = Z2.BLV,
+       FCV_Ult_Year   = Z2.FCV,
+       NCV_Ult_Year   = Z2.NCV,
+       Fecha_Ult_Venta = Z2.Fecha_Ult_Venta
+FROM {_TblPasoInforme} Z1
+INNER JOIN #Paso Z2
+        ON Z1.Codigo = Z2.Codigo;
+
+DROP TABLE #Paso;
+"
+
+                        '' NUEVA CONSULTA CONTIENE GUIAS DE CONSUMO
+
+                        Dim _Fl_Bodegas2 As String = String.Empty
+                        Dim _Fl_Excluidas2 As String = String.Empty
+
+                        _Fl_Bodegas2 = Replace(_Filtro_Bodega, "EMPRESA+SULIDO+BOSULIDO", "M.EMPRESA+M.SULIDO+M.BOSULIDO")
+                        _Fl_Excluidas2 = Replace(_EntExcluidas, "(ENDO)", "(M.ENDO)")
+                        _Fl_Excluidas2 = Replace(_Fl_Excluidas2, "(SUENDO)", "(M.SUENDO)")
+
+                        Dim Consulta_sql2 = $"
+-- Crear campos para movimientos GAR y GDI
+
+IF COL_LENGTH('{_TblPasoInforme}', 'GAR_Ult_Year_Ing') IS NULL
+BEGIN
+    ALTER TABLE {_TblPasoInforme}
+    ADD GAR_Ult_Year_Ing INT NOT NULL DEFAULT (0);
+END;
+
+IF COL_LENGTH('{_TblPasoInforme}', 'GAR_Ult_Year_Sal') IS NULL
+BEGIN
+    ALTER TABLE {_TblPasoInforme}
+    ADD GAR_Ult_Year_Sal INT NOT NULL DEFAULT (0);
+END;
+
+IF COL_LENGTH('{_TblPasoInforme}', 'GDI_Ult_Year') IS NULL
+BEGIN
+    ALTER TABLE {_TblPasoInforme}
+    ADD GDI_Ult_Year INT NOT NULL DEFAULT (0);
+END;
+
+IF COL_LENGTH('{_TblPasoInforme}', 'Fecha_Ult_Consumo') IS NULL
+BEGIN
+    ALTER TABLE {_TblPasoInforme}
+    ADD Fecha_Ult_Consumo DATETIME NOT NULL
+        CONSTRAINT DF_InfCompras01G03_Fecha_Ult_Consumo
+        DEFAULT ('19000101');
+END;
+
+
+DECLARE @Fecha_Inicio DATETIME = DATEADD(YEAR,-1,GETDATE()),
+        @Fecha_Fin    DATETIME = GETDATE();
+
+------------------------------------------------------------
+-- CONTROL DE ACTUALIZACION
+-- 0 = SOLO REVISION
+-- 1 = ACTUALIZAR DATOS
+------------------------------------------------------------
+
+DECLARE @Aplicar_Update BIT = 0;
+
+
+------------------------------------------------------------
+-- 1. VENTAS DEL ULTIMO AÑO
+------------------------------------------------------------
+
+;WITH Ventas AS
+(
+    SELECT
+        M.KOPRCT AS Codigo,
+
+        TipoAgrupado =
+            CASE
+                WHEN M.TIDO LIKE 'B%' THEN 'BLV'
+                WHEN M.TIDO LIKE 'F%' THEN 'FCV'
+                WHEN M.TIDO LIKE 'N%' THEN 'NCV'
+            END,
+
+        COUNT(*) AS Cnt
+
+    FROM MAEDDO M WITH (NOLOCK)
+
+    WHERE M.FEEMLI BETWEEN @Fecha_Inicio AND @Fecha_Fin
+
+      AND M.TIDO IN
+      (
+          'BLV','BLX','BSV',
+          'FCV','FDB','FDV','FDX','FDZ',
+          'FEE','FEV','FVL','FVT','FVX','FVZ',
+          'NCE','NCV','NCX','NCZ','NEV'
+      )
+
+          --------------------------------------------------
+          -- FILTRO EMPRESA / SUCURSAL / BODEGA
+          --------------------------------------------------
+
+         {_Fl_Bodegas2}
+
+          --------------------------------------------------
+          -- EXCLUSION DE ENTIDADES
+          --------------------------------------------------
+
+         {_Fl_Excluidas2}
+
+    GROUP BY
+        M.KOPRCT,
+
+        CASE
+            WHEN M.TIDO LIKE 'B%' THEN 'BLV'
+            WHEN M.TIDO LIKE 'F%' THEN 'FCV'
+            WHEN M.TIDO LIKE 'N%' THEN 'NCV'
+        END
+),
+
+------------------------------------------------------------
+-- 2. MOVIMIENTOS GAR Y GDI DEL ULTIMO AÑO
+------------------------------------------------------------
+
+Movimientos AS
+(
+    SELECT
+        M.KOPRCT AS Codigo,
+
+        ----------------------------------------------------
+        -- GAR INGRESOS
+        ----------------------------------------------------
+
+        SUM
+        (
+            CASE
+                WHEN M.TIDO = 'GAR'
+                 AND M.NULILG = ''
+                THEN 1
+                ELSE 0
+            END
+        ) AS GAR_Ing,
+
+        ----------------------------------------------------
+        -- GAR SALIDAS / CONSUMOS
+        ----------------------------------------------------
+
+        SUM
+        (
+            CASE
+                WHEN M.TIDO = 'GAR'
+                 AND M.NULILG <> ''
+                THEN 1
+                ELSE 0
+            END
+        ) AS GAR_Sal,
+
+        ----------------------------------------------------
+        -- GDI CON SUBTIDO = ''
+        ----------------------------------------------------
+
+        SUM
+        (
+            CASE
+                WHEN M.TIDO = 'GDI'
+                 AND E.SUBTIDO = ''
+                THEN 1
+                ELSE 0
+            END
+        ) AS GDI
+
+    FROM MAEDDO M WITH (NOLOCK)
+
+    INNER JOIN MAEEDO E WITH (NOLOCK)
+            ON E.IDMAEEDO = M.IDMAEEDO
+
+    WHERE M.FEEMLI BETWEEN @Fecha_Inicio AND @Fecha_Fin
+
+      AND
+      (
+          M.TIDO = 'GAR'
+
+          OR
+          (
+              M.TIDO = 'GDI'
+              AND E.SUBTIDO = ''
+          )
+      )
+
+          --------------------------------------------------
+          -- FILTRO EMPRESA / SUCURSAL / BODEGA
+          --------------------------------------------------
+
+         {_Fl_Bodegas2}
+
+          --------------------------------------------------
+          -- EXCLUSION DE ENTIDADES
+          --------------------------------------------------
+
+         {_Fl_Excluidas2}
+
+    GROUP BY
+        M.KOPRCT
+),
+
+------------------------------------------------------------
+-- 3. ULTIMA VENTA DEL PRODUCTO
+------------------------------------------------------------
+
+UltVenta AS
+(
+    SELECT
+        Z1.Codigo,
+
+        ISNULL
+        (
+            U.FEEMLI,
+            '19000101'
+        ) AS Fecha_Ult_Venta
+
+    FROM {_TblPasoInforme} Z1
+
+    OUTER APPLY
+    (
+        SELECT TOP 1
+            M.FEEMLI
+
+        FROM MAEDDO M WITH (NOLOCK)
+
+        WHERE M.KOPRCT = Z1.Codigo
+
+          AND M.TIDO IN
+          (
+              'BLV','BLX','BSV',
+              'ESC',
+              'FCV','FDB','FDV','FDX','FDZ',
+              'FEE','FEV','FVL','FVT','FVX','FVZ',
+              'NCE','NCV','NCX','NCZ','NEV',
+              'RIN'
+          )
+
+          --------------------------------------------------
+          -- FILTRO EMPRESA / SUCURSAL / BODEGA
+          --------------------------------------------------
+
+         {_Fl_Bodegas2}
+
+          --------------------------------------------------
+          -- EXCLUSION DE ENTIDADES
+          --------------------------------------------------
+
+         {_Fl_Excluidas2}
+
+        ORDER BY M.FEEMLI DESC
+
+    ) U
+),
+
+------------------------------------------------------------
+-- 4. ULTIMO CONSUMO DEL PRODUCTO
+--
+-- GAR: NULILG <> ''
+-- GDI: MAEEDO.SUBTIDO = ''
+--
+-- SE CONSIDERA TODO EL HISTORIAL
+------------------------------------------------------------
+
+UltConsumo AS
+(
+    SELECT
+        Z1.Codigo,
+
+        ISNULL
+        (
+            U.FEEMLI,
+            '19000101'
+        ) AS Fecha_Ult_Consumo
+
+    FROM {_TblPasoInforme} Z1
+
+    OUTER APPLY
+    (
+        SELECT TOP 1
+            M.FEEMLI
+
+        FROM MAEDDO M WITH (NOLOCK)
+
+        INNER JOIN MAEEDO E WITH (NOLOCK)
+                ON E.IDMAEEDO = M.IDMAEEDO
+
+        WHERE M.KOPRCT = Z1.Codigo
+
+          --------------------------------------------------
+          -- DOCUMENTOS CONSIDERADOS COMO CONSUMO
+          --------------------------------------------------
+
+          AND
+          (
+              (
+                  M.TIDO = 'GAR'
+                  AND M.NULILG <> ''
+              )
+
+              OR
+
+              (
+                  M.TIDO = 'GDI'
+                  AND E.SUBTIDO = ''
+              )
+          )
+
+          --------------------------------------------------
+          -- FILTRO EMPRESA / SUCURSAL / BODEGA
+          --------------------------------------------------
+
+         {_Fl_Bodegas2}
+
+          --------------------------------------------------
+          -- EXCLUSION DE ENTIDADES
+          --------------------------------------------------
+
+         {_Fl_Excluidas2}
+
+        ----------------------------------------------------
+        -- OBTENER EL CONSUMO MAS RECIENTE
+        ----------------------------------------------------
+
+        ORDER BY M.FEEMLI DESC
+
+    ) U
+)
+
+------------------------------------------------------------
+-- 5. CONSOLIDAR INFORMACION DEL PRODUCTO
+------------------------------------------------------------
+
+SELECT
+    Z1.Codigo,
+
+    --------------------------------------------------------
+    -- VENTAS
+    --------------------------------------------------------
+
+    BLV = ISNULL(V1.Cnt,0),
+
+    FCV = ISNULL(V2.Cnt,0),
+
+    NCV = ISNULL(V3.Cnt,0),
+
+    --------------------------------------------------------
+    -- GAR INGRESOS Y SALIDAS
+    --------------------------------------------------------
+
+    GAR_Ult_Year_Ing = ISNULL(M.GAR_Ing,0),
+
+    GAR_Ult_Year_Sal = ISNULL(M.GAR_Sal,0),
+
+    --------------------------------------------------------
+    -- GDI
+    --------------------------------------------------------
+
+    GDI_Ult_Year = ISNULL(M.GDI,0),
+
+    --------------------------------------------------------
+    -- FECHAS
+    --------------------------------------------------------
+
+    U.Fecha_Ult_Venta,
+
+    C.Fecha_Ult_Consumo
+
+INTO #Paso
+
+FROM {_TblPasoInforme} Z1
+
+LEFT JOIN Ventas V1
+       ON V1.Codigo = Z1.Codigo
+      AND V1.TipoAgrupado = 'BLV'
+
+LEFT JOIN Ventas V2
+       ON V2.Codigo = Z1.Codigo
+      AND V2.TipoAgrupado = 'FCV'
+
+LEFT JOIN Ventas V3
+       ON V3.Codigo = Z1.Codigo
+      AND V3.TipoAgrupado = 'NCV'
+
+LEFT JOIN Movimientos M
+       ON M.Codigo = Z1.Codigo
+
+LEFT JOIN UltVenta U
+       ON U.Codigo = Z1.Codigo
+
+LEFT JOIN UltConsumo C
+       ON C.Codigo = Z1.Codigo;
+
+
+------------------------------------------------------------
+-- 6. REVISION PREVIA
+------------------------------------------------------------
+
+SELECT
+    Codigo,
+
+    BLV,
+    FCV,
+    NCV,
+
+    GAR_Ult_Year_Ing,
+    GAR_Ult_Year_Sal,
+    GDI_Ult_Year,
+
+    Fecha_Ult_Venta,
+    Fecha_Ult_Consumo
+
+FROM #Paso
+
+ORDER BY Codigo;
+
+
+------------------------------------------------------------
+-- 7. ACTUALIZACION CON CONTROL
+------------------------------------------------------------
+
+IF @Aplicar_Update = 1
+BEGIN
+
+    BEGIN TRY
+
+        BEGIN TRANSACTION;
+
+        UPDATE Z1
+
+        SET
+            ------------------------------------------------
+            -- VENTAS
+            ------------------------------------------------
+
+            BLV_Ult_Year = Z2.BLV,
+
+            FCV_Ult_Year = Z2.FCV,
+
+            NCV_Ult_Year = Z2.NCV,
+
+            ------------------------------------------------
+            -- MOVIMIENTOS GAR
+            ------------------------------------------------
+
+            GAR_Ult_Year_Ing = Z2.GAR_Ult_Year_Ing,
+
+            GAR_Ult_Year_Sal = Z2.GAR_Ult_Year_Sal,
+
+            ------------------------------------------------
+            -- MOVIMIENTOS GDI
+            ------------------------------------------------
+
+            GDI_Ult_Year = Z2.GDI_Ult_Year,
+
+            ------------------------------------------------
+            -- FECHAS
+            ------------------------------------------------
+
+            Fecha_Ult_Venta = Z2.Fecha_Ult_Venta,
+
+            Fecha_Ult_Consumo = Z2.Fecha_Ult_Consumo
+
+        FROM {_TblPasoInforme} Z1
+
+        INNER JOIN #Paso Z2
+                ON Z1.Codigo = Z2.Codigo;
+
+        DECLARE @Registros INT;
+
+        SET @Registros = @@ROWCOUNT;
+
+        COMMIT TRANSACTION;
+
+        SELECT
+            'ACTUALIZACION CORRECTA' AS Resultado,
+            @Registros AS Registros_Actualizados;
+
+    END TRY
+
+    BEGIN CATCH
+
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+
+        SELECT
+            'ERROR EN ACTUALIZACION' AS Resultado,
+            ERROR_MESSAGE() AS Mensaje_Error;
+
+    END CATCH;
+
+END
+ELSE
+BEGIN
+
+    SELECT
+        'SOLO REVISION - NO SE ACTUALIZARON DATOS'
+        AS Resultado;
+
+END;
+
+
+------------------------------------------------------------
+-- 8. ELIMINAR TABLA TEMPORAL
+------------------------------------------------------------
+
+DROP TABLE #Paso;"
+
+
                         _Sql.Ej_consulta_IDU(Consulta_sql)
-
-                        'For Each _Row_Producto As DataRow In _Tbl_Informe.Rows
-
-                        '    System.Windows.Forms.Application.DoEvents()
-
-                        '    Dim _Porc = _Contador / _Tbl_Informe.Rows.Count
-
-                        '    Lbl_Status.Text = "Revisando ultimas compras del producto " &
-                        '                    FormatNumber(_Contador, 0) & " de " & FormatNumber(_Tbl_Informe.Rows.Count, 0) & " (" & FormatPercent(_Porc, 0) & ")"
-
-                        '    If _Cancelar Then
-                        '        Lbl_Status.Text = "Status..."
-                        '        Barra_Progreso.Visible = Not _Cancelar
-                        '    End If
-
-                        '    Barra_Progreso.Value = ((_Contador * 100) / _Tbl_Informe.Rows.Count)
-                        '    _Contador += 1
-
-                        '    If _Cancelar Then
-                        '        Sb_Habilitar_Desabilitar_Controles(True)
-                        '        Lbl_Status.Text = "Status..."
-                        '        Me.Enabled = True
-                        '        Fm_Espera.Close()
-                        '        Fm_Espera.Dispose()
-                        '        Fm_Espera = Nothing
-                        '        Me.Refresh()
-                        '        Return
-                        '    End If
-
-                        'Next
 
                     End If
 
@@ -1566,13 +2093,63 @@ Drop Table #Paso
 #Region "CALCULO DE ROTACION POR PRODUCTOS"
 
                 Dim _Filtro_Documentos As String
+                Dim _Filtro_GDI_OT As String = String.Empty
+                Dim _Filtro_GAR As String = String.Empty
+                Dim _Filtro_GDI As String = String.Empty
+                Dim _Filtro_EspecialGDI As String = String.Empty
+                Dim _Filtro_EspecialGDIGAR As String = String.Empty
+                Dim _Filtro_EspecialGAR As String = String.Empty
 
                 If Chk_Incluir_Salidas_GDI_OT.Checked Then
-                    _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
-                                          "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
-                Else
-                    _Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
+                    _Filtro_GDI_OT = "Or TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
                 End If
+
+                If Chk_Incluir_Salidas_GDI.Checked Then
+
+                    _Filtro_GDI = ",'GDI'"
+
+                    _Filtro_EspecialGDI += vbCrLf & "OR (" & vbCrLf &
+                                            "D.TIDO <> 'GDI'" & vbCrLf &
+                                            "" & vbCrLf &
+                                            "Or EXISTS (" & vbCrLf &
+                                                "SELECT 1" & vbCrLf &
+                                                "FROM MAEEDO E" & vbCrLf &
+                                                "WHERE E.IDMAEEDO = D.IDMAEEDO" & vbCrLf &
+                                                  "AND E.SUBTIDO = ''" & vbCrLf &
+                                            ")" & vbCrLf &
+                                            ")"
+
+                End If
+
+                If Chk_Incluir_Salidas_GAR.Checked Then
+
+                    _Filtro_GAR = ",'GAR'"
+
+                    [_Filtro_EspecialGAR] = vbCr & "OR" & vbCrLf &
+                                            "-- GAR: solamente cuando NULILG esté vacío" & vbCrLf &
+                                            "(" & vbCrLf &
+                                                "D.TIDO = 'GAR'" & vbCrLf &
+                                                "AND D.NULILG = ''" & vbCrLf &
+                                            ")"
+                End If
+
+                _Filtro_Documentos = "And D.TIDO IN (" & vbCrLf &
+                                     "'FCV','FDB','FDV','FDX','FDZ'," & vbCrLf &
+                                     "'FEV','FVL','FVT','FVX','FVZ'," & vbCrLf &
+                                     "'FEE','BLV','BLX','GDV','GDP'," & vbCrLf &
+                                     $"'NCE','NCV','NCX','NCZ','NEV'{_Filtro_GDI}{_Filtro_GAR})" & vbCrLf &
+                                      _Filtro_GDI_OT
+
+                _Filtro_EspecialGDIGAR = "AND (" & vbCrLf &
+                                         "-- Documentos distintos de GDI y GAR" & vbCrLf &
+                                         $"(D.TIDO NOT IN ('GDI','GAR')) {_Filtro_EspecialGDI}{_Filtro_EspecialGAR})"
+
+                'If Chk_Incluir_Salidas_GDI_OT.Checked Then
+                '    _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
+                '                          "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
+                'Else
+                '    _Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','BLX','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
+                'End If
 
 #Region "ROTACION POR PRODUCTO"
 
@@ -1607,6 +2184,7 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Sabado#", Convert.ToInt32(Chk_Sabado.Checked))
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
 
                 Me.Refresh()
 
@@ -1647,16 +2225,8 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Sabado#", Convert.ToInt32(Chk_Sabado.Checked))
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
-                'Dim _Filtro_Documentos As String
-
-                'If Chk_Incluir_Salidas_GDI_OT.Checked Then
-                '    _Filtro_Documentos = "And (TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV') Or " &
-                '                          "TIDO In ('GDI','GRI') And ARCHIRST = 'POTD')"
-                'Else
-                '    _Filtro_Documentos = "And TIDO IN ('FCV', 'FDB', 'FDV', 'FDX', 'FDZ', 'FEV', 'FVL', 'FVT', 'FVX', 'FVZ','FEE', 'BLV','GDV','GDP','NCE', 'NCV', 'NCX', 'NCZ', 'NEV')"
-                'End If
-
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
 
                 Me.Refresh()
 
@@ -1705,6 +2275,7 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
 
                 Me.Refresh()
 
@@ -1745,6 +2316,7 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Incluir_Domingo#", Convert.ToInt32(Chk_Domingo.Checked))
 
                 Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
 
                 Me.Refresh()
 
@@ -1775,6 +2347,9 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd1#", "SumTotalQtyUd1")
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2")
 
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
+
                 Me.Refresh()
 
                 _Sql.Ej_consulta_IDU(Consulta_sql)
@@ -1800,6 +2375,9 @@ Drop Table #Paso
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd1#", "SumTotalQtyUd1_Ult_3Mes")
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2_Ult_3Mes")
 
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
+
                 Me.Refresh()
 
                 _Sql.Ej_consulta_IDU(Consulta_sql)
@@ -1821,6 +2399,9 @@ Drop Table #Paso
 
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd1#", "SumTotalQtyUd1_Ult_3Cio")
                 Consulta_sql = Replace(Consulta_sql, "#Campo_SumTotalQtyUd2#", "SumTotalQtyUd2_Ult_3Cio")
+
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_Documentos#", _Filtro_Documentos)
+                Consulta_sql = Replace(Consulta_sql, "#Filtro_EspecialGDI#", _Filtro_EspecialGDIGAR)
 
                 Me.Refresh()
 
@@ -1855,6 +2436,9 @@ Drop Table #Paso
                                     "FCV_Ult_Year = (Select Sum(FCV_Ult_Year) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)," & vbCrLf &
                                     "BLV_Ult_Year = (Select Sum(BLV_Ult_Year) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)," & vbCrLf &
                                     "NCV_Ult_Year = (Select Sum(NCV_Ult_Year) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)" & vbCrLf &
+                                    "GAR_Ult_Year_Ing = (Select Sum(GAR_Ult_Year_Ing) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)" & vbCrLf &
+                                    "GAR_Ult_Year_Sal = (Select Sum(GAR_Ult_Year_Sal) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)" & vbCrLf &
+                                    "GDI_Ult_Year = (Select Sum(GDI_Ult_Year) From " & _TblPasoInforme & " Z2 Where Z2.Codigo_Nodo_Madre = Z1.Codigo_Nodo_Madre)" & vbCrLf &
                                     "From " & _TblPasoInforme & " Z1"
                     _Sql.Ej_consulta_IDU(Consulta_sql)
 
@@ -2408,7 +2992,7 @@ Drop Table #Paso
 
                 Consulta_sql = "Select KOPR From MAEPR Where KOPR IN " &
                               "(Select Distinct KOPRCT FROM MAEDDO Ddo Inner Join MAEEDO Edo On Edo.IDMAEEDO = Ddo.IDMAEEDO" & Space(1) &
-                               "Where Ddo.TIDO IN ('FCV','GDV','BLV','GDI','GDD','NCC')" & vbCrLf &
+                               "Where Ddo.TIDO IN ('FCV','GDV','BLV','GDI','GDD','NCC','BLX','FVX','GAR')" & vbCrLf &
                                "And FEEMLI BETWEEN '" & F1_ & "' And '" & F2_ & "' And Edo.NUDONODEFI = 0)" & vbCrLf
 
                 'Select DISTINCT KOPRCT FROM MAEDDO Ddo
@@ -2421,7 +3005,7 @@ Drop Table #Paso
                 Dim F2_ = Format(Dtp_Fecha_Movimientos_Hasta.Value, "yyyyMMdd")
 
                 Consulta_sql = "Select KOPR From MAEPR Where KOPR IN (SELECT DISTINCT KOPRCT FROM MAEDDO " &
-                               "WHERE TIDO IN ('FCV','GDV','BLV','GDI','GDD','NCC')" & vbCrLf &
+                               "WHERE TIDO IN ('FCV','GDV','BLV','GDI','GDD','NCC','BLX','FVX','GAR')" & vbCrLf &
                                "AND FEEMLI BETWEEN '" & F1_ & "' AND '" & F2_ & "')" & vbCrLf
 
             ElseIf Rdb_Productos_Seleccionar.Checked Then

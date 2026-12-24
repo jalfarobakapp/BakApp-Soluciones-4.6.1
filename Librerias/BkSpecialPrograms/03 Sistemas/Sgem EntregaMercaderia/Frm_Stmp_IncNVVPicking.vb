@@ -1,4 +1,5 @@
-﻿Imports DevComponents.DotNetBar
+﻿Imports BkSpecialPrograms.Cl_MultiNVV
+Imports DevComponents.DotNetBar
 
 Public Class Frm_Stmp_IncNVVPicking
 
@@ -765,11 +766,18 @@ Public Class Frm_Stmp_IncNVVPicking
 
         Dim _Lista As List(Of LsValiciones.Mensajes) = Fx_Enviar_NVVNVI_SisEntregaMercaderia()
 
-        Dim ListaQr As LsValiciones.Mensajes = _Lista.FirstOrDefault(Function(p) p.EsCorrecto = False)
+        Dim _HayPendientes As Boolean = _Lista.Any(Function(p) Object.Equals(p.Icono, MessageBoxIcon.Warning))
+        Dim ListaQr As LsValiciones.Mensajes = _Lista.FirstOrDefault(Function(p) p.EsCorrecto = False AndAlso Not Object.Equals(p.Icono, MessageBoxIcon.Warning))
 
         If Not IsNothing(ListaQr) Then
 
             MessageBoxEx.Show(Me, "Hay documentos con problemas", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+
+        ElseIf _HayPendientes Then
+
+            MessageBoxEx.Show(Me, "Hay notas de venta que quedaron PENDIENTES de generar." & vbCrLf &
+                              "Revise el detalle y vuelva a enviarlas a picking para completar el proceso.",
+                              "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning)
 
         End If
 
@@ -832,7 +840,7 @@ Public Class Frm_Stmp_IncNVVPicking
 
                 ' 1. Defines el número de documento origen y su ID
                 Dim numeroDocOrigen As String = _Nudo
-                Dim idmaeedoOrigen As String = _Idmaeedo ' Lo definimos como String según la Ffirma de la función
+                Dim idmaeedoOrigen As Integer = _Idmaeedo ' Lo definimos como Integer según la Ffirma de la función
                 Dim _Cl_MultiNVV As New Cl_MultiNVV()
 
                 ' 2. Llamas a la nueva función centralizadora
@@ -861,17 +869,45 @@ Public Class Frm_Stmp_IncNVVPicking
 
                 If _Mensaje.EsCorrecto Then
 
-                    Dim _LsHijos As List(Of LsValiciones.Mensajes) = _Mensaje.Tag
+                    ' Solo las hijas creadas correctamente en esta ejecución
+                    Dim _LsHijos As New List(Of LsValiciones.Mensajes)
+
+                    If Not IsNothing(_Mensaje.Tag) Then
+                        _LsHijos = DirectCast(_Mensaje.Tag, List(Of LsValiciones.Mensajes)).
+                                   Where(Function(h) h.EsCorrecto AndAlso Not IsNothing(h.Tag)).ToList()
+                    End If
 
                     Dim _Msj As New LsValiciones.Mensajes
                     _Msj.EsCorrecto = True
                     _Msj.Mensaje = $"Se crean documentos desde este documento {_Tido}-{_Nudo}"
                     _Msj.Detalle = $"Se crean {_LsHijos.Count} Notas de venta adicionales"
-
                     _Lista.Add(_Msj)
 
-                    Consulta_sql = $"Update {_Global_BaseBk}Zw_Docu_Ent Set Pickear = 0 Where Idmaeedo = {_Idmaeedo}"
-                    _Sql.Ej_consulta_IDU(Consulta_sql)
+                    If _Cl_MultiNVV.QuedoPendiente Then
+
+                        Dim _MsjPend As New LsValiciones.Mensajes
+                        _MsjPend.EsCorrecto = False
+                        _MsjPend.Icono = MessageBoxIcon.Warning
+                        _MsjPend.Mensaje = $"ATENCIÓN: {_Tido}-{_Nudo} queda PENDIENTE, faltan notas de venta por generar"
+                        _MsjPend.Detalle = $"Se crearon {_LsHijos.Count} nota(s) de venta, pero faltan otras por generar."
+                        _MsjPend.Tag = $"La nota de venta {_Tido}-{_Nudo} NO se cerró ni se envió a picking completa." & vbCrLf &
+                                       "Las notas de venta ya creadas siguen su curso normal." & vbCrLf &
+                                       "Para generar las que faltan, vuelva a enviar este documento a picking." & vbCrLf & vbCrLf &
+                                       "Detalle del problema:" & vbCrLf & _Mensaje.Detalle
+                        _Lista.Add(_MsjPend)
+
+                    End If
+
+                    ' La madre solo sale del flujo cuando no queda nada pendiente
+                    If Not _Cl_MultiNVV.QuedoPendiente Then
+
+                        Dim _MsjCov As LsValiciones.Mensajes = _Cl_MultiNVV.Fx_Convertir_Madre_A_COV(_Idmaeedo)
+
+                        If Not _MsjCov.EsCorrecto Then
+                            _Lista.Add(_MsjCov)
+                        End If
+
+                    End If
 
                     For Each _Hijo As LsValiciones.Mensajes In _LsHijos
 
@@ -882,9 +918,6 @@ Public Class Frm_Stmp_IncNVVPicking
                         _Nudo = _Row.Item("NUDO")
                         _Empresa = _Row.Item("EMPRESA")
                         _Sucursal = _Row.Item("SUDO")
-
-                        'Dim _Pickear As Boolean = _Fila.Item("EnvPickeo")
-                        'Dim _Facturar As Boolean = _Fila.Item("Facturar")
 
                         If _Pickear Then
 
@@ -927,11 +960,31 @@ Public Class Frm_Stmp_IncNVVPicking
 
                             _Lista.Add(_Mensaje_Stem)
 
+                            If Not _Mensaje_Stem.EsCorrecto Then
+                                Cl_LogMultiNVV.[Error]($"FALLÓ TICKET PICKING | {_Tido}-{_Nudo} (Id {_Idmaeedo})",
+                                                       _Mensaje_Stem.Mensaje & vbCrLf & _Mensaje_Stem.Detalle)
+                            End If
+
                         End If
 
                     Next
 
                 Else
+
+                    ' Error real al dividir: la madre NO va a picking, queda pendiente para reintentar
+                    If _Cl_MultiNVV.QuedoPendiente Then
+
+                        Dim _MsjPend As New LsValiciones.Mensajes
+                        _MsjPend.EsCorrecto = False
+                        _MsjPend.Mensaje = $"No se pudo generar las NVV hijas de {_Tido}-{_Nudo}"
+                        _MsjPend.Detalle = "El documento queda pendiente y no se envía a picking. Vuelva a intentarlo."
+                        _MsjPend.Tag = "El documento queda pendiente y no se envía a picking." & vbCrLf & vbCrLf &
+                                       "Detalle del problema:" & vbCrLf & _Mensaje.Detalle
+                        _Lista.Add(_MsjPend)
+
+                        Continue For
+
+                    End If
 
                     If _Pickear Then
 

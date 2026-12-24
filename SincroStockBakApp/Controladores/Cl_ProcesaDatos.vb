@@ -1543,7 +1543,7 @@ WHERE dt.Id_Enc = {Id_Enc}
             SELECT Edo.IDMAEEDO
             FROM MAEEDO Edo WITH (NOLOCK)
             INNER JOIN MAEDDO Ddo2 WITH (NOLOCK) ON Edo.IDMAEEDO = Ddo2.IDMAEEDO
-            WHERE Edo.TIDO = 'NCV'
+            WHERE (Edo.TIDO = 'NCV' OR Edo.TIDO = 'GRD')
               AND Ddo2.LINCONDESP = 1
               AND Ddo2.FEEMLI >= @FechaDesde
               AND Ddo2.FEEMLI <= @FechaHasta
@@ -1936,46 +1936,46 @@ VALUES
     Public Sub SincronizarDocumentos(IdEnc As String, Txt_Log As Object)
         Dim _Sql As New Class_SQL(Cadena_ConexionSQL_Server)
         Dim Consulta_sql_p As String = $"
-    -- 1. ACTUALIZAR LAS OCC (Resta 10)
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB - 10
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_OCC AND m.NUDO = d.Nudo_OCC
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-      AND d.Tido_OCC IS NOT NULL AND d.Tido_OCC <> '';
+-- 1. ACTUALIZAR LAS OCC (Resta 10)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB - 10
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_OCC
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO    
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_OCC IS NOT NULL AND d.Tido_OCC <> '';
 
-    -- 2. ACTUALIZAR LAS NVV (Resta 8)
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB - 8
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_NVV AND m.NUDO = d.Nudo_NVV
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-      AND d.Tido_NVV IS NOT NULL AND d.Tido_NVV <> '';
+-- 2. ACTUALIZAR LAS NVV (Resta 8)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB - 8
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_NVV
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO 
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_NVV IS NOT NULL AND d.Tido_NVV <> '';
 
-    -- 3. ACTUALIZAR LAS FCV (Resta 6)
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB - 6
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_FCV AND m.NUDO = d.Nudo_FCV
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-      AND d.Tido_FCV IS NOT NULL AND d.Tido_FCV <> '' 
-      AND NOT (m.TIDO = d.Tido AND m.NUDO = d.Nudo);
+-- 3. ACTUALIZAR LAS FCV (Resta 6)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB - 6
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_FCV
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO  -- <-- Corregido aquí
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_FCV IS NOT NULL AND d.Tido_FCV <> '' 
+  AND m.IDMAEEDO <> d.Idmaeedo;  -- <-- Optimizado para usar IDMAEEDO
 
-    -- 4. ACTUALIZAR LAS FCC (Resta 4)
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB - 4
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_FCC AND m.NUDO = d.Nudo_FCC
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-      AND d.Tido_FCC IS NOT NULL AND d.Tido_FCC <> '';"
+-- 4. ACTUALIZAR LAS FCC (Resta 4)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB - 4
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_FCC
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_FCC IS NOT NULL AND d.Tido_FCC <> '';"
 
         Dim EjecucionCorrecta As Boolean = _Sql.Fx_Eje_Condulta_Insert_Update_Delte_TRANSACCION(Consulta_sql_p, False)
 
@@ -1991,27 +1991,26 @@ VALUES
     Public Sub SincronizarDocumentosCredito(IdEnc As String, Txt_Log As Object)
         Dim _Sql As New Class_SQL(Cadena_ConexionSQL_Server)
         Dim Consulta_sql_p As String = $"
-    -- 1. ACTUALIZAR LAS NCC (Resta 10)
-   
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB + 6
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_NCC AND m.NUDO = d.Nudo_NCC
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-      AND d.Tido_NCC IS NOT NULL AND d.Tido_NCC <> '' 
-      AND NOT (m.TIDO = d.Tido AND m.NUDO = d.Nudo);
+-- 1. ACTUALIZAR LAS NCC (Suma 6)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB + 6
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_NCC
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_NCC IS NOT NULL AND d.Tido_NCC <> '' 
+  AND m.IDMAEEDO <> d.Idmaeedo;
 
-    -- 4. ACTUALIZAR LAS NCV (Resta 4)
-    UPDATE m
-    SET HORAGRAB = orig.HORAGRAB + 4
-    FROM MAEEDO m
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.TIDO = d.Tido_NCV AND m.NUDO = d.Nudo_NCV
-    INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
-    INNER JOIN MAEEDO orig ON d.Tido = orig.TIDO AND d.Nudo = orig.NUDO
-    WHERE e.Id_Enc = {IdEnc} 
-    AND d.Tido_NCV IS NOT NULL AND d.Tido_NCV <> '';"
+-- 2. ACTUALIZAR LAS NCV (Suma 4)
+UPDATE m
+SET HORAGRAB = orig.HORAGRAB + 4
+FROM MAEEDO m
+INNER JOIN {Global_BaseBk}Zw_InterStock_Det d ON m.IDMAEEDO = d.Idmaeedo_NCV
+INNER JOIN {Global_BaseBk}Zw_InterStock_Enc e ON e.Id_Enc = d.Id_Enc 
+INNER JOIN MAEEDO orig ON d.Idmaeedo = orig.IDMAEEDO
+WHERE e.Id_Enc = {IdEnc} 
+  AND d.Tido_NCV IS NOT NULL AND d.Tido_NCV <> '';"
         Dim EjecucionCorrecta As Boolean = _Sql.Fx_Eje_Condulta_Insert_Update_Delte_TRANSACCION(Consulta_sql_p, False)
 
         If EjecucionCorrecta Then
@@ -2495,7 +2494,7 @@ VALUES
         Dim _Sql As New Class_SQL(Cadena_ConexionSQL_Server)
         Try
             Dim Consulta_sql As String = $"
-            Select * from {Global_BaseBk}Zw_InterStock_Enc Where Procesar = 1 And Tido = 'NCV';"
+            Select * from {Global_BaseBk}Zw_InterStock_Enc Where Procesar = 1 And (Tido = 'NCV' OR Tido = 'GRD');"
 
             Return _Sql.Fx_Get_DataTable(Consulta_sql, False)
         Catch ex As Exception
@@ -2568,7 +2567,8 @@ VALUES
           AND (ISNULL(Det.Idmaeedo_OCC, 0) = 0 
             OR ISNULL(Det.Idmaeedo_NVV, 0) = 0 
             OR ISNULL(Det.Idmaeedo_FCV, 0) = 0 
-            OR ISNULL(Det.Idmaeedo_FCC, 0) = 0)"
+            OR ISNULL(Det.Idmaeedo_FCC, 0) = 0) And Enc.Tido In ('FCV','NCV')
+        "
 
             Dim Documentos As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql, False)
 

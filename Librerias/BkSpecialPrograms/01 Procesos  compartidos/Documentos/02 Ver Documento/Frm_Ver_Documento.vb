@@ -3715,11 +3715,51 @@ Public Class Frm_Ver_Documento
 
             Dim _Otra_Condicion = String.Empty
 
-            Dim _Filtros_Idmaeedo = Generar_Filtro_IN(_TblDetalle, "", "IDMAEEDO_PA", False, False, "")
+            Dim _Filtros_Idmaeedo As String ' = Generar_Filtro_IN(_TblDetalle, "", "IDMAEEDO_PA", False, False, "")
 
-            If _Filtros_Idmaeedo <> "()" Then
-                _Otra_Condicion = "Or Idmaeedo In " & _Filtros_Idmaeedo
-            End If
+            'If _Filtros_Idmaeedo <> "()" Then
+            '    _Otra_Condicion = "Or Idmaeedo In " & _Filtros_Idmaeedo
+            'End If
+
+
+            Consulta_sql = $"
+;WITH CTE_Documentos AS
+(
+    -- Documento inicial
+    SELECT
+        E.IDMAEEDO,
+        D.IDMAEDDO,
+        D.IDRST,
+        0 AS Nivel
+    FROM MAEEDO E
+    INNER JOIN MAEDDO D ON D.IDMAEEDO = E.IDMAEEDO
+    WHERE E.IDMAEEDO = {_Idmaeedo}
+
+    UNION ALL
+
+    -- Documentos padres
+    SELECT
+        DPadre.IDMAEEDO,
+        DPadre.IDMAEDDO,
+        DPadre.IDRST,
+        C.Nivel + 1
+    FROM CTE_Documentos C
+        INNER JOIN MAEDDO DPadre
+            ON DPadre.IDMAEDDO = C.IDRST
+    WHERE C.IDRST > 0
+)
+
+SELECT DISTINCT
+       Nivel,
+       IDMAEEDO
+FROM CTE_Documentos
+ORDER BY Nivel, IDMAEEDO
+OPTION (MAXRECURSION 100)"
+
+            Dim _Tbl As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql)
+            _Filtros_Idmaeedo = Generar_Filtro_IN(_Tbl, "", "IDMAEEDO", False, False, "")
+
+            _Otra_Condicion = "Or Idmaeedo In " & _Filtros_Idmaeedo
 
             Dim Fm As New Frm_Adjuntar_Archivos("Zw_Docu_Archivos", "Idmaeedo", _Idmaeedo)
             Fm.Otra_Condicion = _Otra_Condicion
@@ -4541,14 +4581,52 @@ Public Class Frm_Ver_Documento
 
         If CBool(_Idmaeedo) Then
 
-            Dim _Filtros_Idmaeedo = Generar_Filtro_IN(_TblDetalle, "", "IDMAEEDO_PA", False, False, "")
-            Dim _Otra_Condicion = String.Empty
+            Dim _Filtros_Idmaeedo As String '= Generar_Filtro_IN(_TblDetalle, "", "IDMAEEDO_PA", False, False, "")
+            'Dim _Otra_Condicion = String.Empty
 
-            If _Filtros_Idmaeedo <> "()" Then
-                _Otra_Condicion = " Or Idmaeedo In " & _Filtros_Idmaeedo
-            End If
+            'If _Filtros_Idmaeedo <> "()" Then
+            '    _Otra_Condicion = " Or Idmaeedo In " & _Filtros_Idmaeedo
+            'End If
 
-            _Archivos += _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Docu_Archivos", "Idmaeedo = " & _Idmaeedo & _Otra_Condicion)
+            Consulta_sql = $"
+;WITH CTE_Documentos AS
+(
+    -- Documento inicial
+    SELECT
+        E.IDMAEEDO,
+        D.IDMAEDDO,
+        D.IDRST,
+        0 AS Nivel
+    FROM MAEEDO E
+    INNER JOIN MAEDDO D ON D.IDMAEEDO = E.IDMAEEDO
+    WHERE E.IDMAEEDO = {_Idmaeedo}
+
+    UNION ALL
+
+    -- Documentos padres
+    SELECT
+        DPadre.IDMAEEDO,
+        DPadre.IDMAEDDO,
+        DPadre.IDRST,
+        C.Nivel + 1
+    FROM CTE_Documentos C
+        INNER JOIN MAEDDO DPadre
+            ON DPadre.IDMAEDDO = C.IDRST
+    WHERE C.IDRST > 0
+)
+
+SELECT DISTINCT
+       Nivel,
+       IDMAEEDO
+FROM CTE_Documentos
+ORDER BY Nivel, IDMAEEDO
+OPTION (MAXRECURSION 100)"
+
+            Dim _Tbl As DataTable = _Sql.Fx_Get_DataTable(Consulta_sql)
+            _Filtros_Idmaeedo = Generar_Filtro_IN(_Tbl, "", "IDMAEEDO", False, False, "")
+
+            '_Archivos += _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Docu_Archivos", "Idmaeedo = " & _Idmaeedo & _Otra_Condicion)
+            _Archivos += _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Docu_Archivos", "Idmaeedo In " & _Filtros_Idmaeedo)
 
         End If
 

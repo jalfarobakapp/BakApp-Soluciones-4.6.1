@@ -15,6 +15,7 @@ CREATE TABLE [dbo].[Zw_Despachos_Configuracion](
     [ConfirmarLecturaDespacho]      [bit]           NOT NULL DEFAULT(0),
     [Sucursal]                      [varchar](3)    NOT NULL DEFAULT(''),
     [NoObligadatosRetiraCliente]    [bit]           NOT NULL DEFAULT(0),
+    [ObligaPonerProductoDespacho]   [bit]           NOT NULL DEFAULT(0),
  CONSTRAINT [PK_Zw_Despachos_Configuracion] PRIMARY KEY CLUSTERED 
 (
 	[Empresa] ASC

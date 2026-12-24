@@ -38,7 +38,7 @@ From {_Global_BaseBk}Zw_Despachos_DespCm DCm
             Inner Join TABCM Cm On Cm.KOPA = DCm.Pais And Cm.KOCI = DCm.Ciudad And Cm.KOCM = DCm.Comuna
                 Inner Join MAEPR Mp On Mp.KOPR = DCm.CodDespacho
 Where DCm.Empresa = '{Mod_Empresa}' And DCm.Sucursal = '{Mod_Sucursal}'
-Order By DCm.Pais,DCm.Ciudad,DCm.Comuna,DCm.CodDespacho
+Order By DCm.Pais,Ci.NOKOCI,Cm.NOKOCM--,DCm.CodDespacho
 "
 
         Dim _Tbl As DataTable = _Sql.Fx_Get_DataTable(Consulta_Sql)
@@ -81,6 +81,14 @@ Order By DCm.Pais,DCm.Ciudad,DCm.Comuna,DCm.CodDespacho
 
     Private Sub Btn_AgregarComuna_Click(sender As Object, e As EventArgs) Handles Btn_AgregarComuna.Click
 
+        Dim _Reg As Integer = _Sql.Fx_Cuenta_Registros("MAEPR", "CLALIBPR = 'DESPACHOS' And TIPR = 'SSN'")
+
+        If _Reg = 0 Then
+            MessageBoxEx.Show(Me, "No hay productos tipo despacho en el maestro de productos para asociar." & vbCrLf &
+                              "Los productos tipo despacho deben ser Servicios con clasificación libre = 'DESPACHOS'",
+                              "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Return
+        End If
 
         If Not Fx_Tiene_Permiso(Me, "ODp00020") Then
             Return
@@ -113,7 +121,7 @@ Order By DCm.Pais,DCm.Ciudad,DCm.Comuna,DCm.CodDespacho
         _Ciudad = _Row_Localidad.Item("NOKOCI")
         _Comuna = _Row_Localidad.Item("NOKOCM")
 
-        Dim _Reg As Integer = _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Despachos_DespCm",
+        _Reg = _Sql.Fx_Cuenta_Registros(_Global_BaseBk & "Zw_Despachos_DespCm",
                                                $"Empresa = '{Mod_Empresa}' And Sucursal = '{Mod_Sucursal}' And Pais = '{_CodPais}' " &
                                                $"And Ciudad = '{_CodCiudad}' And Comuna = '{_CodComuna}'")
 
@@ -126,7 +134,7 @@ Order By DCm.Pais,DCm.Ciudad,DCm.Comuna,DCm.CodDespacho
         End If
 
         Dim _Filtrar As New Clas_Filtros_Random(Me)
-        Dim _Sql_Filtro_Condicion_Extra As String = "And CLALIBPR = 'DESPACHOS'"
+        Dim _Sql_Filtro_Condicion_Extra As String = "And CLALIBPR = 'DESPACHOS' And TIPR = 'SSN'"
         Dim _Row_Producto As DataRow
 
         If _Filtrar.Fx_Filtrar(Nothing,

@@ -60,6 +60,12 @@ Public Class Frm_GDI2GRI
             Return
         End If
 
+        If String.IsNullOrEmpty(Txt_CodRetirador.Text) Then
+            MessageBoxEx.Show(Me, "Falta retirador de mercaderia", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            Txt_CodRetirador.Focus()
+            Return
+        End If
+
         Dim _Codigo As String = _RowProducto.Item("KOPR")
 
         Dim _Reg As Integer
@@ -120,6 +126,9 @@ Public Class Frm_GDI2GRI
 
         _Row_GDI = _Sql.Fx_Get_DataRow("Select * From MAEEDO Where IDMAEEDO = " & _Mensaje.Id)
 
+        Consulta_sql = $"Update MAEEDOOB Set DIENDESP = '{Txt_CodRetirador.Text}' Where IDMAEEDO = {_Row_GDI.Item("IDMAEEDO")}"
+        _Sql.Ej_consulta_IDU(Consulta_sql)
+
         _Mensaje = _Cl_GDI2GRI.Fx_Crear_GRIDesdeGDI(Me, _Mensaje.Id, _Sucursal, _Bodega_GRI, _FechaEmision)
 
         If Not _Mensaje.EsCorrecto Then
@@ -130,6 +139,9 @@ Public Class Frm_GDI2GRI
         End If
 
         _Row_GRI = _Sql.Fx_Get_DataRow("Select * From MAEEDO Where IDMAEEDO = " & _Mensaje.Id)
+
+        Consulta_sql = $"Update MAEEDOOB Set DIENDESP = '{Txt_CodRetirador.Text}' Where IDMAEEDO = {_Row_GRI.Item("IDMAEEDO")}"
+        _Sql.Ej_consulta_IDU(Consulta_sql)
 
         Fm_Espera.Close()
         Fm_Espera.Dispose()
@@ -310,6 +322,9 @@ Public Class Frm_GDI2GRI
         Txt_BodegaGDI.Tag = Nothing
         Txt_BodegaGRI.Text = String.Empty
         Txt_BodegaGRI.Tag = Nothing
+        Lbl_Nombre_Retirador_Mercaderia.Text = String.Empty
+        Txt_CodRetirador.Text = String.Empty
+        Txt_CodRetirador.Tag = Nothing
         _Bodega_GDI = String.Empty
         _Bodega_GRI = String.Empty
         _RowProducto = Nothing
@@ -363,4 +378,50 @@ Public Class Frm_GDI2GRI
 
     End Sub
 
+    Private Sub Txt_CodRetirador_ButtonCustom2Click(sender As Object, e As EventArgs) Handles Txt_CodRetirador.ButtonCustom2Click
+
+        Try
+
+
+            Dim _Reg As Integer = _Sql.Fx_Cuenta_Registros("TABRETI", "NORETI like '%(GDI-GRI)'")
+
+            If Not CBool(_Reg) Then
+                MessageBoxEx.Show(Me, "No existen retiradores de mercaderia asociados" & vbCrLf &
+                                  "Para que se puedan mostrar los retiradores de mercaderia en la descripción de estos debe existir la frase ""(GDI-GRI)""" & vbCrLf &
+                                  "Tabla: TABRETI.NOKORETI",
+                                  "Validación", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                Return
+            End If
+
+
+            Dim _Filtrar As New Clas_Filtros_Random(Me)
+            Dim _Sql_Filtro_Condicion_Extra As String = "And NORETI like '%(GDI-GRI)'"
+
+            _Filtrar.Tabla = "TABRETI"
+            _Filtrar.Campo = "KORETI"
+            _Filtrar.Descripcion = "NORETI"
+
+            _Filtrar.Pro_Nombre_Encabezado_Informe = "RETIRADORES DE MERCADERIA"
+
+            If _Filtrar.Fx_Filtrar(Nothing,
+                                   Clas_Filtros_Random.Enum_Tabla_Fl._Otra, _Sql_Filtro_Condicion_Extra,
+                                   Nothing, False, True) Then
+
+                Dim _Tbl_Retirador As DataTable = _Filtrar.Pro_Tbl_Filtro
+
+                Dim _Row As DataRow = _Tbl_Retirador.Rows(0)
+
+                Dim _Codigo = _Row.Item("Codigo").ToString.Trim
+                Dim _Descripcion = _Row.Item("Descripcion").ToString.Trim
+
+                Txt_CodRetirador.Tag = _Row
+                Txt_CodRetirador.Text = _Codigo
+                Lbl_Nombre_Retirador_Mercaderia.Text = _Descripcion
+
+            End If
+        Catch ex As Exception
+            MessageBoxEx.Show(Me, ex.Message, "Problema", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+        End Try
+
+    End Sub
 End Class

@@ -158,6 +158,7 @@ CREATE TABLE [dbo].[Zw_Configuracion](
 [Id_Feria]                                              [int]           NOT NULL DEFAULT (0),
 [PedirPermisoCargasDirectaoSemiDirecta]                 [bit]           NOT NULL DEFAULT (0),
 [ObligaClasBakappEnEntidades]                           [bit]           NOT NULL DEFAULT (0),
+[InsertarObsTransportistaEnDoc]                         [bit]           NOT NULL DEFAULT (0),
 CONSTRAINT [PK_Zw_Configuracion] PRIMARY KEY CLUSTERED 
 (
 	[Empresa] ASC,

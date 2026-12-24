@@ -1348,8 +1348,9 @@ Public Class Class_Genera_DTE_RdBk
                 Dim _Patente = String.Empty
                 Dim _Chofer = String.Empty
 
-                If Not String.IsNullOrEmpty(_Rureti.Trim & _Nokoreti.Trim) Or
-               Not String.IsNullOrEmpty(_Placapat) Then
+                _Nokoreti = Fx_LimpiarTextoXML(_Nokoreti)
+
+                If Not String.IsNullOrEmpty(_Rureti.Trim & _Nokoreti.Trim) Or Not String.IsNullOrEmpty(_Placapat) Then
 
                     If Not String.IsNullOrEmpty(_Placapat) Then
                         _Patente = "<Patente>" & _Placapat & "</Patente>" & vbCrLf
@@ -3026,6 +3027,7 @@ Public Class Class_Genera_DTE_RdBk
         'Dim _Empresa As String = _Maeedo.Rows(0).Item("EMPRESA")
         Dim _Tido As String = _Maeedo.Rows(0).Item("TIDO")
         Dim _Nudo As String = _Maeedo.Rows.Item(0).Item("NUDO")
+        Dim _Feemdo As Date = _Maeedo.Rows.Item(0).Item("FEEMDO")
 
         Dim _Xml As String
         _Xml = Fx_Crear_Archivo_XML(_Formulario)
@@ -3248,9 +3250,19 @@ Public Class Class_Genera_DTE_RdBk
         Dim _FirmaXml As String = Replace(_Firma.ToString(), "'", "''")
         Dim _CaratulaCml As String = Replace(_DteResultado, "'", "''")
 
+        Dim _FechaServidor As Date = FechaDelServidor()
+        Dim _FechaSolicitud As Date
+
+        If _Feemdo.Date > _FechaServidor.Date Then
+            _Respuesta += "La fecha del documento es mayor a la fecha del servidor. Fecha documento: " & Format(_Feemdo, "yyyy-MM-dd") & ", Fecha servidor: " & Format(_FechaServidor, "yyyy-MM-dd")
+            _FechaSolicitud = _Feemdo
+        Else
+            _FechaSolicitud = _FechaServidor
+        End If
+
         Consulta_sql = "Insert Into " & _Global_BaseBk & "Zw_DTE_Documentos(Idmaeedo,Tido,Nudo,FechaSolicitud,Xml,Firma," &
                "CaratulaXml,AmbienteCertificacion,Procesar,Empresa) Values " &
-               "(" & _Idmaeedo & ", '" & _Tido & "', '" & _Nudo & "',Getdate(),'" & _DteXml & "','" & _FirmaXml &
+               "(" & _Idmaeedo & ", '" & _Tido & "', '" & _Nudo & "','" & Format(_FechaSolicitud, "yyyyMMdd") & "','" & _DteXml & "','" & _FirmaXml &
                "','" & _CaratulaCml & "'," & _AmbienteCertificacion & ",1,'" & _Empresa & "')"
         _Sql.Ej_Insertar_Trae_Identity(Consulta_sql, _Id_Dte)
 

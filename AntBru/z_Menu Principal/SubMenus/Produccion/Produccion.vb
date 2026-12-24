@@ -86,5 +86,12 @@ Public Class Produccion
 
     End Sub
 
+    Private Sub Btn_GRIProduccion_Click(sender As Object, e As EventArgs) Handles Btn_GRIProduccion.Click
+
+        Dim Fm As New Frm_GRI_Ingreso
+        Fm.ShowDialog(Me)
+        Fm.Dispose()
+
+    End Sub
 
 End Class

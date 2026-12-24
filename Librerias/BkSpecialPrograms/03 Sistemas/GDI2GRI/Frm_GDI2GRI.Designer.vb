@@ -1,4 +1,4 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Frm_GDI2GRI
     Inherits DevComponents.DotNetBar.Metro.MetroForm
 
@@ -39,6 +39,9 @@ Partial Class Frm_GDI2GRI
         Me.LabelX3 = New DevComponents.DotNetBar.LabelX()
         Me.LabelX1 = New DevComponents.DotNetBar.LabelX()
         Me.Txt_BodegaGDI = New DevComponents.DotNetBar.Controls.TextBoxX()
+        Me.Txt_CodRetirador = New DevComponents.DotNetBar.Controls.TextBoxX()
+        Me.LabelX5 = New DevComponents.DotNetBar.LabelX()
+        Me.Lbl_Nombre_Retirador_Mercaderia = New DevComponents.DotNetBar.LabelX()
         CType(Me.Bar1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupPanel1.SuspendLayout()
         CType(Me.Dtp_FechaEmision, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -51,7 +54,7 @@ Partial Class Frm_GDI2GRI
         Me.Bar1.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.Bar1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.Bar1.Items.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_Grabar, Me.Btn_Limpiar})
-        Me.Bar1.Location = New System.Drawing.Point(0, 219)
+        Me.Bar1.Location = New System.Drawing.Point(0, 243)
         Me.Bar1.Name = "Bar1"
         Me.Bar1.Size = New System.Drawing.Size(653, 41)
         Me.Bar1.Stretch = True
@@ -118,6 +121,9 @@ Partial Class Frm_GDI2GRI
         '
         Me.GroupPanel1.BackColor = System.Drawing.Color.White
         Me.GroupPanel1.ColorSchemeStyle = DevComponents.DotNetBar.eDotNetBarStyle.Office2007
+        Me.GroupPanel1.Controls.Add(Me.Lbl_Nombre_Retirador_Mercaderia)
+        Me.GroupPanel1.Controls.Add(Me.Txt_CodRetirador)
+        Me.GroupPanel1.Controls.Add(Me.LabelX5)
         Me.GroupPanel1.Controls.Add(Me.Dtp_FechaEmision)
         Me.GroupPanel1.Controls.Add(Me.LabelX4)
         Me.GroupPanel1.Controls.Add(Me.Txt_BodegaGRI)
@@ -133,7 +139,7 @@ Partial Class Frm_GDI2GRI
         Me.GroupPanel1.DisabledBackColor = System.Drawing.Color.Empty
         Me.GroupPanel1.Location = New System.Drawing.Point(12, 12)
         Me.GroupPanel1.Name = "GroupPanel1"
-        Me.GroupPanel1.Size = New System.Drawing.Size(629, 197)
+        Me.GroupPanel1.Size = New System.Drawing.Size(629, 216)
         '
         '
         '
@@ -229,7 +235,7 @@ Partial Class Frm_GDI2GRI
         Me.LabelX4.Name = "LabelX4"
         Me.LabelX4.Size = New System.Drawing.Size(71, 23)
         Me.LabelX4.TabIndex = 189
-        Me.LabelX4.Text = "Fecha emis�n"
+        Me.LabelX4.Text = "Fecha emisón"
         '
         'Txt_BodegaGRI
         '
@@ -358,11 +364,61 @@ Partial Class Frm_GDI2GRI
         Me.Txt_BodegaGDI.Size = New System.Drawing.Size(536, 22)
         Me.Txt_BodegaGDI.TabIndex = 68
         '
+        'Txt_CodRetirador
+        '
+        Me.Txt_CodRetirador.BackColor = System.Drawing.Color.White
+        '
+        '
+        '
+        Me.Txt_CodRetirador.Border.Class = "TextBoxBorder"
+        Me.Txt_CodRetirador.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Txt_CodRetirador.ButtonCustom.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom.Image"), System.Drawing.Image)
+        Me.Txt_CodRetirador.ButtonCustom2.Image = CType(resources.GetObject("Txt_CodRetirador.ButtonCustom2.Image"), System.Drawing.Image)
+        Me.Txt_CodRetirador.ButtonCustom2.Visible = True
+        Me.Txt_CodRetirador.DisabledBackColor = System.Drawing.Color.White
+        Me.Txt_CodRetirador.ForeColor = System.Drawing.Color.Black
+        Me.Txt_CodRetirador.Location = New System.Drawing.Point(132, 161)
+        Me.Txt_CodRetirador.MaxLength = 20
+        Me.Txt_CodRetirador.Name = "Txt_CodRetirador"
+        Me.Txt_CodRetirador.PreventEnterBeep = True
+        Me.Txt_CodRetirador.ReadOnly = True
+        Me.Txt_CodRetirador.Size = New System.Drawing.Size(111, 22)
+        Me.Txt_CodRetirador.TabIndex = 192
+        Me.Txt_CodRetirador.Text = "999999999"
+        '
+        'LabelX5
+        '
+        Me.LabelX5.BackColor = System.Drawing.Color.Transparent
+        '
+        '
+        '
+        Me.LabelX5.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.LabelX5.ForeColor = System.Drawing.Color.Black
+        Me.LabelX5.Location = New System.Drawing.Point(3, 161)
+        Me.LabelX5.Name = "LabelX5"
+        Me.LabelX5.Size = New System.Drawing.Size(143, 23)
+        Me.LabelX5.TabIndex = 191
+        Me.LabelX5.Text = "Retirador de mercaderías"
+        '
+        'Lbl_Nombre_Retirador_Mercaderia
+        '
+        Me.Lbl_Nombre_Retirador_Mercaderia.BackColor = System.Drawing.Color.Transparent
+        '
+        '
+        '
+        Me.Lbl_Nombre_Retirador_Mercaderia.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square
+        Me.Lbl_Nombre_Retirador_Mercaderia.ForeColor = System.Drawing.Color.Black
+        Me.Lbl_Nombre_Retirador_Mercaderia.Location = New System.Drawing.Point(249, 161)
+        Me.Lbl_Nombre_Retirador_Mercaderia.Name = "Lbl_Nombre_Retirador_Mercaderia"
+        Me.Lbl_Nombre_Retirador_Mercaderia.Size = New System.Drawing.Size(371, 23)
+        Me.Lbl_Nombre_Retirador_Mercaderia.TabIndex = 193
+        Me.Lbl_Nombre_Retirador_Mercaderia.Text = "Orden de compra"
+        '
         'Frm_GDI2GRI
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(653, 260)
+        Me.ClientSize = New System.Drawing.Size(653, 284)
         Me.Controls.Add(Me.GroupPanel1)
         Me.Controls.Add(Me.Bar1)
         Me.DoubleBuffered = True
@@ -398,4 +454,7 @@ Partial Class Frm_GDI2GRI
     Public WithEvents Btn_Limpiar As DevComponents.DotNetBar.ButtonItem
     Friend WithEvents Dtp_FechaEmision As DevComponents.Editors.DateTimeAdv.DateTimeInput
     Friend WithEvents LabelX4 As DevComponents.DotNetBar.LabelX
+    Friend WithEvents Txt_CodRetirador As DevComponents.DotNetBar.Controls.TextBoxX
+    Friend WithEvents LabelX5 As DevComponents.DotNetBar.LabelX
+    Friend WithEvents Lbl_Nombre_Retirador_Mercaderia As DevComponents.DotNetBar.LabelX
 End Class

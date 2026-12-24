@@ -211,6 +211,34 @@
         Lv4BhN1ZoSuwQ58AAAAASUVORK5CYII=
 </value>
   </data>
+  <data name="Txt_CodRetirador.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAcFJREFUOE9j
+        YMACtIJrGWwrNl+0q9zyHxe2rdh8xyC+H10rBGiF1DKga8CGDRP6GRiEVS3ANmqHgHAdWLN57mIiDZjA
+        wGCWNYfBt3nnwZTJh/+DcGjnXpDzytAVY8NgA+yrNrttO/Po138o2HjyIciAenTF2DDYAP/WXQd//f77
+        F9kAu8otxBvg27zzb/e6S/9hOGfmMUwDqtfHOLfPZ3Tpms3g3DGP0b5mXQzcAHRToRjFAJBm3wV1P/0W
+        1v33XVD707V7JiMxBsCxW+90BpBmGHafOAmkrx5hQMXmX44V6zc4VqzfZFux+TdIDORMt/6pjJ5T+hh8
+        5rSgGOAzt4nBc2ofg0tvEwMoxf3zK18UlV/RuCS/omG5f/n8ZJAYsrNxYZB3GOwrNh7IqWjpXr58+a9V
+        q1b9yqtomuxQseG6a/csFFtxYQanzAkMJRXVrQsWLPi9ePHiX2UVVb0eOf0Mzh0dDCAb0DVguEBCQoKh
+        rKyMt6KiYkJFRcXk8vJyfnV1dQatcBcG24YUBruGFAbP6WUorvGaVQEWB8mDgaKiIoO1tTUYa2pqouct
+        BrOCCBQDQJpJAqYF4XDvgGi4zUAAAGuT4WyBga2zAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="Txt_CodRetirador.ButtonCustom2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAjdJREFUOE+N
+        k0FoU0EQhsciQsEoJYpBsRAkxJcetEJiNW8a60FEqKWaXIrSQlVoE62KzU5Ta9XagxRtMHgQJKZGeJCD
+        Td8EoYJoEQTBi0XsoV4qHrx5UFFeSCP78irxGaUDP+wu8387zO4A1Ajf8RFA4retQ4Xyv4TEH3Z3T9qt
+        lfCFR8BuqKXmnkkAp6fFvLEpLHXFNO89m10lIAkQ6L8P7WOzc6dSL8tSkZvPZHlxe3ItmYBQgg89efPR
+        KFsx83pJAkbtybVkAjrGn84ZxVKpGtA6VFg9oH1stjTxeL68oti9V38BkPgrEgsk3o7Ea5C4EYkTZhPt
+        VEu/AZZ5DxJ3IfF7JDaQ+B0SR2Sz/wcwhcRHVMEnkPg7El9A4n3ydiT+qQo9XAEQG200nW+jaR2Ji1Wg
+        ZSTegsSLSBxt7r0LDTv8sKv7tvxol5F4Xi6Wj4qHXQN07dEAXdU6xINeeWYBfqDQ18q9KnSfY9tO86Ot
+        d3lAFboqq4AQzbyI0Y0JTdOMXC5nnKPrqQOUX6iqwInES0jc0xQZhXUbNoPSmQBV8EXZEzjYl4RLNDye
+        yWSK2WzWiFPi1uFYEuQTBaIZWaFUAYm/IPFJVegeVfAZJP4m9+ByuSAejzuIKElEKSHERq/XC/UNW1cA
+        Kes1niPxZ2v9SRV8uuW8Vhket9sNwWDQlKIo5plybFia75gGoU8FB/N1/r40BKJTDn9/GrydCah3NlbP
+        4J9hjbSmEqf3D+brNikhe4oZvwArstGVaIovmwAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="Txt_BodegaGRI.ButtonCustom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAhhJREFUOE+V

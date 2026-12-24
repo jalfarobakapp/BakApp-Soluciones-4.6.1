@@ -34,6 +34,7 @@ Partial Class Produccion
         Me.Btn_Mesones = New DevComponents.DotNetBar.Metro.MetroTileItem()
         Me.MetroTileItem1 = New DevComponents.DotNetBar.Metro.MetroTileItem()
         Me.MetroTileItem2 = New DevComponents.DotNetBar.Metro.MetroTileItem()
+        Me.Btn_GRIProduccion = New DevComponents.DotNetBar.Metro.MetroTileItem()
         CType(Me.Bar2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -100,7 +101,7 @@ Partial Class Produccion
         Me.ContenedorTablas.FixedSize = New System.Drawing.Size(750, 300)
         Me.ContenedorTablas.MultiLine = True
         Me.ContenedorTablas.Name = "ContenedorTablas"
-        Me.ContenedorTablas.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_DFA, Me.Btn_Imprimir_Hoja_Ruta, Me.Btn_Informes, Me.Btn_Mesones, Me.MetroTileItem1})
+        Me.ContenedorTablas.SubItems.AddRange(New DevComponents.DotNetBar.BaseItem() {Me.Btn_DFA, Me.Btn_Imprimir_Hoja_Ruta, Me.Btn_Informes, Me.Btn_Mesones, Me.MetroTileItem1, Me.Btn_GRIProduccion})
         '
         '
         '
@@ -133,6 +134,7 @@ Partial Class Produccion
         Me.Btn_DFA.TileStyle.PaddingTop = 4
         Me.Btn_DFA.TileStyle.TextColor = System.Drawing.Color.White
         Me.Btn_DFA.TitleText = "BakApp"
+        Me.Btn_DFA.Visible = False
         '
         'Btn_Imprimir_Hoja_Ruta
         '
@@ -160,6 +162,7 @@ Partial Class Produccion
         Me.Btn_Imprimir_Hoja_Ruta.TileStyle.PaddingTop = 4
         Me.Btn_Imprimir_Hoja_Ruta.TileStyle.TextColor = System.Drawing.Color.White
         Me.Btn_Imprimir_Hoja_Ruta.TitleText = "BakApp"
+        Me.Btn_Imprimir_Hoja_Ruta.Visible = False
         '
         'Btn_Informes
         '
@@ -183,6 +186,7 @@ Partial Class Produccion
         Me.Btn_Informes.TileStyle.PaddingTop = 4
         Me.Btn_Informes.TileStyle.TextColor = System.Drawing.Color.White
         Me.Btn_Informes.TitleText = "BakApp"
+        Me.Btn_Informes.Visible = False
         '
         'Btn_Mesones
         '
@@ -210,6 +214,7 @@ Partial Class Produccion
         Me.Btn_Mesones.TileStyle.PaddingTop = 4
         Me.Btn_Mesones.TileStyle.TextColor = System.Drawing.Color.White
         Me.Btn_Mesones.TitleText = "BakApp"
+        Me.Btn_Mesones.Visible = False
         '
         'MetroTileItem1
         '
@@ -237,6 +242,7 @@ Partial Class Produccion
         Me.MetroTileItem1.TileStyle.PaddingTop = 4
         Me.MetroTileItem1.TileStyle.TextColor = System.Drawing.Color.White
         Me.MetroTileItem1.TitleText = "BakApp"
+        Me.MetroTileItem1.Visible = False
         '
         'MetroTileItem2
         '
@@ -265,6 +271,33 @@ Partial Class Produccion
         Me.MetroTileItem2.TileStyle.TextColor = System.Drawing.Color.White
         Me.MetroTileItem2.TitleText = "BakApp"
         '
+        'Btn_GRIProduccion
+        '
+        Me.Btn_GRIProduccion.Image = CType(resources.GetObject("Btn_GRIProduccion.Image"), System.Drawing.Image)
+        Me.Btn_GRIProduccion.ImageIndent = New System.Drawing.Point(8, -10)
+        Me.Btn_GRIProduccion.ImageTextAlignment = System.Drawing.ContentAlignment.BottomRight
+        Me.Btn_GRIProduccion.Name = "Btn_GRIProduccion"
+        Me.Btn_GRIProduccion.SymbolColor = System.Drawing.Color.Empty
+        Me.Btn_GRIProduccion.Text = "<font size=""+4""><b>GRI PRODUCCION</b></font><br/><font size=""-1"">Ingresar GRI pro" &
+    "ducción</font>"
+        Me.Btn_GRIProduccion.TileColor = DevComponents.DotNetBar.Metro.eMetroTileColor.Green
+        Me.Btn_GRIProduccion.TileSize = New System.Drawing.Size(200, 100)
+        '
+        '
+        '
+        Me.Btn_GRIProduccion.TileStyle.BackColor = System.Drawing.Color.FromArgb(CType(CType(101, Byte), Integer), CType(CType(195, Byte), Integer), CType(CType(139, Byte), Integer))
+        Me.Btn_GRIProduccion.TileStyle.BackColor2 = System.Drawing.Color.FromArgb(CType(CType(101, Byte), Integer), CType(CType(195, Byte), Integer), CType(CType(139, Byte), Integer))
+        Me.Btn_GRIProduccion.TileStyle.BackColorGradientAngle = 45
+        Me.Btn_GRIProduccion.TileStyle.BorderColor = System.Drawing.Color.FromArgb(CType(CType(101, Byte), Integer), CType(CType(195, Byte), Integer), CType(CType(139, Byte), Integer))
+        Me.Btn_GRIProduccion.TileStyle.BorderColor2 = System.Drawing.Color.FromArgb(CType(CType(101, Byte), Integer), CType(CType(195, Byte), Integer), CType(CType(139, Byte), Integer))
+        Me.Btn_GRIProduccion.TileStyle.CornerType = DevComponents.DotNetBar.eCornerType.Rounded
+        Me.Btn_GRIProduccion.TileStyle.PaddingBottom = 4
+        Me.Btn_GRIProduccion.TileStyle.PaddingLeft = 4
+        Me.Btn_GRIProduccion.TileStyle.PaddingRight = 4
+        Me.Btn_GRIProduccion.TileStyle.PaddingTop = 4
+        Me.Btn_GRIProduccion.TileStyle.TextColor = System.Drawing.Color.White
+        Me.Btn_GRIProduccion.TitleText = "BakApp"
+        '
         'Produccion
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -289,4 +322,5 @@ Partial Class Produccion
     Private WithEvents Btn_Mesones As DevComponents.DotNetBar.Metro.MetroTileItem
     Private WithEvents MetroTileItem2 As DevComponents.DotNetBar.Metro.MetroTileItem
     Private WithEvents MetroTileItem1 As DevComponents.DotNetBar.Metro.MetroTileItem
+    Private WithEvents Btn_GRIProduccion As DevComponents.DotNetBar.Metro.MetroTileItem
 End Class

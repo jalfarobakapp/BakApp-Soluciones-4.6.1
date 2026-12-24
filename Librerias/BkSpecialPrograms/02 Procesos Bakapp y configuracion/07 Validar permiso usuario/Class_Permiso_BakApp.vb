@@ -398,6 +398,8 @@ Public Class Class_Permiso_BakApp
         _SqlQuery += Fx_Insertar_Permiso("CfEnt037", _Objeto, _Formulario)
         _SqlQuery += Fx_Insertar_Permiso("CfEnt038", _Objeto, _Formulario)
         _SqlQuery += Fx_Insertar_Permiso("CfEnt039", _Objeto, _Formulario)
+        _SqlQuery += Fx_Insertar_Permiso("CfEnt040", _Objeto, _Formulario)
+
 
         _SqlQuery += Fx_Insertar_Permiso("Crv0001", _Objeto, _Formulario)
         _SqlQuery += Fx_Insertar_Permiso("Crv0002", _Objeto, _Formulario)
@@ -1873,6 +1875,10 @@ Public Class Class_Permiso_BakApp
                 _NombreFamiliaPermiso = _Fml.CONFIGURACION_ENTIDAD.ToString
             Case "CfEnt039"
                 _DescripcionPermiso = "CREAR/EDITAR/ELIMINAR COMPAÑIAS DE SEGUROS POR ENTIDAD"
+                _CodFamilia = Fx_Rellena_ceros(_Fml.CONFIGURACION_ENTIDAD, 6)
+                _NombreFamiliaPermiso = _Fml.CONFIGURACION_ENTIDAD.ToString
+            Case "CfEnt040"
+                _DescripcionPermiso = "EDITAR SELECCION PARA QUE NO PUEDA COBRAR DESPACHO AUTOMATICO"
                 _CodFamilia = Fx_Rellena_ceros(_Fml.CONFIGURACION_ENTIDAD, 6)
                 _NombreFamiliaPermiso = _Fml.CONFIGURACION_ENTIDAD.ToString
         End Select
