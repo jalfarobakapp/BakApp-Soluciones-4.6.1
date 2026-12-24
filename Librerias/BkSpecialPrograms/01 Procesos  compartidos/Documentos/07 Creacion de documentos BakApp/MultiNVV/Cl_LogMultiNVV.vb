@@ -15,8 +15,8 @@ Public Class Cl_LogMultiNVV
     End Property
 
     Public Shared Sub Registrar(_Nivel As String,
-                                    _Evento As String,
-                                    Optional _Detalle As String = "")
+                                _Evento As String,
+                                Optional _Detalle As String = "")
 
         Try
 

@@ -13,7 +13,9 @@ Public Class Cl_MultiNVV
     Public Property QuedoPendiente As Boolean
     Private _NoAplica As Boolean
 
-    Private Function Fx_Tiene_Hijas(Idmaeedo As String) As Boolean
+    'Dim Cl_LogMultiNVV As New Cl_LogMultiNVV
+
+    Private Function Fx_Tiene_Hijas(Idmaeedo As Integer) As Boolean
 
         Dim _Sql As New Class_SQL(Cadena_ConexionSQL_Server)
 
@@ -153,7 +155,7 @@ Public Class Cl_MultiNVV
             msgFinal.Mensaje = "Error general al procesar múltiples NVV."
             msgFinal.Detalle = ex.Message
             Cl_LogMultiNVV.[Error]($"EXCEPCIÓN GENERAL | {Nudo_NVV} (Id {Id_Documento_Ori})",
-                                   ex.GetType().Name & ": " & ex.Message & vbCrLf & ex.StackTrace)
+                                        ex.GetType().Name & ": " & ex.Message & vbCrLf & ex.StackTrace)
         Finally
             VolverA_Mod_Original()
         End Try
